@@ -6,6 +6,8 @@ import { supabaseConfigurado } from "./supabase/config";
 import { supabasePublico } from "./supabase/publico";
 import {
   COLUNAS_PRODUTO,
+  COLUNAS_PRODUTO_BASE,
+  semColunaDeExtras,
   LOJA_PADRAO,
   normalizarProduto,
   type Categoria,
@@ -39,13 +41,11 @@ export const listarCategorias = cache(async (): Promise<Categoria[]> => {
 
 export const listarProdutos = cache(async (): Promise<Produto[]> => {
   if (!supabaseConfigurado()) return PRODUTOS_DEMO;
-  const { data } = await supabasePublico()
-    .from("produtos")
-    .select(COLUNAS_PRODUTO)
-    .eq("visivel", true)
-    .order("criado_em", { ascending: false })
-    .limit(1000);
-  return (data ?? []).map((linha) => normalizarProduto(linha));
+  const ler = (colunas: string) =>
+    supabasePublico().from("produtos").select(colunas).eq("visivel", true).order("criado_em", { ascending: false }).limit(1000);
+  let { data, error } = await ler(COLUNAS_PRODUTO);
+  if (semColunaDeExtras(error)) ({ data, error } = await ler(COLUNAS_PRODUTO_BASE));
+  return ((data ?? []) as unknown as Record<string, unknown>[]).map((linha) => normalizarProduto(linha));
 });
 
 export const obterProduto = cache(async (id: string): Promise<Produto | null> => {

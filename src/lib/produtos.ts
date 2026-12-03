@@ -14,6 +14,7 @@ export type Produto = {
   nome: string;
   descricao: string | null;
   categoria_id: string | null;
+  categorias_extras: string[];
   preco: number;
   preco_promocional: number | null;
   promocao_ate: string | null;
@@ -46,8 +47,24 @@ export const LOJA_PADRAO: Loja = {
   horario: null,
 };
 
-export const COLUNAS_PRODUTO =
+// Sem categorias_extras: para quando a migração de 03/12/2026 ainda não rodou no banco.
+export const COLUNAS_PRODUTO_BASE =
   "id, nome, descricao, categoria_id, preco, preco_promocional, promocao_ate, tamanhos, cores, quantidade, esgotado, visivel, destaque, fotos, criado_em, atualizado_em";
+export const COLUNAS_PRODUTO = `${COLUNAS_PRODUTO_BASE}, categorias_extras`;
+
+// Erro do banco quando a coluna categorias_extras ainda não existe.
+export function semColunaDeExtras(erro: { message?: string; code?: string } | null) {
+  return Boolean(erro && (erro.code === "42703" || /categorias_extras/.test(erro.message ?? "")));
+}
+
+// Todas as categorias do produto: a principal primeiro, depois as extras.
+export function categoriasDoProduto(p: Pick<Produto, "categoria_id" | "categorias_extras">) {
+  return [p.categoria_id, ...(p.categorias_extras ?? [])].filter((id): id is string => Boolean(id));
+}
+
+export function estaNaCategoria(p: Pick<Produto, "categoria_id" | "categorias_extras">, id: string) {
+  return p.categoria_id === id || (p.categorias_extras ?? []).includes(id);
+}
 
 // Supabase devolve numeric como texto em alguns casos: normaliza.
 export function normalizarProduto(linha: Record<string, unknown>): Produto {
@@ -56,6 +73,7 @@ export function normalizarProduto(linha: Record<string, unknown>): Produto {
     ...p,
     preco: Number(p.preco),
     preco_promocional: p.preco_promocional == null ? null : Number(p.preco_promocional),
+    categorias_extras: p.categorias_extras ?? [],
     tamanhos: p.tamanhos ?? [],
     cores: p.cores ?? [],
     fotos: p.fotos ?? [],

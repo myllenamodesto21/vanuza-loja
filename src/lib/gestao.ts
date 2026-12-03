@@ -5,6 +5,8 @@
 import { prepararFoto } from "./imagens";
 import {
   COLUNAS_PRODUTO,
+  COLUNAS_PRODUTO_BASE,
+  semColunaDeExtras,
   caminhoDaMiniatura,
   normalizarProduto,
   type Categoria,
@@ -42,7 +44,13 @@ export async function meuNome() {
 export async function listarTudo() {
   const sb = supabaseNavegador();
   const [produtos, categorias, loja] = await Promise.all([
-    sb.from("produtos").select(COLUNAS_PRODUTO).order("criado_em", { ascending: false }),
+    sb
+      .from("produtos")
+      .select(COLUNAS_PRODUTO)
+      .order("criado_em", { ascending: false })
+      .then(async (r: { data: unknown; error: { message: string; code?: string } | null }) =>
+        semColunaDeExtras(r.error) ? await sb.from("produtos").select(COLUNAS_PRODUTO_BASE).order("criado_em", { ascending: false }) : r,
+      ),
     sb.from("categorias").select("id, nome, slug, icone, ordem, ativa").order("ordem"),
     sb.from("loja").select("nome, frase, whatsapp, endereco, instagram, horario").eq("id", 1).maybeSingle(),
   ]);
@@ -63,6 +71,20 @@ export async function obterProdutoGestao(id: string) {
 }
 
 export async function salvarProduto(dados: DadosProduto, id?: string) {
+  try {
+    return await gravarProduto(dados, id);
+  } catch (e) {
+    // Banco ainda sem a coluna das categorias extras: salva só com a principal.
+    if (/categorias_extras/.test((e as Error).message)) {
+      const { categorias_extras: _extras, ...semExtras } = dados;
+      void _extras;
+      return gravarProduto(semExtras as DadosProduto, id);
+    }
+    throw e;
+  }
+}
+
+async function gravarProduto(dados: DadosProduto, id?: string) {
   const sb = supabaseNavegador();
   if (id) {
     const { error } = await sb.from("produtos").update(dados).eq("id", id);

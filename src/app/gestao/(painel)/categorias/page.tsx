@@ -8,7 +8,7 @@ import { classeCampo } from "@/components/gestao/campos";
 import { useGestao } from "@/components/gestao/provedor";
 import { ICONES_CATEGORIA, IconeCategoria, iconeDaCategoria } from "@/components/icone-categoria";
 import { salvarCategorias } from "@/lib/gestao";
-import { slugificar, type Categoria } from "@/lib/produtos";
+import { estaNaCategoria, slugificar, type Categoria } from "@/lib/produtos";
 import { cn } from "@/lib/utils";
 
 export default function Categorias() {
@@ -32,7 +32,8 @@ export default function Categorias() {
 
   function remover(c: Categoria) {
     const qtd = produtos.filter((p) => p.categoria_id === c.id).length;
-    if (qtd && !confirm(`${qtd} produto${qtd > 1 ? "s ficam" : " fica"} sem categoria. Tirar "${c.nome}" mesmo assim?`)) return;
+    const soExtra = produtos.filter((p) => p.categoria_id !== c.id && estaNaCategoria(p, c.id)).length;
+    if ((qtd || soExtra) && !confirm(`${qtd ? `${qtd} produto${qtd > 1 ? "s ficam" : " fica"} sem categoria principal. ` : ""}${soExtra ? `${soExtra} sai${soExtra > 1 ? "em" : ""} só desta categoria. ` : ""}Tirar "${c.nome}" mesmo assim?`)) return;
     setLista((l) => l.filter((x) => x.id !== c.id));
     if (categorias.some((x) => x.id === c.id)) setRemovidas((r) => [...r, c.id]);
   }
@@ -92,7 +93,7 @@ export default function Categorias() {
             <div className="mt-2 flex items-center gap-1 text-cacau">
               <button type="button" onClick={() => mover(i, i - 1)} disabled={i === 0} className="grid size-9 place-items-center rounded-full bg-creme disabled:opacity-30" aria-label="Subir"><ArrowUp className="size-4" /></button>
               <button type="button" onClick={() => mover(i, i + 1)} disabled={i === lista.length - 1} className="grid size-9 place-items-center rounded-full bg-creme disabled:opacity-30" aria-label="Descer"><ArrowDown className="size-4" /></button>
-              <span className="flex-1 text-center text-xs">{produtos.filter((p) => p.categoria_id === c.id).length} produtos</span>
+              <span className="flex-1 text-center text-xs">{produtos.filter((p) => estaNaCategoria(p, c.id)).length} produtos</span>
               <button type="button" onClick={() => mudar(c.id, { ativa: !c.ativa })} className="flex h-9 items-center gap-1 rounded-full bg-creme px-3 text-xs">
                 {c.ativa ? <Eye className="size-4" /> : <EyeOff className="size-4" />}
                 {c.ativa ? "Na loja" : "Escondida"}

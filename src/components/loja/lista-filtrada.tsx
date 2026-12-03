@@ -4,7 +4,7 @@ import { Search, SlidersHorizontal, X } from "lucide-react";
 import { useMemo, useState } from "react";
 
 import { semAcento } from "@/lib/formatacao";
-import { emPromocao, precoAtual, type Categoria, type Produto } from "@/lib/produtos";
+import { emPromocao, estaNaCategoria, precoAtual, type Categoria, type Produto } from "@/lib/produtos";
 import { cn } from "@/lib/utils";
 
 import { GradeProdutos } from "./cartao-produto";
@@ -61,7 +61,7 @@ export function ListaFiltrada({
     const filtrados = produtos.filter(
       (p) =>
         (!termo || semAcento(`${p.nome} ${p.descricao ?? ""} ${p.cores.join(" ")}`).includes(termo)) &&
-        (!categoria || p.categoria_id === categoria) &&
+        (!categoria || estaNaCategoria(p, categoria)) &&
         (!tamanho || p.tamanhos.includes(tamanho)) &&
         (!soDisponiveis || !p.esgotado),
     );

@@ -12,7 +12,7 @@ import { Preco } from "@/components/loja/preco";
 import { TituloSecao } from "@/components/loja/titulo-secao";
 import { listarCategorias, listarProdutos, obterLoja, obterProduto } from "@/lib/dados";
 import { formatarData, formatarMoeda } from "@/lib/formatacao";
-import { emPromocao, precoAtual, urlFoto } from "@/lib/produtos";
+import { categoriasDoProduto, emPromocao, estaNaCategoria, precoAtual, urlFoto } from "@/lib/produtos";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -47,7 +47,7 @@ export default async function PaginaProduto({ params }: Props) {
 
   const categoria = categorias.find((c) => c.id === produto.categoria_id);
   const parecidos = produtos
-    .filter((p) => p.id !== produto.id && p.categoria_id === produto.categoria_id && !p.esgotado)
+    .filter((p) => p.id !== produto.id && !p.esgotado && categoriasDoProduto(produto).some((id) => estaNaCategoria(p, id)))
     .slice(0, 10);
 
   return (

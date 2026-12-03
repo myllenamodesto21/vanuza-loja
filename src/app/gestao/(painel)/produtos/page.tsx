@@ -10,7 +10,7 @@ import { useGestao } from "@/components/gestao/provedor";
 import { FotoProduto } from "@/components/loja/foto-produto";
 import { formatarMoeda, hojeISO, semAcento } from "@/lib/formatacao";
 import { duplicarProduto, excluirProdutos, mudarProdutos } from "@/lib/gestao";
-import { emPromocao, type Produto } from "@/lib/produtos";
+import { emPromocao, estaNaCategoria, type Produto } from "@/lib/produtos";
 import { cn } from "@/lib/utils";
 
 const FILTROS = [
@@ -37,7 +37,7 @@ function Lista() {
     const termo = semAcento(busca.trim());
     return produtos.filter((p) => {
       if (termo && !semAcento(p.nome).includes(termo)) return false;
-      if (categoria && p.categoria_id !== categoria) return false;
+      if (categoria && !estaNaCategoria(p, categoria)) return false;
       if (filtro === "venda") return p.visivel && !p.esgotado;
       if (filtro === "promocao") return emPromocao(p, hoje);
       if (filtro === "esgotados") return p.esgotado;

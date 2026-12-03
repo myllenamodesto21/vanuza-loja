@@ -5,7 +5,7 @@ import { useMemo, useState } from "react";
 
 import { FotoProduto } from "@/components/loja/foto-produto";
 import { formatarMoeda, hojeISO, semAcento } from "@/lib/formatacao";
-import { emPromocao, precoAtual, type Produto } from "@/lib/produtos";
+import { emPromocao, estaNaCategoria, precoAtual, type Produto } from "@/lib/produtos";
 import { cn } from "@/lib/utils";
 
 import { useGestao } from "./provedor";
@@ -27,7 +27,7 @@ export function SeletorProdutos({
 
   const lista = useMemo(() => {
     const termo = semAcento(busca.trim());
-    return produtos.filter((p) => (!termo || semAcento(p.nome).includes(termo)) && (!categoria || p.categoria_id === categoria));
+    return produtos.filter((p) => (!termo || semAcento(p.nome).includes(termo)) && (!categoria || estaNaCategoria(p, categoria)));
   }, [produtos, busca, categoria]);
 
   function alternar(id: string) {

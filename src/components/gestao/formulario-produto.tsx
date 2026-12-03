@@ -8,7 +8,7 @@ import { useState } from "react";
 import { IconeCategoria, iconeDaCategoria } from "@/components/icone-categoria";
 import { formatarData, formatarMoeda, hojeISO, lerPreco, precoParaCampo, somarDias } from "@/lib/formatacao";
 import { excluirProdutos, removerFotos, salvarProduto, type DadosProduto } from "@/lib/gestao";
-import { ATALHOS_TAMANHOS, grupoDeTamanhoDaCategoria, nomeDasOpcoes, type Produto } from "@/lib/produtos";
+import { ATALHOS_TAMANHOS, categoriasDoProduto, grupoDeTamanhoDaCategoria, nomeDasOpcoes, type Produto } from "@/lib/produtos";
 import { cn } from "@/lib/utils";
 
 import { Bloco, classeCampo, Interruptor, Pilula } from "./campos";
@@ -32,7 +32,8 @@ export function FormularioProduto({ produto }: { produto?: Produto }) {
   const [enviando, setEnviando] = useState(0);
   const [nome, setNome] = useState(produto?.nome ?? "");
   const [preco, setPreco] = useState(precoParaCampo(produto?.preco));
-  const [categoriaId, setCategoriaId] = useState<string | null>(produto?.categoria_id ?? null);
+  // A primeira marcada é a principal; as outras são extras (o produto aparece em todas).
+  const [categoriaIds, setCategoriaIds] = useState<string[]>(produto ? categoriasDoProduto(produto) : []);
   const [comPromo, setComPromo] = useState(produto?.preco_promocional != null);
   const [precoPromo, setPrecoPromo] = useState(precoParaCampo(produto?.preco_promocional));
   const [promoAte, setPromoAte] = useState<string>(produto?.promocao_ate ?? "");
@@ -101,7 +102,8 @@ export function FormularioProduto({ produto }: { produto?: Produto }) {
     const dados: DadosProduto = {
       nome: nome.trim(),
       descricao: descricao.trim() || null,
-      categoria_id: categoriaId,
+      categoria_id: categoriaIds[0] ?? null,
+      categorias_extras: categoriaIds.slice(1),
       preco: valorPreco as number,
       preco_promocional: comPromo ? valorPromo : null,
       promocao_ate: comPromo && promoAte ? promoAte : null,
@@ -202,28 +204,44 @@ export function FormularioProduto({ produto }: { produto?: Produto }) {
           </label>
         </Bloco>
 
-        <Bloco titulo="Categoria">
+        <Bloco titulo="Categorias" dica="Pode marcar mais de uma: o produto aparece em todas. A primeira é a principal.">
           <div className="grid grid-cols-3 gap-2">
-            {categorias.map((c) => (
-              <button
-                key={c.id}
-                type="button"
-                onClick={() => {
-                  setCategoriaId((a) => (a === c.id ? null : c.id));
-                  // perfume abre direto nas opções de ml, calçado na numeração...
-                  if (!tamanhos.length) setGrupoTamanho(grupoDeTamanhoDaCategoria(iconeDaCategoria(c)));
-                }}
-                className={cn(
-                  "flex flex-col items-center gap-1 rounded-2xl py-3 text-xs transition active:scale-95",
-                  categoriaId === c.id ? "bg-chocolate text-creme" : "bg-creme ring-1 ring-linho",
-                  !c.ativa && "opacity-60",
-                )}
-              >
-                <IconeCategoria icone={iconeDaCategoria(c)} className="size-6" strokeWidth={1.5} />
-                {c.nome}
-              </button>
-            ))}
+            {categorias.map((c) => {
+              const ordem = categoriaIds.indexOf(c.id);
+              const marcada = ordem >= 0;
+              return (
+                <button
+                  key={c.id}
+                  type="button"
+                  onClick={() => {
+                    if (marcada) return setCategoriaIds(categoriaIds.filter((id) => id !== c.id));
+                    if (categoriaIds.length >= 5) return avisar("No máximo 5 categorias por produto.", "erro");
+                    setCategoriaIds([...categoriaIds, c.id]);
+                    // perfume abre direto nas opções de ml, calçado na numeração...
+                    if (!tamanhos.length && !categoriaIds.length) setGrupoTamanho(grupoDeTamanhoDaCategoria(iconeDaCategoria(c)));
+                  }}
+                  className={cn(
+                    "relative flex flex-col items-center gap-1 rounded-2xl py-3 text-xs transition active:scale-95",
+                    marcada ? "bg-chocolate text-creme" : "bg-creme ring-1 ring-linho",
+                    !c.ativa && "opacity-60",
+                  )}
+                >
+                  {marcada && (
+                    <span className={cn("absolute right-1.5 top-1.5 rounded-full px-1.5 text-[9px] leading-4", ordem === 0 ? "bg-rose text-chocolate" : "bg-creme/20")}>
+                      {ordem === 0 ? "principal" : ordem + 1}
+                    </span>
+                  )}
+                  <IconeCategoria icone={iconeDaCategoria(c)} className="size-6" strokeWidth={1.5} />
+                  {c.nome}
+                </button>
+              );
+            })}
           </div>
+          {categoriaIds.length > 1 && (
+            <p className="mt-3 text-xs text-cacau">
+              Aparece em: {categoriaIds.map((id) => categorias.find((c) => c.id === id)?.nome).filter(Boolean).join(", ")}
+            </p>
+          )}
         </Bloco>
 
         <Bloco>

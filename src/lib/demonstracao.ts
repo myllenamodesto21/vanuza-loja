@@ -33,6 +33,7 @@ function produto(
     nome,
     descricao: "Peça linda, com caimento perfeito e tecido de qualidade. Chama no WhatsApp para ver mais fotos.",
     categoria_id: CATEGORIAS_DEMO[categoria].id,
+    categorias_extras: [],
     preco,
     preco_promocional: null,
     promocao_ate: null,

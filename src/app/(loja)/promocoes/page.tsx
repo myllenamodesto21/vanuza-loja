@@ -3,7 +3,7 @@ import { connection } from "next/server";
 
 import { ListaFiltrada } from "@/components/loja/lista-filtrada";
 import { listarCategorias, listarProdutos } from "@/lib/dados";
-import { emPromocao } from "@/lib/produtos";
+import { emPromocao, estaNaCategoria } from "@/lib/produtos";
 
 export const metadata: Metadata = { title: "Promoções" };
 
@@ -11,7 +11,7 @@ export default async function Promocoes() {
   await connection();
   const [categorias, produtos] = await Promise.all([listarCategorias(), listarProdutos()]);
   const emPromo = produtos.filter((p) => emPromocao(p) && !p.esgotado);
-  const comPromo = categorias.filter((c) => emPromo.some((p) => p.categoria_id === c.id));
+  const comPromo = categorias.filter((c) => emPromo.some((p) => estaNaCategoria(p, c.id)));
 
   return (
     <div className="pb-barra px-4 pt-2 md:pb-0">
