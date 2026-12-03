@@ -36,7 +36,7 @@ function Chip({ ativo, onClick, children }: { ativo: boolean; onClick: () => voi
       onClick={onClick}
       className={cn(
         "h-9 shrink-0 rounded-[4px] px-3.5 text-[12.5px] transition active:scale-95",
-        ativo ? "bg-chocolate text-creme" : "text-cacau ring-1 ring-linho",
+        ativo ? "bg-chocolate text-creme" : "text-cacau ring-1 ring-inset ring-linho",
       )}
     >
       {children}
@@ -155,7 +155,7 @@ export function ListaFiltrada({
             type="button"
             onClick={() => setFiltrosAbertos((a) => !a)}
             className={cn(
-              "flex h-9 shrink-0 items-center gap-1.5 rounded-[4px] px-3.5 text-[12.5px] ring-1 transition active:scale-95",
+              "flex h-9 shrink-0 items-center gap-1.5 rounded-[4px] px-3.5 text-[12.5px] ring-1 ring-inset transition active:scale-95",
               filtrosAbertos || filtrosAtivos ? "text-chocolate ring-chocolate/60" : "text-cacau ring-linho",
             )}
           >
@@ -178,7 +178,7 @@ export function ListaFiltrada({
           </div>
         )}
         {filtrosAbertos && (
-          <div className="mt-3 max-h-[60svh] animate-surgir space-y-4 overflow-y-auto rounded-md bg-white/70 p-4 ring-1 ring-linho">
+          <div className="mt-3 max-h-[calc(100svh-21.5rem)] animate-surgir md:max-h-[60svh] space-y-4 overflow-y-auto rounded-md bg-white/70 p-4 ring-1 ring-linho">
             <Grupo titulo="Ordenar">
               {ORDENS.map((o) => (
                 <Chip key={o.id} ativo={ordem === o.id} onClick={() => setOrdem(o.id)}>

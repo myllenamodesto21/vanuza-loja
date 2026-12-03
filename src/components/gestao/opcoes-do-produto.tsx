@@ -103,7 +103,7 @@ export function OpcoesDoProduto({
                   <div className="mt-2 animate-surgir">
                     {fotos.length ? (
                       <div className="sem-rolagem flex gap-1.5 overflow-x-auto">
-                        <button type="button" onClick={() => { mudar(o.id, { foto: null }); setEscolhendoFoto(null); }} className="grid h-14 w-11 shrink-0 place-items-center rounded-lg text-[10px] text-cacau ring-1 ring-linho">
+                        <button type="button" onClick={() => { mudar(o.id, { foto: null }); setEscolhendoFoto(null); }} className="grid h-14 w-11 shrink-0 place-items-center rounded-lg text-[10px] text-cacau ring-1 ring-inset ring-linho">
                           <X className="size-4" />
                         </button>
                         {fotos.map((f) => (

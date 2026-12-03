@@ -184,7 +184,7 @@ function Pedidos() {
             key={a.id}
             type="button"
             onClick={() => router.replace(a.id === "novo" ? "/gestao/pedidos" : `/gestao/pedidos?aba=${a.id}`, { scroll: false })}
-            className={cn("h-9 shrink-0 rounded-full px-4 text-[13px]", aba === a.id ? "bg-chocolate text-creme" : "bg-white/70 text-cacau ring-1 ring-linho")}
+            className={cn("h-9 shrink-0 rounded-full px-4 text-[13px]", aba === a.id ? "bg-chocolate text-creme" : "bg-white/70 text-cacau ring-1 ring-inset ring-linho")}
           >
             {a.nome}
             {a.id === "novo" && novos > 0 && ` (${novos})`}

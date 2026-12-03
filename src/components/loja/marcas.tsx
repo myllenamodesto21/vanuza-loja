@@ -35,7 +35,7 @@ function LogoDaMarca({ marca }: { marca: Marca }) {
 function SeloOriginais() {
   return (
     <div className="relative grid size-[76px] shrink-0 place-items-center" aria-label="Revendedora oficial, produtos originais">
-      <svg viewBox="0 0 100 100" className="absolute inset-0 size-full animate-[girar_18s_linear_infinite] text-cobre" aria-hidden>
+      <svg viewBox="0 0 100 100" className="absolute inset-0 size-full animate-[girar_24s_linear_infinite] motion-reduce:animate-none text-cobre" aria-hidden>
         <defs>
           <path id="circulo-selo" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" />
         </defs>
@@ -67,7 +67,7 @@ export function MarcasQueRevendemos() {
         <div className="min-w-0 flex-1">
           <p className="text-[10.5px] uppercase tracking-[0.3em] text-cobre">Revendedora oficial</p>
           <div className="group relative mt-2.5 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
-            <div className="flex w-max animate-[deslizar_32s_linear_infinite] items-center gap-9 group-hover:[animation-play-state:paused] group-active:[animation-play-state:paused]">
+            <div className="flex w-max animate-[deslizar_48s_linear_infinite] motion-reduce:animate-none items-center gap-9 group-hover:[animation-play-state:paused] group-active:[animation-play-state:paused]">
               {faixa.map((m, i) => (
                 <Link
                   key={`${m.nome}-${i}`}

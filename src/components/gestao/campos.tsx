@@ -33,7 +33,7 @@ export function Pilula({ ativa, onClick, children, className }: { ativa: boolean
       onClick={onClick}
       className={cn(
         "h-10 min-w-10 shrink-0 rounded-full px-3.5 text-sm transition active:scale-95",
-        ativa ? "bg-chocolate text-creme" : "bg-creme ring-1 ring-linho",
+        ativa ? "bg-chocolate text-creme" : "bg-creme ring-1 ring-inset ring-linho",
         className,
       )}
     >

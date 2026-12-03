@@ -164,7 +164,7 @@ alter table public.categorias add constraint categorias_pai_nao_ela_mesma check 
 
 update public.categorias set departamento = 'moda'
  where departamento = 'beleza'
-   and slug ~ '^(feminino|masculino|infantil|calcados|bolsas|moda|roupas|acessorios)';
+   and slug ~ '^(feminino|masculino|calcados|bolsas|moda|roupas|acessorios)';
 
 create table if not exists public.temas (
   id uuid primary key default gen_random_uuid(),

@@ -13,7 +13,7 @@ alter table public.categorias add constraint categorias_pai_nao_ela_mesma check 
 -- Roupas, calçados e bolsas são Moda; o resto fica em Beleza.
 update public.categorias set departamento = 'moda'
  where departamento = 'beleza'
-   and slug ~ '^(feminino|masculino|infantil|calcados|bolsas|moda|roupas|acessorios)';
+   and slug ~ '^(feminino|masculino|calcados|bolsas|moda|roupas|acessorios)';
 
 -- Temas: coleções que a loja liga na época (Natal, Dia das Mães, Verão...).
 create table if not exists public.temas (

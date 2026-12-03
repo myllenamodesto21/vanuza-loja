@@ -141,7 +141,7 @@ function Lista() {
             key={f.id}
             type="button"
             onClick={() => trocarFiltro(f.id)}
-            className={cn("h-9 shrink-0 rounded-full px-4 text-[13px]", filtro === f.id ? "bg-chocolate text-creme" : "bg-white/70 text-cacau ring-1 ring-linho")}
+            className={cn("h-9 shrink-0 rounded-full px-4 text-[13px]", filtro === f.id ? "bg-chocolate text-creme" : "bg-white/70 text-cacau ring-1 ring-inset ring-linho")}
           >
             {f.nome}
           </button>

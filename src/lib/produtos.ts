@@ -201,7 +201,7 @@ export function normalizarCategoria(c: Record<string, unknown>): Categoria {
 
 // Antes da migração do menu: roupas, calçados e bolsas são Moda.
 export function departamentoPeloNome(slug: string): Departamento {
-  return /^(feminino|masculino|infantil|calcados|bolsas|moda|roupas|acessorios)/.test(slug) ? "moda" : "beleza";
+  return /^(feminino|masculino|calcados|bolsas|moda|roupas|acessorios)/.test(slug) ? "moda" : "beleza";
 }
 
 // Preço de uma opção: o dela (ou o do produto), com o mesmo desconto da promoção do produto.

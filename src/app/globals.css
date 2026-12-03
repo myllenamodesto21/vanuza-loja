@@ -107,6 +107,8 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
+    /* uma volta só e instantânea: animação sem fim (faixa das marcas, selo) para em vez de acelerar */
+    animation-iteration-count: 1 !important;
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
