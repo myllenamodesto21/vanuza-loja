@@ -34,13 +34,16 @@ function LogoDaMarca({ marca }: { marca: Marca }) {
 // Selo que gira devagar: texto em volta e o "visto" no meio.
 function SeloOriginais() {
   return (
-    <div className="relative grid size-[76px] shrink-0 place-items-center" aria-label="Produtos 100% originais">
+    <div className="relative grid size-[76px] shrink-0 place-items-center" aria-label="Revendedora oficial, produtos originais">
       <svg viewBox="0 0 100 100" className="absolute inset-0 size-full animate-[girar_18s_linear_infinite] text-cobre" aria-hidden>
         <defs>
           <path id="circulo-selo" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" />
         </defs>
-        <text className="fill-current text-[10.5px] uppercase" style={{ letterSpacing: "0.22em" }}>
-          <textPath href="#circulo-selo">Produtos originais · Produtos originais ·</textPath>
+        {/* textLength: o texto dá exatamente uma volta no círculo (2π × 38), sem sobrar nem encavalar */}
+        <text className="fill-current text-[9.5px] uppercase">
+          <textPath href="#circulo-selo" textLength={236} lengthAdjust="spacing">
+            Revendedora oficial · Originais ·
+          </textPath>
         </text>
       </svg>
       <span className="grid size-9 place-items-center rounded-full bg-chocolate text-creme">
@@ -53,7 +56,7 @@ function SeloOriginais() {
   );
 }
 
-// Faixa das marcas: o selo de originais e as logos passando devagar (para ao tocar).
+// Faixa das marcas: o selo de revendedora oficial e as logos passando devagar (para ao tocar).
 // Tocar numa marca busca os produtos dela.
 export function MarcasQueRevendemos() {
   const faixa = [...MARCAS, ...MARCAS];
@@ -62,7 +65,7 @@ export function MarcasQueRevendemos() {
       <section className="flex items-center gap-4 border-y border-linho py-5" aria-label="Marcas que revendemos">
         <SeloOriginais />
         <div className="min-w-0 flex-1">
-          <p className="text-[10.5px] uppercase tracking-[0.3em] text-cobre">Marcas que revendemos</p>
+          <p className="text-[10.5px] uppercase tracking-[0.3em] text-cobre">Revendedora oficial</p>
           <div className="group relative mt-2.5 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
             <div className="flex w-max animate-[deslizar_32s_linear_infinite] items-center gap-9 group-hover:[animation-play-state:paused] group-active:[animation-play-state:paused]">
               {faixa.map((m, i) => (
