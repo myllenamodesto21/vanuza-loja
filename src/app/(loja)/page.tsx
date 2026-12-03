@@ -6,6 +6,7 @@ import { VitrineCategorias } from "@/components/loja/categorias";
 import { CarrosselProdutos } from "@/components/loja/carrossel-produtos";
 import { GradeProdutos } from "@/components/loja/cartao-produto";
 import { IconeWhatsapp } from "@/components/loja/icone-whatsapp";
+import { MarcasQueRevendemos } from "@/components/loja/marcas";
 import { Revelar } from "@/components/loja/revelar";
 import { TituloSecao } from "@/components/loja/titulo-secao";
 import { Versiculo } from "@/components/loja/versiculo";
@@ -46,6 +47,10 @@ export default async function Inicio() {
           </div>
         </section>
       )}
+
+      <div className="mt-6 px-4">
+        <MarcasQueRevendemos />
+      </div>
 
       <Revelar className="mt-9 px-4">
         <TituloSecao titulo="Categorias" detalhe="encontre o seu estilo" href="/buscar" />
