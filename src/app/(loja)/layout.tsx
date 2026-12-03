@@ -22,10 +22,15 @@ async function SacolaDaLoja() {
 export default function LayoutDaLoja({ children }: { children: React.ReactNode }) {
   return (
     <ProvedorSacola>
-      <Cabecalho />
-      <main className="mx-auto max-w-6xl">{children}</main>
+      {/* Coluna da altura da tela: em página com pouco conteúdo, o rodapé fica embaixo, sem buraco. */}
+      <div className="flex min-h-dvh flex-col">
+        <Cabecalho />
+        <main className="mx-auto w-full max-w-6xl flex-1">{children}</main>
+        <Suspense>
+          <RodapeDaLoja />
+        </Suspense>
+      </div>
       <Suspense>
-        <RodapeDaLoja />
         <SacolaDaLoja />
       </Suspense>
       <BarraInferior />

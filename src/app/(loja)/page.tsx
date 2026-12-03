@@ -12,6 +12,7 @@ import { Versiculo } from "@/components/loja/versiculo";
 import { Vitrine } from "@/components/loja/vitrine";
 import { listarCategorias, listarProdutos, obterLoja } from "@/lib/dados";
 import { emPromocao, type Produto } from "@/lib/produtos";
+import { versiculoDaHora } from "@/lib/versiculos";
 import { linkWhatsapp } from "@/lib/whatsapp";
 
 // Peças da vitrine: destaques, depois promoções, depois as mais novas (só as com foto).
@@ -30,7 +31,7 @@ export default async function Inicio() {
   const novidades = produtos.slice(0, 12);
 
   return (
-    <div className="pb-barra md:pb-0">
+    <div>
       {vitrine.length > 0 ? (
         <div className="pt-1">
           <Vitrine produtos={vitrine} categorias={categorias} />
@@ -52,7 +53,7 @@ export default async function Inicio() {
       </Revelar>
 
       <div className="mt-10 px-4">
-        <Versiculo />
+        <Versiculo inicial={versiculoDaHora()} />
       </div>
 
       {promocoes.length > 0 && (

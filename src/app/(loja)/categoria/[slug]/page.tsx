@@ -24,7 +24,7 @@ export default async function PaginaCategoria({ params }: Props) {
   if (!categoria) notFound();
 
   return (
-    <div className="pb-barra px-4 pt-2 md:pb-0">
+    <div className="px-4 pt-2">
       <AbasCategorias categorias={categorias} ativa={slug} />
       <h1 className="mb-4 mt-6 font-titulo text-[34px] font-light tracking-tight">{categoria.nome}</h1>
       <ListaFiltrada key={slug} produtos={produtos.filter((p) => estaNaCategoria(p, categoria.id))} />

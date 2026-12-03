@@ -11,7 +11,7 @@ export default async function Buscar({ searchParams }: { searchParams: Promise<{
   const { q } = await searchParams;
   const [categorias, produtos] = await Promise.all([listarCategorias(), listarProdutos()]);
   return (
-    <div className="pb-barra px-4 pt-2 md:pb-0">
+    <div className="px-4 pt-2">
       <h1 className="mb-4 mt-2 font-titulo text-[34px] font-light tracking-tight">Produtos</h1>
       <ListaFiltrada produtos={produtos} categorias={categorias} comBusca buscaInicial={q ?? ""} />
     </div>

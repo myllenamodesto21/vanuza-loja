@@ -8,7 +8,7 @@ import { IconeWhatsapp } from "./icone-whatsapp";
 
 export function Rodape({ loja }: { loja: Loja }) {
   return (
-    <footer className="mt-16 border-t border-linho">
+    <footer className="mt-14 border-t border-linho">
       <div className="mx-auto max-w-6xl px-5 pb-28 pt-10 md:pb-12">
         <div className="flex flex-col items-center text-center">
           {/* eslint-disable-next-line @next/next/no-img-element */}

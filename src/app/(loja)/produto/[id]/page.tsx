@@ -51,7 +51,7 @@ export default async function PaginaProduto({ params }: Props) {
     .slice(0, 10);
 
   return (
-    <div className="pb-36 md:px-4 md:pb-0 md:pt-4">
+    <div className="md:px-4 md:pt-4">
       <div className="md:grid md:grid-cols-2 md:gap-10">
         <div className="relative">
           <Galeria fotos={produto.fotos} nome={produto.nome}>

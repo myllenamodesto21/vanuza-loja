@@ -14,7 +14,7 @@ export default async function Promocoes() {
   const comPromo = categorias.filter((c) => emPromo.some((p) => estaNaCategoria(p, c.id)));
 
   return (
-    <div className="pb-barra px-4 pt-2 md:pb-0">
+    <div className="px-4 pt-2">
       <div className="mb-5 mt-2">
         <p className="mb-1.5 text-[10.5px] uppercase tracking-[0.3em] text-cobre">por tempo limitado</p>
         <h1 className="font-titulo text-[34px] font-light tracking-tight">Promoções</h1>
