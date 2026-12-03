@@ -7,6 +7,7 @@ import {
   COLUNAS_CATEGORIA_TENTATIVAS,
   COLUNAS_PRODUTO_TENTATIVAS,
   LOJA_PADRAO,
+  expandirOpcoes,
   faltaNoBanco,
   normalizarCategoria,
   normalizarProduto,
@@ -64,6 +65,9 @@ export const listarProdutos = cache(async (): Promise<Produto[]> => {
   );
   return linhas.map(normalizarProduto);
 });
+
+// O catálogo das listas: cada opção de um produto aparece como um cartão próprio.
+export const listarCatalogo = cache(async () => expandirOpcoes(await listarProdutos()));
 
 export const obterProduto = cache(async (id: string): Promise<Produto | null> => {
   if (!/^[0-9a-f-]{36}$/i.test(id)) return null;

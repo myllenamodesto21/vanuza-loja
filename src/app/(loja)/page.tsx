@@ -12,8 +12,8 @@ import { Revelar } from "@/components/loja/revelar";
 import { TituloSecao } from "@/components/loja/titulo-secao";
 import { Versiculo } from "@/components/loja/versiculo";
 import { Vitrine } from "@/components/loja/vitrine";
-import { listarCategorias, listarProdutos, listarTemas, obterLoja } from "@/lib/dados";
-import { emPromocao, produtoEsgotado, type Produto } from "@/lib/produtos";
+import { listarCatalogo, listarCategorias, listarTemas, obterLoja } from "@/lib/dados";
+import { chaveDoCartao, emPromocao, produtoEsgotado, type Produto } from "@/lib/produtos";
 import { versiculoDaHora } from "@/lib/versiculos";
 import { linkWhatsapp } from "@/lib/whatsapp";
 
@@ -21,12 +21,12 @@ import { linkWhatsapp } from "@/lib/whatsapp";
 function pecasDaVitrine(produtos: Produto[]) {
   const comFoto = produtos.filter((p) => p.fotos.length && !produtoEsgotado(p));
   const ordem = [...comFoto.filter((p) => p.destaque), ...comFoto.filter((p) => emPromocao(p)), ...comFoto];
-  return [...new Map(ordem.map((p) => [p.id, p])).values()].slice(0, 6);
+  return [...new Map(ordem.map((p) => [chaveDoCartao(p), p])).values()].slice(0, 6);
 }
 
 export default async function Inicio() {
   await connection();
-  const [loja, categorias, produtos, temas] = await Promise.all([obterLoja(), listarCategorias(), listarProdutos(), listarTemas()]);
+  const [loja, categorias, produtos, temas] = await Promise.all([obterLoja(), listarCategorias(), listarCatalogo(), listarTemas()]);
 
   const vitrine = pecasDaVitrine(produtos);
   const promocoes = produtos.filter((p) => !produtoEsgotado(p) && emPromocao(p));

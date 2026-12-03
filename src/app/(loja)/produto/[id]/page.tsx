@@ -9,52 +9,60 @@ import { CarrosselProdutos } from "@/components/loja/carrossel-produtos";
 import { Comprar } from "@/components/loja/comprar";
 import { Galeria } from "@/components/loja/galeria";
 import { TituloSecao } from "@/components/loja/titulo-secao";
-import { listarCategorias, listarProdutos, obterLoja, obterProduto } from "@/lib/dados";
+import { listarCatalogo, listarCategorias, obterLoja, obterProduto } from "@/lib/dados";
 import { formatarMoeda } from "@/lib/formatacao";
-import { categoriasDoProduto, estaNaCategoria, faixaDePreco, PUBLICOS, urlFoto } from "@/lib/produtos";
+import { categoriasDoProduto, estaNaCategoria, faixaDePreco, precoDaVariacao, produtoEsgotado, PUBLICOS, urlFoto } from "@/lib/produtos";
 
-type Props = { params: Promise<{ id: string }> };
+type Props = { params: Promise<{ id: string }>; searchParams: Promise<{ opcao?: string }> };
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   await connection();
   const { id } = await params;
+  const { opcao: opcaoId } = await searchParams;
   const produto = await obterProduto(id);
   if (!produto) return { title: "Produto" };
-  const foto = urlFoto(produto.fotos[0]);
+  // Link de uma opção (ex.: Kaiak · Aventura): a prévia no WhatsApp mostra a foto e o preço dela.
+  const opcao = produto.variacoes.find((v) => v.id === opcaoId);
+  const nome = opcao ? `${produto.nome} · ${opcao.nome}` : produto.nome;
+  const foto = urlFoto(opcao?.foto ?? produto.fotos[0]);
   const { minimo, variado } = faixaDePreco(produto);
-  const preco = `${variado ? "a partir de " : ""}${formatarMoeda(minimo)}`;
+  const preco = opcao ? formatarMoeda(precoDaVariacao(produto, opcao)) : `${variado ? "a partir de " : ""}${formatarMoeda(minimo)}`;
   return {
-    title: produto.nome,
-    description: `${produto.nome} por ${preco}. Peça pelo WhatsApp.`,
+    title: nome,
+    description: `${nome} por ${preco}. Peça pelo WhatsApp.`,
     openGraph: {
-      title: `${produto.nome} · ${preco}`,
+      title: `${nome} · ${preco}`,
       description: produto.descricao ?? "Peça pelo WhatsApp.",
       images: foto ? [{ url: foto }] : undefined,
     },
   };
 }
 
-export default async function PaginaProduto({ params }: Props) {
+export default async function PaginaProduto({ params, searchParams }: Props) {
   await connection();
   const { id } = await params;
+  const { opcao: opcaoId } = await searchParams;
   const [produto, loja, categorias, produtos] = await Promise.all([
     obterProduto(id),
     obterLoja(),
     listarCategorias(),
-    listarProdutos(),
+    listarCatalogo(),
   ]);
   if (!produto) notFound();
+  const opcao = produto.variacoes.find((v) => v.id === opcaoId && !v.esgotado) ?? null;
+  // A foto da opção aberta vem primeiro na galeria.
+  const fotos = opcao?.foto ? [opcao.foto, ...produto.fotos.filter((f) => f !== opcao.foto)] : produto.fotos;
 
   const categoria = categorias.find((c) => c.id === produto.categoria_id);
   const parecidos = produtos
-    .filter((p) => p.id !== produto.id && !p.esgotado && categoriasDoProduto(produto).some((id) => estaNaCategoria(p, id)))
+    .filter((p) => p.id !== produto.id && !produtoEsgotado(p) && categoriasDoProduto(produto).some((id) => estaNaCategoria(p, id)))
     .slice(0, 10);
 
   return (
     <div className="md:px-4 md:pt-4">
       <div className="md:grid md:grid-cols-2 md:gap-10">
         <div className="relative">
-          <Galeria fotos={produto.fotos} nome={produto.nome}>
+          <Galeria fotos={fotos} nome={produto.nome}>
             <Selos produto={produto} />
           </Galeria>
         </div>
@@ -79,7 +87,7 @@ export default async function PaginaProduto({ params }: Props) {
             </p>
           )}
           <div className="mt-4">
-            <Comprar produto={produto} whatsapp={loja.whatsapp}>
+            <Comprar key={opcao?.id ?? "produto"} produto={produto} whatsapp={loja.whatsapp} opcaoInicial={opcao?.id}>
               {produto.descricao && <p className="whitespace-pre-line leading-relaxed text-cacau">{produto.descricao}</p>}
             </Comprar>
           </div>

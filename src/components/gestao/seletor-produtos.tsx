@@ -5,7 +5,7 @@ import { useMemo, useState } from "react";
 
 import { FotoProduto } from "@/components/loja/foto-produto";
 import { formatarMoeda, hojeISO, semAcento } from "@/lib/formatacao";
-import { emPromocao, estaNaCategoria, precoAtual, type Produto } from "@/lib/produtos";
+import { chaveDoCartao, emPromocao, estaNaCategoria, precoAtual, type Produto } from "@/lib/produtos";
 import { cn } from "@/lib/utils";
 
 import { useGestao } from "./provedor";
@@ -34,7 +34,7 @@ export function SeletorProdutos({
     aoMudar(selecionados.includes(id) ? selecionados.filter((x) => x !== id) : [...selecionados, id]);
   }
 
-  const todosVisiveis = lista.length > 0 && lista.every((p) => selecionados.includes(p.id));
+  const todosVisiveis = lista.length > 0 && lista.every((p) => selecionados.includes(chaveDoCartao(p)));
 
   return (
     <div>
@@ -45,7 +45,7 @@ export function SeletorProdutos({
       <div className="sem-rolagem -mx-4 mt-2 flex items-center gap-2 overflow-x-auto px-4">
         <button
           type="button"
-          onClick={() => aoMudar(todosVisiveis ? selecionados.filter((id) => !lista.some((p) => p.id === id)) : [...new Set([...selecionados, ...lista.map((p) => p.id)])])}
+          onClick={() => aoMudar(todosVisiveis ? selecionados.filter((id) => !lista.some((p) => chaveDoCartao(p) === id)) : [...new Set([...selecionados, ...lista.map(chaveDoCartao)])])}
           className="h-8 shrink-0 rounded-full bg-chocolate/10 px-3 text-xs"
         >
           {todosVisiveis ? "Desmarcar todos" : "Marcar todos"}
@@ -58,10 +58,11 @@ export function SeletorProdutos({
       </div>
       <div className="mt-3 grid grid-cols-3 gap-2">
         {lista.map((p) => {
-          const marcado = selecionados.includes(p.id);
-          const ordem = selecionados.indexOf(p.id) + 1;
+          const chave = chaveDoCartao(p);
+          const marcado = selecionados.includes(chave);
+          const ordem = selecionados.indexOf(chave) + 1;
           return (
-            <button key={p.id} type="button" onClick={() => alternar(p.id)} className="text-left">
+            <button key={chave} type="button" onClick={() => alternar(chave)} className="text-left">
               <span className={cn("relative block overflow-hidden rounded-2xl ring-[3px] transition", marcado ? "ring-cobre" : "ring-transparent")}>
                 <FotoProduto caminho={p.fotos[0]} nome="" className={cn("aspect-[4/5] w-full transition", marcado && "scale-[0.94] rounded-xl")} />
                 <span className={cn("absolute right-1.5 top-1.5 grid size-7 place-items-center rounded-full text-xs font-semibold shadow", marcado ? "bg-cobre text-white" : "bg-white/85 ring-1 ring-linho")}>

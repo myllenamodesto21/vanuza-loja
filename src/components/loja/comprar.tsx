@@ -81,10 +81,12 @@ function OpcoesDoProduto({ produto, valor, aoEscolher, alerta }: { produto: Prod
   );
 }
 
-export function Comprar({ produto, whatsapp, children }: { produto: Produto; whatsapp: string; children?: React.ReactNode }) {
+export function Comprar({ produto, whatsapp, opcaoInicial, children }: { produto: Produto; whatsapp: string; opcaoInicial?: string; children?: React.ReactNode }) {
   const sacola = useSacola();
   const disponiveis = produto.variacoes.filter((v) => !v.esgotado);
-  const [variacao, setVariacao] = useState<Variacao | null>(disponiveis.length === 1 ? disponiveis[0] : null);
+  const [variacao, setVariacao] = useState<Variacao | null>(
+    disponiveis.find((v) => v.id === opcaoInicial) ?? (disponiveis.length === 1 ? disponiveis[0] : null),
+  );
   const [tamanho, setTamanho] = useState<string | null>(produto.tamanhos.length === 1 ? produto.tamanhos[0] : null);
   const [cor, setCor] = useState<string | null>(produto.cores.length === 1 ? produto.cores[0] : null);
   const [alerta, setAlerta] = useState(false);
@@ -109,6 +111,10 @@ export function Comprar({ produto, whatsapp, children }: { produto: Produto; wha
 
   function escolherVariacao(v: Variacao) {
     setVariacao(v);
+    // O endereço passa a ser o da opção (ex.: Kaiak · Aventura): compartilhar e voltar mantêm a escolha.
+    const url = new URL(window.location.href);
+    url.searchParams.set("opcao", v.id);
+    window.history.replaceState(window.history.state, "", url);
     if (v.foto) window.dispatchEvent(new CustomEvent(EVENTO_FOTO_DA_OPCAO, { detail: v.foto }));
   }
 
@@ -129,9 +135,9 @@ export function Comprar({ produto, whatsapp, children }: { produto: Produto; wha
   }
 
   async function compartilhar() {
-    const url = `${enderecoDoSite()}/produto/${produto.id}`;
+    const url = `${enderecoDoSite()}/produto/${produto.id}${variacao ? `?opcao=${variacao.id}` : ""}`;
     if (navigator.share) {
-      await navigator.share({ title: produto.nome, url }).catch(() => {});
+      await navigator.share({ title: variacao ? `${produto.nome} · ${variacao.nome}` : produto.nome, url }).catch(() => {});
     } else {
       await navigator.clipboard.writeText(url);
     }

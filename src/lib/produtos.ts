@@ -261,3 +261,37 @@ export function quantasOpcoes(p: Pick<Produto, "variacoes" | "nome_variacoes">) 
   const plural = NOMES_DE_OPCOES.find(([s]) => s.toLowerCase() === nome.toLowerCase())?.[1] ?? nome.toLowerCase();
   return `${p.variacoes.length} ${plural}`;
 }
+
+// Catálogo: cada opção de um produto vira um cartão próprio (ex.: "Kaiak · Aventura" e
+// "Kaiak · Vai dar onda"), ligados entre si pela página do produto. O cadastro continua um só.
+export type ItemCatalogo = Produto & { chave: string; opcao?: string; nomeBase?: string };
+
+export function expandirOpcoes(produtos: Produto[], hoje = hojeISO()): ItemCatalogo[] {
+  return produtos.flatMap((p): ItemCatalogo[] => {
+    if (!p.variacoes.length) return [{ ...p, chave: p.id }];
+    const promo = emPromocao(p, hoje);
+    return p.variacoes.map((v) => {
+      const base = v.preco ?? p.preco;
+      return {
+        ...p,
+        chave: `${p.id}:${v.id}`,
+        opcao: v.id,
+        nomeBase: p.nome,
+        nome: `${p.nome} · ${v.nome}`,
+        fotos: v.foto ? [v.foto, ...p.fotos.filter((f) => f !== v.foto)] : p.fotos,
+        preco: base,
+        preco_promocional: promo ? Math.round(base * ((p.preco_promocional as number) / p.preco) * 100) / 100 : null,
+        esgotado: p.esgotado || v.esgotado,
+        variacoes: [],
+      };
+    });
+  });
+}
+
+export function hrefDoProduto(p: Produto & { opcao?: string }) {
+  return p.opcao ? `/produto/${p.id}?opcao=${encodeURIComponent(p.opcao)}` : `/produto/${p.id}`;
+}
+
+export function chaveDoCartao(p: Produto & { chave?: string }) {
+  return p.chave ?? p.id;
+}

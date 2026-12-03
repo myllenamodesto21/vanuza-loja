@@ -6,7 +6,7 @@ import { GavetaSacola } from "@/components/loja/gaveta-sacola";
 import { Rodape } from "@/components/loja/rodape";
 import { ProvedorSacola } from "@/components/loja/sacola";
 import { MenuLoja } from "@/components/loja/menu-loja";
-import { listarCategorias, listarProdutos, listarTemas, obterLoja } from "@/lib/dados";
+import { listarCatalogo, listarCategorias, listarTemas, obterLoja } from "@/lib/dados";
 import { MARCAS } from "@/lib/marcas";
 import { estaNaCategoriaOuFilhas, PUBLICOS } from "@/lib/produtos";
 import { connection } from "next/server";
@@ -24,7 +24,7 @@ async function SacolaDaLoja() {
 
 async function MenuDaLoja() {
   await connection();
-  const [categorias, produtos, temas] = await Promise.all([listarCategorias(), listarProdutos(), listarTemas()]);
+  const [categorias, produtos, temas] = await Promise.all([listarCategorias(), listarCatalogo(), listarTemas()]);
   // Marcas: as da faixa de revendedora e as que aparecem nos produtos.
   const marcas = [...new Set([...MARCAS.map((m) => m.nome), ...produtos.map((p) => p.marca).filter((m): m is string => Boolean(m))])];
   const comProdutos = Object.fromEntries(categorias.map((c) => [c.id, produtos.filter((p) => estaNaCategoriaOuFilhas(p, c, categorias)).length]));

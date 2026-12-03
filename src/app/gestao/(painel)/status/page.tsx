@@ -7,13 +7,18 @@ import { Suspense, useEffect, useState } from "react";
 import { TopoGestao } from "@/components/gestao/casca";
 import { useGestao } from "@/components/gestao/provedor";
 import { SeletorProdutos } from "@/components/gestao/seletor-produtos";
+import { chaveDoCartao, expandirOpcoes } from "@/lib/produtos";
 import { compartilharImagens, gerarImagemStatus } from "@/lib/status";
 
 function Status() {
   const { produtos, categorias, loja, avisar } = useGestao();
   const params = useSearchParams();
-  const disponiveis = produtos.filter((p) => p.visivel && !p.esgotado);
-  const [ids, setIds] = useState<string[]>(() => (params.get("ids") ?? "").split(",").filter((id) => produtos.some((p) => p.id === id)));
+  // Cada opção (ex.: Kaiak · Aventura) vira uma imagem própria.
+  const disponiveis = expandirOpcoes(produtos.filter((p) => p.visivel)).filter((p) => !p.esgotado);
+  const [ids, setIds] = useState<string[]>(() => {
+    const pedidos = (params.get("ids") ?? "").split(",");
+    return disponiveis.filter((p) => pedidos.includes(p.id) || pedidos.includes(chaveDoCartao(p))).map(chaveDoCartao);
+  });
   const [imagens, setImagens] = useState<{ arquivo: File; url: string }[]>([]);
   const [gerando, setGerando] = useState(false);
 
@@ -22,7 +27,7 @@ function Status() {
   async function gerar() {
     setGerando(true);
     try {
-      const escolhidos = ids.map((id) => produtos.find((p) => p.id === id)).filter((p) => p != null);
+      const escolhidos = ids.map((id) => disponiveis.find((p) => chaveDoCartao(p) === id)).filter((p) => p != null);
       const arquivos: File[] = [];
       for (const p of escolhidos) arquivos.push(await gerarImagemStatus(p, loja, categorias.find((c) => c.id === p.categoria_id)?.nome));
       setImagens(arquivos.map((arquivo) => ({ arquivo, url: URL.createObjectURL(arquivo) })));

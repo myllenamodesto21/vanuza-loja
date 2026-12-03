@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { formatarMoeda } from "@/lib/formatacao";
-import { descontoPercentual, emPromocao, ehNovo, urlFoto, type Categoria, type Produto } from "@/lib/produtos";
+import { chaveDoCartao, descontoPercentual, emPromocao, ehNovo, hrefDoProduto, urlFoto, type Categoria, type Produto } from "@/lib/produtos";
 import { cn } from "@/lib/utils";
 
 const TEMPO = 5500;
@@ -68,8 +68,8 @@ export function Vitrine({ produtos, categorias }: { produtos: Produto[]; categor
           const promo = emPromocao(p);
           return (
             <Link
-              key={p.id}
-              href={`/produto/${p.id}`}
+              key={chaveDoCartao(p)}
+              href={hrefDoProduto(p)}
               onClick={(e) => {
                 if (arrastou.current) e.preventDefault();
               }}
@@ -115,7 +115,7 @@ export function Vitrine({ produtos, categorias }: { produtos: Produto[]; categor
           <>
             <div className="absolute inset-x-5 top-4 z-20 flex gap-1.5">
               {produtos.map((p, i) => (
-                <button key={p.id} type="button" onClick={() => ir(i)} className="h-4 flex-1 py-1.5" aria-label={`Peça ${i + 1}`}>
+                <button key={chaveDoCartao(p)} type="button" onClick={() => ir(i)} className="h-4 flex-1 py-1.5" aria-label={`Peça ${i + 1}`}>
                   <span className="block h-[2px] overflow-hidden bg-creme/30">
                     <span
                       key={`${i}-${atual}`}

@@ -4,7 +4,7 @@ import { connection } from "next/server";
 
 import { AbasCategorias } from "@/components/loja/categorias";
 import { ListaFiltrada } from "@/components/loja/lista-filtrada";
-import { listarCategorias, listarProdutos, listarTemas } from "@/lib/dados";
+import { listarCatalogo, listarCategorias, listarTemas } from "@/lib/dados";
 import { categoriasDoDepartamento, estaNaCategoriaOuFilhas, subcategorias } from "@/lib/produtos";
 
 type Props = { params: Promise<{ slug: string }>; searchParams: Promise<Record<string, string | undefined>> };
@@ -20,7 +20,7 @@ export default async function PaginaCategoria({ params, searchParams }: Props) {
   await connection();
   const { slug } = await params;
   const filtros = await searchParams;
-  const [categorias, produtos, temas] = await Promise.all([listarCategorias(), listarProdutos(), listarTemas()]);
+  const [categorias, produtos, temas] = await Promise.all([listarCategorias(), listarCatalogo(), listarTemas()]);
   const categoria = categorias.find((c) => c.slug === slug);
   if (!categoria) notFound();
 

@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { descontoPercentual, ehNovo, emPromocao, produtoEsgotado, quantasOpcoes, ultimasPecas, type Produto } from "@/lib/produtos";
+import { descontoPercentual, ehNovo, emPromocao, produtoEsgotado, quantasOpcoes, ultimasPecas, chaveDoCartao, hrefDoProduto, type Produto } from "@/lib/produtos";
 import { cn } from "@/lib/utils";
 
 import { FotoProduto } from "./foto-produto";
@@ -29,7 +29,7 @@ export function Selos({ produto }: { produto: Produto }) {
 export function CartaoProduto({ produto, indice = 0, escuro = false }: { produto: Produto; indice?: number; escuro?: boolean }) {
   return (
     <Link
-      href={`/produto/${produto.id}`}
+      href={hrefDoProduto(produto)}
       className="group block animate-surgir"
       style={{ animationDelay: `${Math.min(indice, 8) * 45}ms` }}
     >
@@ -68,7 +68,7 @@ export function GradeProdutos({ produtos }: { produtos: Produto[] }) {
   return (
     <div className="grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
       {produtos.map((p, i) => (
-        <CartaoProduto key={p.id} produto={p} indice={i} />
+        <CartaoProduto key={chaveDoCartao(p)} produto={p} indice={i} />
       ))}
     </div>
   );

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { connection } from "next/server";
 
 import { ListaFiltrada } from "@/components/loja/lista-filtrada";
-import { listarCategorias, listarProdutos, listarTemas } from "@/lib/dados";
+import { listarCatalogo, listarCategorias, listarTemas } from "@/lib/dados";
 import { categoriasDoDepartamento, DEPARTAMENTOS, estaNoDepartamento, PUBLICOS } from "@/lib/produtos";
 
 export const metadata: Metadata = { title: "Produtos" };
@@ -12,7 +12,7 @@ type Busca = { q?: string; departamento?: string; categoria?: string; publico?: 
 export default async function Buscar({ searchParams }: { searchParams: Promise<Busca> }) {
   await connection();
   const filtros = await searchParams;
-  const [categorias, produtos, temas] = await Promise.all([listarCategorias(), listarProdutos(), listarTemas()]);
+  const [categorias, produtos, temas] = await Promise.all([listarCategorias(), listarCatalogo(), listarTemas()]);
   const departamento = DEPARTAMENTOS.find((d) => d.id === filtros.departamento);
   const doMundo = departamento ? produtos.filter((p) => estaNoDepartamento(p, departamento.id, categorias)) : produtos;
   const chips = departamento ? categoriasDoDepartamento(categorias, departamento.id) : categorias.filter((c) => !c.pai_id);
