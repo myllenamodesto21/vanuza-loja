@@ -13,6 +13,7 @@ export const MARCAS: Marca[] = [
   { nome: "O Boticário", busca: "boticário", estilo: "font-titulo text-[19px] font-light italic tracking-tight" },
   { nome: "Eudora", busca: "eudora", estilo: "font-titulo text-[17px] font-light uppercase tracking-[0.32em]" },
   { nome: "Quem disse, Berenice?", busca: "berenice", estilo: "font-titulo text-[16px] font-medium lowercase tracking-tight" },
+  { nome: "Avon", busca: "avon", estilo: "font-titulo text-[18px] font-normal uppercase tracking-[0.18em]" },
   { nome: "O.U.i Paris", busca: "o.u.i", estilo: "font-titulo text-[17px] font-light uppercase tracking-[0.22em]" },
   { nome: "Di'Paz Calçados", busca: "di'paz", estilo: "font-titulo text-[17px] font-normal tracking-[0.06em]" },
 ];
