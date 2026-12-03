@@ -24,34 +24,34 @@ function detalhes(item: Pick<ItemSacola, "tamanho" | "cor">) {
   return [item.tamanho && (/ml$/i.test(item.tamanho) ? item.tamanho : `Tam. ${item.tamanho}`), item.cor && `Cor ${item.cor}`].filter(Boolean);
 }
 
-function linkCurto(site: string, id: string) {
-  return `${site.replace(/^https?:\/\//, "")}/produto/${id}`;
-}
-
-// Mensagem que chega no WhatsApp da loja: limpa, com o que importa em negrito.
-export function mensagemDoPedido(itens: ItemSacola[], site: string) {
+// Mensagem que chega no WhatsApp da loja: só as peças, limpa, com o que importa em negrito.
+// O código (ex.: #K7Q2) é o mesmo do pedido na gestão.
+export function mensagemDoPedido(itens: ItemSacola[], codigo?: string) {
   const blocos = itens.map((i) =>
-    [
-      `*${i.quantidade > 1 ? `${i.quantidade}x ` : ""}${i.nome}*`,
-      [...detalhes(i), formatarMoeda(i.preco * i.quantidade)].join(" · "),
-      linkCurto(site, i.produtoId),
-    ].join("\n"),
+    [`*${i.quantidade > 1 ? `${i.quantidade}x ` : ""}${i.nome}*`, [...detalhes(i), formatarMoeda(i.preco * i.quantidade)].join(" · ")].join("\n"),
   );
   const total = itens.reduce((soma, i) => soma + i.preco * i.quantidade, 0);
-  return ["Oi, Vanuza! ✨", "Quero fazer um pedido pelo catálogo:", "", blocos.join("\n\n"), "", `*Total: ${formatarMoeda(total)}*`, "", "Ainda tem disponível?"].join("\n");
+  return [
+    "Oi, Vanuza! ✨",
+    "Quero fazer um pedido pelo catálogo:",
+    "",
+    blocos.join("\n\n"),
+    "",
+    `*Total: ${formatarMoeda(total)}*`,
+    ...(codigo ? [`Pedido #${codigo}`] : []),
+    "",
+    "Ainda tem disponível?",
+  ].join("\n");
 }
 
-export function mensagemDeUmProduto(
-  item: Pick<ItemSacola, "nome" | "preco" | "tamanho" | "cor" | "produtoId">,
-  site: string,
-) {
+export function mensagemDeUmProduto(item: Pick<ItemSacola, "nome" | "preco" | "tamanho" | "cor" | "quantidade">, codigo?: string) {
   return [
     "Oi, Vanuza! ✨",
     "Tenho interesse nesta peça:",
     "",
     `*${item.nome}*`,
     [...detalhes(item), formatarMoeda(item.preco)].join(" · "),
-    linkCurto(site, item.produtoId),
+    ...(codigo ? ["", `Pedido #${codigo}`] : []),
     "",
     "Ainda tem disponível?",
   ].join("\n");

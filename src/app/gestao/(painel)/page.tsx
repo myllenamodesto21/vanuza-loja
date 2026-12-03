@@ -41,7 +41,8 @@ function CartaoDigital() {
 }
 
 export default function InicioGestao() {
-  const { produtos, sair, avisar, nome } = useGestao();
+  const { produtos, pedidos, sair, avisar, nome } = useGestao();
+  const pedidosNovos = pedidos.filter((p) => p.situacao === "novo");
   const hoje = hojeISO();
   const aVenda = produtos.filter((p) => p.visivel && !p.esgotado);
   const promo = produtos.filter((p) => p.visivel && emPromocao(p, hoje));
@@ -92,6 +93,17 @@ export default function InicioGestao() {
           <CartaoDigital />
         </Suspense>
       </div>
+
+      {pedidosNovos.length > 0 && (
+        <Link href="/gestao/pedidos" className="mt-4 flex animate-surgir items-center gap-3 rounded-3xl bg-chocolate p-4 text-creme active:scale-[0.98]">
+          <span className="ouro-rose grid size-12 shrink-0 place-items-center rounded-full text-lg font-semibold text-chocolate">{pedidosNovos.length}</span>
+          <span className="flex-1">
+            <span className="block font-medium">{pedidosNovos.length === 1 ? "Pedido novo pelo site" : "Pedidos novos pelo site"}</span>
+            <span className="block text-sm text-creme/70">Toque para ver o que as clientes escolheram</span>
+          </span>
+          <ChevronRight className="size-5 text-rose" />
+        </Link>
+      )}
 
       <div className="mt-4 grid grid-cols-2 gap-3">
         {numeros.map(({ nome, valor, Icone, href }) => (

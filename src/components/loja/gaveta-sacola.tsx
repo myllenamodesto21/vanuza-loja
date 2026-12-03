@@ -6,7 +6,8 @@ import { useEffect } from "react";
 
 import { formatarMoeda } from "@/lib/formatacao";
 import { urlFoto } from "@/lib/produtos";
-import { enderecoDoSite, linkWhatsapp, mensagemDoPedido } from "@/lib/whatsapp";
+import { novoCodigo, registrarPedido } from "@/lib/pedidos";
+import { linkWhatsapp, mensagemDoPedido } from "@/lib/whatsapp";
 
 import { IconeWhatsapp } from "./icone-whatsapp";
 import { useSacola } from "./sacola";
@@ -28,7 +29,14 @@ export function GavetaSacola({ whatsapp }: { whatsapp: string }) {
 
   if (!aberta) return null;
 
-  const pedido = linkWhatsapp(whatsapp, mensagemDoPedido(sacola.itens, enderecoDoSite()));
+  const pedido = linkWhatsapp(whatsapp, mensagemDoPedido(sacola.itens));
+
+  // Na hora do toque: gera o código, põe na mensagem e guarda o pedido para a gestão.
+  function aoPedir(e: React.MouseEvent<HTMLAnchorElement>) {
+    const codigo = novoCodigo();
+    e.currentTarget.href = linkWhatsapp(whatsapp, mensagemDoPedido(sacola.itens, codigo));
+    registrarPedido(codigo, sacola.itens);
+  }
 
   return (
     <div className="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label="Sacola">
@@ -96,6 +104,7 @@ export function GavetaSacola({ whatsapp }: { whatsapp: string }) {
               </div>
               <a
                 href={pedido}
+                onClick={aoPedir}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mb-2 flex h-14 items-center justify-center gap-2.5 rounded-[4px] bg-chocolate text-[12.5px] uppercase tracking-[0.14em] text-creme transition active:scale-[0.98]"

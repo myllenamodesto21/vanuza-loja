@@ -1,21 +1,25 @@
 "use client";
 
-import { BadgePercent, House, Package, Plus, Smartphone } from "lucide-react";
+import { House, Package, Plus, ReceiptText, Smartphone } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 import { cn } from "@/lib/utils";
 
+import { useGestao } from "./provedor";
+
 const ITENS = [
   { href: "/gestao", nome: "Início", Icone: House },
   { href: "/gestao/produtos", nome: "Produtos", Icone: Package },
   null,
-  { href: "/gestao/promocoes", nome: "Promoções", Icone: BadgePercent },
+  { href: "/gestao/pedidos", nome: "Pedidos", Icone: ReceiptText },
   { href: "/gestao/status", nome: "Status", Icone: Smartphone },
 ] as const;
 
 export function CascaGestao({ children }: { children: React.ReactNode }) {
   const caminho = usePathname();
+  const { pedidos } = useGestao();
+  const novos = pedidos.filter((p) => p.situacao === "novo").length;
   const noFormulario = /^\/gestao\/produtos\/(novo|[0-9a-f-]{36})$/.test(caminho);
 
   return (
@@ -50,7 +54,12 @@ export function CascaGestao({ children }: { children: React.ReactNode }) {
                     ativo ? "text-chocolate" : "text-cacau/70",
                   )}
                 >
-                  <Icone className="size-[22px]" strokeWidth={ativo ? 2 : 1.6} />
+                  <span className="relative">
+                    <Icone className="size-[22px]" strokeWidth={ativo ? 2 : 1.6} />
+                    {href === "/gestao/pedidos" && novos > 0 && (
+                      <span className="absolute -right-2 -top-1.5 grid min-w-4 place-items-center rounded-full bg-promo px-1 text-[9px] font-semibold text-white">{novos}</span>
+                    )}
+                  </span>
                   <span className={cn(ativo && "font-medium")}>{nome}</span>
                 </Link>
               );

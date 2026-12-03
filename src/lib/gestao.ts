@@ -3,6 +3,7 @@
 // Leituras e gravações da gestão, direto do celular. Quem confere a permissão é o banco (RLS).
 
 import { prepararFoto } from "./imagens";
+import type { Pedido } from "./pedidos";
 import {
   COLUNAS_PRODUTO,
   COLUNAS_PRODUTO_BASE,
@@ -43,7 +44,7 @@ export async function meuNome() {
 
 export async function listarTudo() {
   const sb = supabaseNavegador();
-  const [produtos, categorias, loja] = await Promise.all([
+  const [produtos, categorias, loja, pedidos] = await Promise.all([
     sb
       .from("produtos")
       .select(COLUNAS_PRODUTO)
@@ -53,6 +54,8 @@ export async function listarTudo() {
       ),
     sb.from("categorias").select("id, nome, slug, icone, ordem, ativa").order("ordem"),
     sb.from("loja").select("nome, frase, whatsapp, endereco, instagram, horario").eq("id", 1).maybeSingle(),
+    // Sem a tabela de pedidos (migração de 03/12/2026 ainda não rodou), a lista fica vazia.
+    sb.from("pedidos").select("*").order("criado_em", { ascending: false }).limit(300),
   ]);
   falhou(produtos.error, "Não deu para carregar os produtos.");
   falhou(categorias.error, "Não deu para carregar as categorias.");
@@ -61,6 +64,7 @@ export async function listarTudo() {
     produtos: (produtos.data ?? []).map((p: Record<string, unknown>) => normalizarProduto(p)),
     categorias: (categorias.data ?? []) as Categoria[],
     loja: loja.data as Loja | null,
+    pedidos: ((pedidos.error ? [] : pedidos.data) ?? []).map((p: Pedido) => ({ ...p, total: Number(p.total) })) as Pedido[],
   };
 }
 
@@ -166,4 +170,19 @@ export async function salvarCategorias(categorias: Categoria[], removidas: strin
 export async function salvarLoja(loja: Loja) {
   const { error } = await supabaseNavegador().from("loja").update(loja).eq("id", 1);
   falhou(error, "Não deu para salvar os dados da loja.");
+}
+
+export async function marcarPedido(id: string, situacao: Pedido["situacao"], baixarEstoque = true) {
+  const { error } = await supabaseNavegador().rpc("marcar_pedido", { p_id: id, p_situacao: situacao, p_baixar_estoque: baixarEstoque });
+  falhou(error, "Não deu para marcar o pedido.");
+}
+
+export async function salvarDetalhesPedido(id: string, dados: { cliente: string | null; observacao: string | null }) {
+  const { error } = await supabaseNavegador().from("pedidos").update(dados).eq("id", id);
+  falhou(error, "Não deu para salvar.");
+}
+
+export async function excluirPedido(id: string) {
+  const { error } = await supabaseNavegador().from("pedidos").delete().eq("id", id);
+  falhou(error, "Não deu para excluir.");
 }

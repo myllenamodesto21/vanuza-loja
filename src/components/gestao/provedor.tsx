@@ -4,6 +4,7 @@ import { Loader2, LogOut } from "lucide-react";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 
 import { listarTudo, meuNome, souAdmin } from "@/lib/gestao";
+import type { Pedido } from "@/lib/pedidos";
 import { LOJA_PADRAO, type Categoria, type Loja, type Produto } from "@/lib/produtos";
 import { supabaseNavegador } from "@/lib/supabase/navegador";
 
@@ -13,6 +14,7 @@ type Gestao = {
   produtos: Produto[];
   categorias: Categoria[];
   loja: Loja;
+  pedidos: Pedido[];
   nome: string;
   recarregar: () => Promise<void>;
   avisar: (texto: string, tipo?: Aviso["tipo"], acao?: Aviso["acao"]) => void;
@@ -26,6 +28,7 @@ export function ProvedorGestao({ children }: { children: React.ReactNode }) {
   const [produtos, setProdutos] = useState<Produto[]>([]);
   const [categorias, setCategorias] = useState<Categoria[]>([]);
   const [loja, setLoja] = useState<Loja>(LOJA_PADRAO);
+  const [pedidos, setPedidos] = useState<Pedido[]>([]);
   const [avisos, setAvisos] = useState<Aviso[]>([]);
   const [nome, setNome] = useState("");
   const [detalhe, setDetalhe] = useState("");
@@ -35,6 +38,7 @@ export function ProvedorGestao({ children }: { children: React.ReactNode }) {
     setProdutos(dados.produtos);
     setCategorias(dados.categorias);
     if (dados.loja) setLoja(dados.loja);
+    setPedidos(dados.pedidos);
   }, []);
 
   useEffect(() => {
@@ -68,8 +72,8 @@ export function ProvedorGestao({ children }: { children: React.ReactNode }) {
   }, []);
 
   const valor = useMemo(
-    () => ({ produtos, categorias, loja, nome, recarregar, avisar, sair }),
-    [produtos, categorias, loja, nome, recarregar, avisar, sair],
+    () => ({ produtos, categorias, loja, pedidos, nome, recarregar, avisar, sair }),
+    [produtos, categorias, loja, pedidos, nome, recarregar, avisar, sair],
   );
 
   if (estado !== "pronto") {

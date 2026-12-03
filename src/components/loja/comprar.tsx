@@ -4,6 +4,7 @@ import { Check, Share2, ShoppingBag } from "lucide-react";
 import { useState } from "react";
 
 import { nomeDasOpcoes, precoAtual, type Produto } from "@/lib/produtos";
+import { novoCodigo, registrarPedido } from "@/lib/pedidos";
 import { enderecoDoSite, linkWhatsapp, mensagemDeUmProduto } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
 
@@ -86,7 +87,7 @@ export function Comprar({ produto, whatsapp }: { produto: Produto; whatsapp: str
           Esgotado no momento. Chame a Vanuza: pode chegar de novo ou ter algo parecido.
         </p>
         <a
-          href={linkWhatsapp(whatsapp, `Oi, Vanuza! O "${produto.nome}" vai voltar? ${enderecoDoSite()}/produto/${produto.id}`)}
+          href={linkWhatsapp(whatsapp, `Oi, Vanuza! ✨\nA peça *${produto.nome}* vai voltar?`)}
           target="_blank"
           rel="noopener noreferrer"
           className="flex h-13 items-center justify-center gap-2.5 rounded-[4px] bg-chocolate text-[13px] uppercase tracking-[0.14em] text-creme"
@@ -120,9 +121,12 @@ export function Comprar({ produto, whatsapp }: { produto: Produto; whatsapp: str
             {adicionado ? "Na sacola" : "Sacola"}
           </button>
           <a
-            href={linkWhatsapp(whatsapp, mensagemDeUmProduto(item, enderecoDoSite()))}
+            href={linkWhatsapp(whatsapp, mensagemDeUmProduto({ ...item, quantidade: 1 }))}
             onClick={(e) => {
-              if (!conferir()) e.preventDefault();
+              if (!conferir()) return e.preventDefault();
+              const codigo = novoCodigo();
+              e.currentTarget.href = linkWhatsapp(whatsapp, mensagemDeUmProduto({ ...item, quantidade: 1 }, codigo));
+              registrarPedido(codigo, [{ ...item, quantidade: 1 }]);
             }}
             target="_blank"
             rel="noopener noreferrer"

@@ -51,3 +51,13 @@ export function precoParaCampo(valor: number | null | undefined) {
   if (valor == null) return "";
   return valor.toFixed(2).replace(".", ",");
 }
+
+// "hoje, 14:32", "ontem, 09:10" ou "03/12, 14:32" (horário de Manaus).
+export function formatarQuando(iso: string, agora = new Date()) {
+  const quando = new Date(iso);
+  const hora = new Intl.DateTimeFormat("pt-BR", { timeZone: FUSO, hour: "2-digit", minute: "2-digit" }).format(quando);
+  const dia = hojeISO(quando);
+  if (dia === hojeISO(agora)) return `hoje, ${hora}`;
+  if (dia === somarDias(hojeISO(agora), -1)) return `ontem, ${hora}`;
+  return `${formatarDiaMes(dia)}, ${hora}`;
+}
