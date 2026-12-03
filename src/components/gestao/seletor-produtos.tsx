@@ -1,6 +1,6 @@
 "use client";
 
-import { Search } from "lucide-react";
+import { Search } from "@/components/icones";
 import { useMemo, useState } from "react";
 
 import { FotoProduto } from "@/components/loja/foto-produto";

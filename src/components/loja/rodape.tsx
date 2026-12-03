@@ -1,4 +1,4 @@
-import { MapPin } from "lucide-react";
+import { MapPin } from "@/components/icones";
 import Link from "next/link";
 
 import type { Loja } from "@/lib/produtos";

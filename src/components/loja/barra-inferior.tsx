@@ -1,6 +1,6 @@
 "use client";
 
-import { BadgePercent, House, LayoutGrid, ShoppingBag } from "lucide-react";
+import { BadgePercent, House, Menu, ShoppingBag } from "@/components/icones";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -10,7 +10,6 @@ import { useSacola } from "./sacola";
 
 const ITENS = [
   { href: "/", nome: "Início", Icone: House },
-  { href: "/buscar", nome: "Produtos", Icone: LayoutGrid },
   { href: "/promocoes", nome: "Promoções", Icone: BadgePercent },
 ];
 
@@ -33,10 +32,16 @@ export function BarraInferior() {
   return (
     <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-linho bg-creme/95 backdrop-blur-xl md:hidden" style={{ paddingBottom: "env(safe-area-inset-bottom)" }}>
       <div className="flex items-stretch">
+        <button type="button" onClick={sacola.abrirMenu} className="order-1 flex flex-1 active:opacity-60">
+          <Item ativo={sacola.menuAberto}>
+            <Menu className="size-[20px]" />
+            Menu
+          </Item>
+        </button>
         {ITENS.map(({ href, nome, Icone }) => {
           const ativo = href === "/" ? caminho === "/" : caminho.startsWith(href);
           return (
-            <Link key={href} href={href} className="flex flex-1 active:opacity-60">
+            <Link key={href} href={href} className={cn("flex flex-1 active:opacity-60", href === "/" ? "order-0" : "order-2")}>
               <Item ativo={ativo}>
                 <Icone className="size-[20px]" strokeWidth={1.25} />
                 {nome}
@@ -44,7 +49,7 @@ export function BarraInferior() {
             </Link>
           );
         })}
-        <button type="button" onClick={sacola.abrir} className="flex flex-1 active:opacity-60">
+        <button type="button" onClick={sacola.abrir} className="order-3 flex flex-1 active:opacity-60">
           <Item ativo={false}>
             <span className="relative">
               <ShoppingBag className="size-[20px]" strokeWidth={1.25} />

@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { descontoPercentual, ehNovo, emPromocao, ultimasPecas, type Produto } from "@/lib/produtos";
+import { descontoPercentual, ehNovo, emPromocao, produtoEsgotado, quantasOpcoes, ultimasPecas, type Produto } from "@/lib/produtos";
 import { cn } from "@/lib/utils";
 
 import { FotoProduto } from "./foto-produto";
@@ -8,7 +8,7 @@ import { Preco } from "./preco";
 
 export function Selos({ produto }: { produto: Produto }) {
   const selos: { texto: string; classe: string }[] = [];
-  if (produto.esgotado) selos.push({ texto: "Esgotado", classe: "bg-chocolate/85 text-creme" });
+  if (produtoEsgotado(produto)) selos.push({ texto: "Esgotado", classe: "bg-chocolate/85 text-creme" });
   else {
     if (emPromocao(produto)) selos.push({ texto: `-${descontoPercentual(produto)}%`, classe: "bg-promo text-white" });
     if (ehNovo(produto)) selos.push({ texto: "Novo", classe: "bg-creme/95 text-chocolate" });
@@ -40,11 +40,15 @@ export function CartaoProduto({ produto, indice = 0, escuro = false }: { produto
           prioridade={indice < 4}
           className={cn(
             "aspect-[4/5] w-full transition duration-500 group-hover:scale-[1.04] group-active:scale-[0.98]",
-            produto.esgotado && "opacity-55 grayscale-[35%]",
+            produtoEsgotado(produto) && "opacity-55 grayscale-[35%]",
           )}
         />
         <Selos produto={produto} />
-        {produto.fotos.length > 1 && (
+        {produto.variacoes.length > 1 ? (
+          <span className="absolute bottom-2 right-2 rounded-[3px] bg-creme/90 px-1.5 py-[3px] text-[9.5px] uppercase tracking-[0.12em] text-chocolate backdrop-blur">
+            {quantasOpcoes(produto)}
+          </span>
+        ) : produto.fotos.length > 1 && (
           <span className="absolute bottom-2 right-2 rounded-[3px] bg-chocolate/55 px-1.5 py-[3px] text-[9.5px] uppercase tracking-[0.12em] text-creme backdrop-blur">
             {produto.fotos.length} fotos
           </span>

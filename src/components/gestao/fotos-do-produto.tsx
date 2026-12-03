@@ -1,6 +1,6 @@
 "use client";
 
-import { Camera, ChevronLeft, ChevronRight, ImagePlus, Loader2, Star, X } from "lucide-react";
+import { Camera, ChevronLeft, ChevronRight, ImagePlus, Loader2, Star, X } from "@/components/icones";
 import { useRef, useState, type Dispatch, type SetStateAction } from "react";
 
 import { enviarFoto } from "@/lib/gestao";

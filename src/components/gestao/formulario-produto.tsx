@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, ExternalLink, Loader2, Plus, Smartphone, Trash2, X } from "lucide-react";
+import { Check, ExternalLink, Loader2, Plus, Smartphone, Trash2, X } from "@/components/icones";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -8,11 +8,13 @@ import { useState } from "react";
 import { IconeCategoria, iconeDaCategoria } from "@/components/icone-categoria";
 import { formatarData, formatarMoeda, hojeISO, lerPreco, precoParaCampo, somarDias } from "@/lib/formatacao";
 import { excluirProdutos, removerFotos, salvarProduto, type DadosProduto } from "@/lib/gestao";
-import { ATALHOS_TAMANHOS, categoriasDoProduto, grupoDeTamanhoDaCategoria, nomeDasOpcoes, type Produto } from "@/lib/produtos";
+import { ATALHOS_TAMANHOS, categoriasDoProduto, grupoDeTamanhoDaCategoria, nomeDasOpcoes, PUBLICOS, type Produto, type Publico, type Variacao } from "@/lib/produtos";
+import { MARCAS } from "@/lib/marcas";
 import { cn } from "@/lib/utils";
 
 import { Bloco, classeCampo, Interruptor, Pilula } from "./campos";
 import { FotosDoProduto } from "./fotos-do-produto";
+import { OpcoesDoProduto } from "./opcoes-do-produto";
 import { useGestao } from "./provedor";
 import { TopoGestao } from "./casca";
 
@@ -24,7 +26,7 @@ function fimDoMes(hoje: string) {
 }
 
 export function FormularioProduto({ produto }: { produto?: Produto }) {
-  const { categorias, recarregar, avisar } = useGestao();
+  const { categorias, temas, menuNovo, recarregar, avisar } = useGestao();
   const router = useRouter();
   const hoje = hojeISO();
 
@@ -55,6 +57,11 @@ export function FormularioProduto({ produto }: { produto?: Produto }) {
   const [destaque, setDestaque] = useState(produto?.destaque ?? false);
   const [visivel, setVisivel] = useState(produto?.visivel ?? true);
   const [esgotado, setEsgotado] = useState(produto?.esgotado ?? false);
+  const [marca, setMarca] = useState<string>(produto?.marca ?? "");
+  const [publico, setPublico] = useState<Publico[]>(produto?.publico ?? []);
+  const [temasIds, setTemasIds] = useState<string[]>(produto?.temas ?? []);
+  const [nomeVariacoes, setNomeVariacoes] = useState(produto?.nome_variacoes ?? "Fragrância");
+  const [variacoes, setVariacoes] = useState<Variacao[]>(produto?.variacoes ?? []);
   const [salvando, setSalvando] = useState(false);
   const [erros, setErros] = useState<Record<string, string>>({});
   const [salvo, setSalvo] = useState<string | null>(null);
@@ -114,6 +121,11 @@ export function FormularioProduto({ produto }: { produto?: Produto }) {
       visivel,
       destaque,
       fotos,
+      marca: marca.trim() || null,
+      publico,
+      temas: temasIds,
+      nome_variacoes: variacoes.length ? nomeVariacoes : null,
+      variacoes: variacoes.filter((v) => v.nome.trim()).map((v) => ({ ...v, nome: v.nome.trim(), foto: v.foto && fotos.includes(v.foto) ? v.foto : null })),
     };
 
     setSalvando(true);
@@ -244,6 +256,35 @@ export function FormularioProduto({ produto }: { produto?: Produto }) {
           )}
         </Bloco>
 
+        {menuNovo ? (
+          <>
+            <Bloco titulo="Marca">
+              <div className="flex flex-wrap gap-2">
+                {MARCAS.map((m) => (
+                  <Pilula key={m.nome} ativa={marca === m.nome} onClick={() => setMarca(marca === m.nome ? "" : m.nome)}>
+                    {m.nome}
+                  </Pilula>
+                ))}
+              </div>
+              <input value={MARCAS.some((m) => m.nome === marca) ? "" : marca} onChange={(e) => setMarca(e.target.value.slice(0, 40))} placeholder="Outra marca" className={cn(classeCampo, "mt-2 h-11 text-base")} />
+            </Bloco>
+
+            <Bloco titulo="Para quem" dica="A cliente filtra por Ela, Ele ou Infantil em qualquer categoria.">
+              <div className="flex flex-wrap gap-2">
+                {PUBLICOS.map((p) => (
+                  <Pilula key={p.id} ativa={publico.includes(p.id)} onClick={() => setPublico(publico.includes(p.id) ? publico.filter((x) => x !== p.id) : [...publico, p.id])}>
+                    {p.nome}
+                  </Pilula>
+                ))}
+              </div>
+            </Bloco>
+          </>
+        ) : (
+          <p className="rounded-3xl bg-areia/70 p-4 text-sm text-cacau">
+            Marca, Para quem, Temas e Opções do produto aparecem aqui depois que o banco for atualizado (o SQL de 04/12).
+          </p>
+        )}
+
         <Bloco>
           <Interruptor ligado={comPromo} aoMudar={setComPromo} rotulo="Está em promoção" detalhe="Aparece com o preço riscado e o selo de desconto" />
           {comPromo && (
@@ -279,6 +320,17 @@ export function FormularioProduto({ produto }: { produto?: Produto }) {
             </div>
           )}
         </Bloco>
+
+        {menuNovo && (
+          <OpcoesDoProduto
+            nomeGrupo={nomeVariacoes}
+            aoMudarNome={setNomeVariacoes}
+            opcoes={variacoes}
+            aoMudar={setVariacoes}
+            fotos={fotos}
+            precoBase={valorPreco}
+          />
+        )}
 
         <Bloco titulo={nomeDasOpcoes(tamanhos) === "Volume" ? "Volume (ml)" : "Tamanhos"} dica="Toque para marcar o que tem. Perfume, cabelo e maquiagem: use a aba ml. Deixe vazio se for único.">
           <div className="sem-rolagem -mx-4 mb-3 flex gap-1.5 overflow-x-auto px-4">
@@ -337,6 +389,25 @@ export function FormularioProduto({ produto }: { produto?: Produto }) {
             <Interruptor ligado={esgotado} aoMudar={setEsgotado} rotulo="Esgotado" detalhe="Continua na loja, com o selo de esgotado" />
           )}
         </Bloco>
+
+        {menuNovo && (
+          <Bloco titulo="Temas" dica="Coleções da época: o produto aparece no tema quando ele estiver ligado.">
+            {temas.length ? (
+              <div className="flex flex-wrap gap-2">
+                {temas.map((t) => (
+                  <Pilula key={t.id} ativa={temasIds.includes(t.id)} onClick={() => setTemasIds(temasIds.includes(t.id) ? temasIds.filter((x) => x !== t.id) : [...temasIds, t.id])} className={cn(!t.ativo && "opacity-60")}>
+                    {t.nome}
+                  </Pilula>
+                ))}
+              </div>
+            ) : (
+              <p className="text-sm text-cacau">Nenhum tema criado.</p>
+            )}
+            <Link href="/gestao/temas" className="mt-3 inline-block text-sm text-cobre-escuro underline-offset-2 hover:underline">
+              Criar ou ligar temas
+            </Link>
+          </Bloco>
+        )}
 
         <Bloco titulo="Descrição" dica="Opcional: tecido, medidas, fragrância, detalhes.">
           <textarea value={descricao} onChange={(e) => setDescricao(e.target.value)} maxLength={1000} rows={4} className={cn(classeCampo, "h-auto py-3 text-base")} placeholder="Ex.: Tecido leve, não amassa, com forro." />

@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, Fingerprint, Loader2, Mail } from "lucide-react";
+import { ArrowLeft, Fingerprint, Loader2, Mail } from "@/components/icones";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 

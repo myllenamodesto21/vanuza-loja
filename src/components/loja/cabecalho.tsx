@@ -1,6 +1,6 @@
 "use client";
 
-import { Search, ShoppingBag } from "lucide-react";
+import { Menu, Search, ShoppingBag } from "@/components/icones";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
@@ -26,7 +26,15 @@ export function Cabecalho() {
         rolou ? "border-b border-linho bg-creme/90 backdrop-blur-xl" : "border-b border-transparent bg-creme",
       )}
     >
-      <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4">
+      <div className="mx-auto flex h-16 max-w-6xl items-center gap-2 px-4">
+        <button
+          type="button"
+          onClick={sacola.abrirMenu}
+          className="-ml-2 grid size-11 shrink-0 place-items-center rounded-full text-chocolate transition hover:bg-areia active:scale-90"
+          aria-label="Abrir menu"
+        >
+          <Menu className="size-[22px]" />
+        </button>
         <Link href="/" className="flex min-w-0 items-center gap-2.5" aria-label="Vanuza Empreendimentos, início">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/marca-pequena.webp" alt="" className="size-10 rounded-full" />
@@ -37,9 +45,9 @@ export function Cabecalho() {
         </Link>
 
         <nav className="ml-8 hidden items-center gap-7 text-[11.5px] uppercase tracking-[0.18em] text-cacau md:flex">
-          <Link href="/" className="hover:text-cobre">Início</Link>
+          <Link href="/buscar?departamento=beleza" className="hover:text-cobre">Beleza</Link>
+          <Link href="/buscar?departamento=moda" className="hover:text-cobre">Moda</Link>
           <Link href="/promocoes" className="hover:text-cobre">Promoções</Link>
-          <Link href="/buscar" className="hover:text-cobre">Todos os produtos</Link>
         </nav>
 
         <div className="ml-auto flex items-center gap-1">

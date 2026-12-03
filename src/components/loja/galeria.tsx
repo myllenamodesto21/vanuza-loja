@@ -1,10 +1,12 @@
 "use client";
 
-import { X } from "lucide-react";
+import { X } from "@/components/icones";
 import { useEffect, useRef, useState } from "react";
 
 import { urlFoto } from "@/lib/produtos";
 import { cn } from "@/lib/utils";
+
+import { EVENTO_FOTO_DA_OPCAO } from "./comprar";
 
 import { FotoProduto } from "./foto-produto";
 
@@ -24,6 +26,17 @@ export function Galeria({ fotos, nome, children }: { fotos: string[]; nome: stri
     const el = trilho.current;
     if (el) el.scrollTo({ left: i * el.clientWidth, behavior: "smooth" });
   }
+
+  // A cliente escolheu uma opção (fragrância, cor): mostra a foto dela.
+  useEffect(() => {
+    function aoEscolher(e: Event) {
+      const i = fotos.indexOf((e as CustomEvent<string>).detail);
+      const el = trilho.current;
+      if (i >= 0 && el) el.scrollTo({ left: i * el.clientWidth, behavior: "smooth" });
+    }
+    window.addEventListener(EVENTO_FOTO_DA_OPCAO, aoEscolher);
+    return () => window.removeEventListener(EVENTO_FOTO_DA_OPCAO, aoEscolher);
+  }, [fotos]);
 
   useEffect(() => {
     if (cheia == null) return;

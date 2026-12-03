@@ -10,6 +10,9 @@ type Sacola = {
   total: number;
   aberta: boolean;
   pulo: number;
+  menuAberto: boolean;
+  abrirMenu: () => void;
+  fecharMenu: () => void;
   abrir: () => void;
   fechar: () => void;
   adicionar: (item: Omit<ItemSacola, "chave" | "quantidade">, quantidade?: number) => void;
@@ -35,6 +38,7 @@ export function ProvedorSacola({ children }: { children: React.ReactNode }) {
   const [itens, setItens] = useState<ItemSacola[]>([]);
   const [carregada, setCarregada] = useState(false);
   const [aberta, setAberta] = useState(false);
+  const [menuAberto, setMenuAberto] = useState(false);
   const [pulo, setPulo] = useState(0);
 
   useEffect(() => {
@@ -53,7 +57,7 @@ export function ProvedorSacola({ children }: { children: React.ReactNode }) {
   }, [itens, carregada]);
 
   const adicionar = useCallback<Sacola["adicionar"]>((item, quantidade = 1) => {
-    const chave = [item.produtoId, item.tamanho ?? "", item.cor ?? ""].join("|");
+    const chave = [item.produtoId, item.variacao?.id ?? "", item.tamanho ?? "", item.cor ?? ""].join("|");
     setItens((atuais) => {
       const existente = atuais.find((i) => i.chave === chave);
       if (existente) {
@@ -73,6 +77,9 @@ export function ProvedorSacola({ children }: { children: React.ReactNode }) {
       total: itens.reduce((s, i) => s + i.quantidade * i.preco, 0),
       aberta,
       pulo,
+      menuAberto,
+      abrirMenu: () => setMenuAberto(true),
+      fecharMenu: () => setMenuAberto(false),
       abrir: () => setAberta(true),
       fechar: () => setAberta(false),
       adicionar,
@@ -85,7 +92,7 @@ export function ProvedorSacola({ children }: { children: React.ReactNode }) {
       remover: (chave) => setItens((atuais) => atuais.filter((i) => i.chave !== chave)),
       esvaziar: () => setItens([]),
     }),
-    [itens, aberta, pulo, adicionar],
+    [itens, aberta, pulo, menuAberto, adicionar],
   );
 
   return <ContextoSacola.Provider value={valor}>{children}</ContextoSacola.Provider>;

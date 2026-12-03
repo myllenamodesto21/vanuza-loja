@@ -5,9 +5,12 @@
 import { prepararFoto } from "./imagens";
 import type { Pedido } from "./pedidos";
 import {
+  COLUNAS_CATEGORIA_TENTATIVAS,
   COLUNAS_PRODUTO,
-  COLUNAS_PRODUTO_BASE,
-  semColunaDeExtras,
+  COLUNAS_PRODUTO_TENTATIVAS,
+  faltaNoBanco,
+  normalizarCategoria,
+  type Tema,
   caminhoDaMiniatura,
   normalizarProduto,
   type Categoria,
@@ -42,29 +45,39 @@ export async function meuNome() {
   return (data as { nome: string } | null)?.nome || "";
 }
 
+type Resposta = { data: unknown; error: { message: string; code?: string } | null };
+
+// Tenta as listas de colunas da mais nova para a mais antiga (banco ainda sem a migração).
+async function comTentativas(tentativas: string[], ler: (colunas: string) => PromiseLike<Resposta>) {
+  let ultima: Resposta = { data: null, error: null };
+  for (const colunas of tentativas) {
+    ultima = await ler(colunas);
+    if (!faltaNoBanco(ultima.error)) break;
+  }
+  return ultima;
+}
+
 export async function listarTudo() {
   const sb = supabaseNavegador();
-  const [produtos, categorias, loja, pedidos] = await Promise.all([
-    sb
-      .from("produtos")
-      .select(COLUNAS_PRODUTO)
-      .order("criado_em", { ascending: false })
-      .then(async (r: { data: unknown; error: { message: string; code?: string } | null }) =>
-        semColunaDeExtras(r.error) ? await sb.from("produtos").select(COLUNAS_PRODUTO_BASE).order("criado_em", { ascending: false }) : r,
-      ),
-    sb.from("categorias").select("id, nome, slug, icone, ordem, ativa").order("ordem"),
+  const [produtos, categorias, loja, pedidos, temas] = await Promise.all([
+    comTentativas(COLUNAS_PRODUTO_TENTATIVAS, (c) => sb.from("produtos").select(c).order("criado_em", { ascending: false })),
+    comTentativas(COLUNAS_CATEGORIA_TENTATIVAS, (c) => sb.from("categorias").select(c).order("ordem")),
     sb.from("loja").select("nome, frase, whatsapp, endereco, instagram, horario").eq("id", 1).maybeSingle(),
-    // Sem a tabela de pedidos (migração de 03/12/2026 ainda não rodou), a lista fica vazia.
+    // Sem a tabela de pedidos ou de temas (migração ainda não rodou), a lista fica vazia.
     sb.from("pedidos").select("*").order("criado_em", { ascending: false }).limit(300),
+    sb.from("temas").select("id, nome, slug, icone, ativo, ordem").order("ordem"),
   ]);
   falhou(produtos.error, "Não deu para carregar os produtos.");
   falhou(categorias.error, "Não deu para carregar as categorias.");
   falhou(loja.error, "Não deu para carregar os dados da loja.");
   return {
-    produtos: (produtos.data ?? []).map((p: Record<string, unknown>) => normalizarProduto(p)),
-    categorias: (categorias.data ?? []) as Categoria[],
+    produtos: ((produtos.data ?? []) as Record<string, unknown>[]).map((p) => normalizarProduto(p)),
+    categorias: ((categorias.data ?? []) as Record<string, unknown>[]).map((c) => normalizarCategoria(c)),
     loja: loja.data as Loja | null,
     pedidos: ((pedidos.error ? [] : pedidos.data) ?? []).map((p: Pedido) => ({ ...p, total: Number(p.total) })) as Pedido[],
+    temas: ((temas.error ? [] : temas.data) ?? []) as Tema[],
+    // Banco já com a migração do menu (04/12/2026)? Sem ela, a tela esconde o que depende disso.
+    menuNovo: !temas.error,
   };
 }
 
@@ -75,17 +88,22 @@ export async function obterProdutoGestao(id: string) {
 }
 
 export async function salvarProduto(dados: DadosProduto, id?: string) {
-  try {
-    return await gravarProduto(dados, id);
-  } catch (e) {
-    // Banco ainda sem a coluna das categorias extras: salva só com a principal.
-    if (/categorias_extras/.test((e as Error).message)) {
-      const { categorias_extras: _extras, ...semExtras } = dados;
-      void _extras;
-      return gravarProduto(semExtras as DadosProduto, id);
+  // Banco ainda sem as colunas novas: salva o que ele aceita (do mais novo para o mais antigo).
+  const { publico, marca, temas, nome_variacoes, variacoes, ...semMenu } = dados;
+  void publico; void marca; void temas; void nome_variacoes; void variacoes;
+  const { categorias_extras, ...base } = semMenu;
+  void categorias_extras;
+  const tentativas: Partial<DadosProduto>[] = [dados, semMenu, base];
+  let erro: unknown;
+  for (const t of tentativas) {
+    try {
+      return await gravarProduto(t as DadosProduto, id);
+    } catch (e) {
+      erro = e;
+      if (!/column|schema cache|does not exist/i.test((e as Error).message)) throw e;
     }
-    throw e;
   }
+  throw erro;
 }
 
 async function gravarProduto(dados: DadosProduto, id?: string) {
@@ -155,15 +173,28 @@ export async function encerrarPromocao(ids: string[]) {
   falhou(error, "Não deu para encerrar a promoção.");
 }
 
+export async function salvarTemas(temas: Tema[], removidos: string[]) {
+  const sb = supabaseNavegador();
+  if (removidos.length) {
+    const { error } = await sb.from("temas").delete().in("id", removidos);
+    falhou(error, "Não deu para remover o tema.");
+  }
+  const { error } = await sb.from("temas").upsert(temas.map((t, i) => ({ ...t, ordem: i + 1 })));
+  falhou(error, "Não deu para salvar os temas.");
+}
+
 export async function salvarCategorias(categorias: Categoria[], removidas: string[]) {
   const sb = supabaseNavegador();
   if (removidas.length) {
     const { error } = await sb.from("categorias").delete().in("id", removidas);
     falhou(error, "Não deu para remover a categoria.");
   }
-  const { error } = await sb
-    .from("categorias")
-    .upsert(categorias.map((c, i) => ({ ...c, ordem: i + 1 })));
+  const linhas = categorias.map((c, i) => ({ ...c, ordem: i + 1 }));
+  let { error } = await sb.from("categorias").upsert(linhas);
+  if (faltaNoBanco(error)) {
+    // Banco ainda sem o menu Beleza/Moda: salva sem o mundo e a categoria de cima.
+    ({ error } = await sb.from("categorias").upsert(linhas.map(({ departamento: _d, pai_id: _p, ...c }) => (void _d, void _p, c))));
+  }
   falhou(error, "Não deu para salvar as categorias.");
 }
 

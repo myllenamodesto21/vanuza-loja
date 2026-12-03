@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, LayoutGrid, Loader2, LogOut } from "lucide-react";
+import { Check, LayoutGrid, Loader2, LogOut, Star } from "@/components/icones";
 import Link from "next/link";
 import { useState } from "react";
 
@@ -49,6 +49,11 @@ export default function AjustesDaLoja() {
       <Link href="/gestao/categorias" className="flex items-center gap-3 rounded-3xl bg-white/70 p-4 ring-1 ring-linho/60">
         <LayoutGrid className="size-5 text-cobre" />
         <span className="flex-1">Categorias</span>
+        <span className="text-cacau">›</span>
+      </Link>
+      <Link href="/gestao/temas" className="flex items-center gap-3 rounded-3xl bg-white/70 p-4 ring-1 ring-linho/60">
+        <Star className="size-5 text-cobre" />
+        <span className="flex-1">Temas (Natal, Dia das Mães...)</span>
         <span className="text-cacau">›</span>
       </Link>
 

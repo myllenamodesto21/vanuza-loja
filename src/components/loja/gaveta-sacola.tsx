@@ -1,6 +1,6 @@
 "use client";
 
-import { Minus, Plus, ShoppingBag, Trash2, X } from "lucide-react";
+import { Minus, Plus, ShoppingBag, Trash2, X } from "@/components/icones";
 import Link from "next/link";
 import { useEffect } from "react";
 
@@ -78,7 +78,7 @@ export function GavetaSacola({ whatsapp }: { whatsapp: string }) {
                         {item.nome}
                       </Link>
                       <span className="text-xs text-cacau">
-                        {[item.tamanho && (/ml$/i.test(item.tamanho) ? item.tamanho : `Tam. ${item.tamanho}`), item.cor].filter(Boolean).join(" · ")}
+                        {[item.variacao?.nome, item.tamanho && (/ml$/i.test(item.tamanho) ? item.tamanho : `Tam. ${item.tamanho}`), item.cor].filter(Boolean).join(" · ")}
                       </span>
                       <div className="mt-auto flex items-center justify-between pt-1">
                         <div className="flex items-center rounded-[4px] ring-1 ring-linho">

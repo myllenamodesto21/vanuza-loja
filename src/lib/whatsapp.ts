@@ -8,6 +8,7 @@ export type ItemSacola = {
   foto: string | null;
   tamanho: string | null;
   cor: string | null;
+  variacao?: { id: string; nome: string } | null;
   quantidade: number;
 };
 
@@ -20,8 +21,8 @@ export function telefoneBonito(numero: string) {
   return `(${n.slice(0, 2)}) ${n.slice(2, n.length - 4)}-${n.slice(-4)}`;
 }
 
-function detalhes(item: Pick<ItemSacola, "tamanho" | "cor">) {
-  return [item.tamanho && (/ml$/i.test(item.tamanho) ? item.tamanho : `Tam. ${item.tamanho}`), item.cor && `Cor ${item.cor}`].filter(Boolean);
+function detalhes(item: Pick<ItemSacola, "tamanho" | "cor" | "variacao">) {
+  return [item.variacao?.nome, item.tamanho && (/ml$/i.test(item.tamanho) ? item.tamanho : `Tam. ${item.tamanho}`), item.cor && `Cor ${item.cor}`].filter(Boolean);
 }
 
 // Mensagem que chega no WhatsApp da loja: só as peças, limpa, com o que importa em negrito.
@@ -44,7 +45,7 @@ export function mensagemDoPedido(itens: ItemSacola[], codigo?: string) {
   ].join("\n");
 }
 
-export function mensagemDeUmProduto(item: Pick<ItemSacola, "nome" | "preco" | "tamanho" | "cor" | "quantidade">, codigo?: string) {
+export function mensagemDeUmProduto(item: Pick<ItemSacola, "nome" | "preco" | "tamanho" | "cor" | "variacao" | "quantidade">, codigo?: string) {
   return [
     "Oi, Vanuza! ✨",
     "Tenho interesse nesta peça:",

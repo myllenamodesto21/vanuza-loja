@@ -1,18 +1,29 @@
+import type { Icon } from "@phosphor-icons/react";
 import {
   Baby,
   Backpack,
+  Bathtub,
+  Confetti,
   Crown,
-  Footprints,
-  Gem,
+  Diamond,
+  Dress,
+  Eyeglasses,
+  Flower,
   Gift,
-  Glasses,
+  HairDryer,
   Handbag,
   Heart,
-  Shirt,
-  Sparkles,
+  HighHeel,
+  Leaf,
+  Sneaker,
+  Snowflake,
+  Sparkle,
+  Star,
+  Sun,
+  TreeEvergreen,
+  TShirt,
   Watch,
-  type LucideProps,
-} from "lucide-react";
+} from "@phosphor-icons/react/ssr";
 
 type Props = { className?: string; strokeWidth?: number };
 
@@ -58,17 +69,6 @@ function Batom(props: Props) {
   );
 }
 
-function Cabelo(props: Props) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={props.strokeWidth ?? 1.5} strokeLinecap="round" strokeLinejoin="round" className={props.className} aria-hidden>
-      <path d="M12 3c-4 0-6.5 3-6.5 7 0 3.5-1 6-2 8 2 .8 4 .8 5.5-.5" />
-      <path d="M12 3c4 0 6.5 3 6.5 7 0 3.5 1 6 2 8-2 .8-4 .8-5.5-.5" />
-      <path d="M8.5 9.5c1.5-1 3.5-3 4-5 .8 2 2.5 3.8 3.5 4.5" />
-      <path d="M9 11.5c0 3 1.3 5 3 5s3-2 3-5" />
-    </svg>
-  );
-}
-
 function Pincel(props: Props) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={props.strokeWidth ?? 1.5} strokeLinecap="round" strokeLinejoin="round" className={props.className} aria-hidden>
@@ -79,19 +79,30 @@ function Pincel(props: Props) {
   );
 }
 
-const LUCIDE: Record<string, React.ComponentType<LucideProps>> = {
-  camisa: Shirt,
+const PHOSPHOR: Record<string, Icon> = {
+  vestido: Dress,
+  camisa: TShirt,
   infantil: Baby,
+  sapato: HighHeel,
+  tenis: Sneaker,
   bolsa: Handbag,
-  sparkles: Sparkles,
-  joia: Gem,
+  mochila: Backpack,
+  joia: Diamond,
   relogio: Watch,
-  oculos: Glasses,
+  oculos: Eyeglasses,
   presente: Gift,
   coracao: Heart,
-  tenis: Footprints,
-  mochila: Backpack,
   coroa: Crown,
+  sparkles: Sparkle,
+  cabelo: HairDryer,
+  banho: Bathtub,
+  natal: TreeEvergreen,
+  flor: Flower,
+  sol: Sun,
+  inverno: Snowflake,
+  festa: Confetti,
+  estrela: Star,
+  folha: Leaf,
 };
 
 const PROPRIOS: Record<string, (p: Props) => React.ReactElement> = {
@@ -99,7 +110,6 @@ const PROPRIOS: Record<string, (p: Props) => React.ReactElement> = {
   perfume: Perfume,
   sapato: Salto,
   batom: Batom,
-  cabelo: Cabelo,
   pincel: Pincel,
 };
 
@@ -114,6 +124,7 @@ export const ICONES_CATEGORIA: { chave: string; nome: string }[] = [
   { chave: "batom", nome: "Maquiagem" },
   { chave: "pincel", nome: "Pincel" },
   { chave: "cabelo", nome: "Cabelo" },
+  { chave: "banho", nome: "Corpo e banho" },
   { chave: "mochila", nome: "Mochila" },
   { chave: "joia", nome: "Joia" },
   { chave: "relogio", nome: "Relógio" },
@@ -129,6 +140,7 @@ const PELO_NOME: [RegExp, string][] = [
   [/maqui|make|batom|beleza/, "batom"],
   [/cabel|hair|capilar/, "cabelo"],
   [/kit|present|gift/, "presente"],
+  [/cosm[eé]t|corpo|banho|hidrat|skin/, "banho"],
   [/perfum|fragr/, "perfume"],
   [/femin|vestid|mulher/, "vestido"],
   [/mascul|homem|camis/, "camisa"],
@@ -147,9 +159,23 @@ export function iconeDaCategoria(c: { icone: string; nome: string; slug?: string
   return PELO_NOME.find(([re]) => re.test(texto))?.[1] ?? "sparkles";
 }
 
-export function IconeCategoria({ icone, className, strokeWidth = 1.5 }: { icone: string } & Props) {
+// Ícones dos temas (Natal, Dia das Mães, Verão...).
+export const ICONES_TEMA: { chave: string; nome: string }[] = [
+  { chave: "natal", nome: "Natal" },
+  { chave: "coracao", nome: "Coração" },
+  { chave: "flor", nome: "Flor" },
+  { chave: "sol", nome: "Verão" },
+  { chave: "inverno", nome: "Inverno" },
+  { chave: "festa", nome: "Festa" },
+  { chave: "estrela", nome: "Estrela" },
+  { chave: "presente", nome: "Presente" },
+  { chave: "folha", nome: "Natureza" },
+  { chave: "sparkles", nome: "Brilho" },
+];
+
+export function IconeCategoria({ icone, className }: { icone: string } & Props) {
   const Proprio = PROPRIOS[icone];
-  if (Proprio) return <Proprio className={className} strokeWidth={strokeWidth} />;
-  const Lucide = LUCIDE[icone] ?? Sparkles;
-  return <Lucide className={className} strokeWidth={strokeWidth} aria-hidden />;
+  if (Proprio) return <Proprio className={className} strokeWidth={1.2} />;
+  const Desenho = PHOSPHOR[icone] ?? Sparkle;
+  return <Desenho weight="light" className={className} aria-hidden />;
 }

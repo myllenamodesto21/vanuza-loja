@@ -1,15 +1,15 @@
 import Link from "next/link";
 
 import { IconeCategoria, iconeDaCategoria } from "@/components/icone-categoria";
-import { estaNaCategoria, urlFoto, type Categoria, type Produto } from "@/lib/produtos";
+import { estaNaCategoriaOuFilhas, urlFoto, type Categoria, type Produto } from "@/lib/produtos";
 import { cn } from "@/lib/utils";
 
 // Início: cada categoria num cartão alto com a foto da peça mais nova dela.
-export function VitrineCategorias({ categorias, produtos }: { categorias: Categoria[]; produtos: Produto[] }) {
+export function VitrineCategorias({ categorias, todas = categorias, produtos }: { categorias: Categoria[]; todas?: Categoria[]; produtos: Produto[] }) {
   return (
     <div className="sem-rolagem -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-4 px-4 pb-1">
       {categorias.map((c) => {
-        const daCategoria = produtos.filter((p) => estaNaCategoria(p, c.id));
+        const daCategoria = produtos.filter((p) => estaNaCategoriaOuFilhas(p, c, todas));
         const capa = daCategoria.find((p) => p.fotos.length && !p.esgotado)?.fotos[0];
         const foto = urlFoto(capa, true);
         return (

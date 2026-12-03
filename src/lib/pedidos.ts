@@ -10,7 +10,7 @@ export function novoCodigo() {
 }
 
 // Guarda o pedido sem atrasar a ida para o WhatsApp (keepalive: segue mesmo trocando de página).
-export function registrarPedido(codigo: string, itens: Pick<ItemSacola, "produtoId" | "tamanho" | "cor" | "quantidade">[]) {
+export function registrarPedido(codigo: string, itens: Pick<ItemSacola, "produtoId" | "tamanho" | "cor" | "variacao" | "quantidade">[]) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const chave = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
   if (!url || !chave) return;
@@ -20,7 +20,7 @@ export function registrarPedido(codigo: string, itens: Pick<ItemSacola, "produto
     headers: { "Content-Type": "application/json", apikey: chave, Authorization: `Bearer ${chave}` },
     body: JSON.stringify({
       p_codigo: codigo,
-      p_itens: itens.map((i) => ({ produto_id: i.produtoId, tamanho: i.tamanho, cor: i.cor, quantidade: i.quantidade })),
+      p_itens: itens.map((i) => ({ produto_id: i.produtoId, variacao: i.variacao?.id ?? null, tamanho: i.tamanho, cor: i.cor, quantidade: i.quantidade })),
     }),
   }).catch(() => {});
 }
@@ -28,6 +28,7 @@ export function registrarPedido(codigo: string, itens: Pick<ItemSacola, "produto
 export type ItemPedido = {
   produto_id: string;
   nome: string;
+  variacao?: string | null;
   foto: string | null;
   tamanho: string | null;
   cor: string | null;

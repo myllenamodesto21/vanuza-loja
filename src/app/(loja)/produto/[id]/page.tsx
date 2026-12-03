@@ -1,4 +1,4 @@
-import { ChevronLeft } from "lucide-react";
+import { ChevronLeft } from "@/components/icones";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -8,11 +8,10 @@ import { Selos } from "@/components/loja/cartao-produto";
 import { CarrosselProdutos } from "@/components/loja/carrossel-produtos";
 import { Comprar } from "@/components/loja/comprar";
 import { Galeria } from "@/components/loja/galeria";
-import { Preco } from "@/components/loja/preco";
 import { TituloSecao } from "@/components/loja/titulo-secao";
 import { listarCategorias, listarProdutos, obterLoja, obterProduto } from "@/lib/dados";
-import { formatarData, formatarMoeda } from "@/lib/formatacao";
-import { categoriasDoProduto, emPromocao, estaNaCategoria, precoAtual, urlFoto } from "@/lib/produtos";
+import { formatarMoeda } from "@/lib/formatacao";
+import { categoriasDoProduto, estaNaCategoria, faixaDePreco, PUBLICOS, urlFoto } from "@/lib/produtos";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -22,7 +21,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const produto = await obterProduto(id);
   if (!produto) return { title: "Produto" };
   const foto = urlFoto(produto.fotos[0]);
-  const preco = formatarMoeda(precoAtual(produto));
+  const { minimo, variado } = faixaDePreco(produto);
+  const preco = `${variado ? "a partir de " : ""}${formatarMoeda(minimo)}`;
   return {
     title: produto.nome,
     description: `${produto.nome} por ${preco}. Peça pelo WhatsApp.`,
@@ -67,15 +67,21 @@ export default async function PaginaProduto({ params }: Props) {
             </Link>
           )}
           <h1 className="mt-1.5 font-titulo text-[30px] font-light leading-[1.15] tracking-tight">{produto.nome}</h1>
-          <div className="mt-3">
-            <Preco produto={produto} grande />
-            {emPromocao(produto) && produto.promocao_ate && (
-              <p className="mt-1 text-xs text-promo">Promoção válida até {formatarData(produto.promocao_ate)}</p>
-            )}
-          </div>
-          {produto.descricao && <p className="mt-4 whitespace-pre-line leading-relaxed text-cacau">{produto.descricao}</p>}
-          <div className="mt-6">
-            <Comprar produto={produto} whatsapp={loja.whatsapp} />
+          {(produto.marca || produto.publico.length > 0) && (
+            <p className="mt-2 flex flex-wrap gap-x-2 text-[11px] uppercase tracking-[0.18em] text-cacau">
+              {produto.marca && (
+                <Link href={`/buscar?marca=${encodeURIComponent(produto.marca)}`} className="text-cobre-escuro underline-offset-4 hover:underline">
+                  {produto.marca}
+                </Link>
+              )}
+              {produto.marca && produto.publico.length > 0 && <span aria-hidden>·</span>}
+              {produto.publico.length > 0 && <span>Para {produto.publico.map((x) => PUBLICOS.find((p) => p.id === x)?.nome.toLowerCase()).join(" e ")}</span>}
+            </p>
+          )}
+          <div className="mt-4">
+            <Comprar produto={produto} whatsapp={loja.whatsapp}>
+              {produto.descricao && <p className="whitespace-pre-line leading-relaxed text-cacau">{produto.descricao}</p>}
+            </Comprar>
           </div>
         </div>
       </div>

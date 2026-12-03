@@ -1,6 +1,6 @@
 "use client";
 
-import { House, Package, Plus, ReceiptText, Smartphone } from "lucide-react";
+import { House, Package, Plus, ReceiptText, Smartphone } from "@/components/icones";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 

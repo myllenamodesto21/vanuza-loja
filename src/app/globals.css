@@ -48,6 +48,10 @@
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }
+@keyframes entrar-esquerda {
+  from { transform: translateX(-100%); }
+  to { transform: none; }
+}
 @keyframes girar {
   to { transform: rotate(360deg); }
 }

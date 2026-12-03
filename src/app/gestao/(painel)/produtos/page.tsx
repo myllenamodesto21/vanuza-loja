@@ -1,6 +1,6 @@
 "use client";
 
-import { BadgePercent, Check, CheckSquare, Copy, Eye, EyeOff, PackageCheck, PackageX, Search, Smartphone, Trash2, X } from "lucide-react";
+import { BadgePercent, Check, CheckSquare, Copy, Eye, EyeOff, PackageCheck, PackageX, Search, Smartphone, Trash2, X } from "@/components/icones";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useMemo, useState } from "react";

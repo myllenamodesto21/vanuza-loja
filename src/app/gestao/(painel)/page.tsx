@@ -13,7 +13,7 @@ import {
   Settings,
   Share2,
   Smartphone,
-} from "lucide-react";
+} from "@/components/icones";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense } from "react";
@@ -71,7 +71,7 @@ export default function InicioGestao() {
     { nome: "Novo produto", detalhe: "foto, nome e preço", href: "/gestao/produtos/novo", Icone: Plus, destaque: true },
     { nome: "Postar no status", detalhe: "imagem pronta com preço", href: "/gestao/status", Icone: Smartphone },
     { nome: "Criar promoção", detalhe: "vários de uma vez", href: "/gestao/promocoes", Icone: BadgePercent },
-    { nome: "Categorias", detalhe: "organizar a loja", href: "/gestao/categorias", Icone: LayoutGrid },
+    { nome: "Categorias", detalhe: "menu Beleza e Moda", href: "/gestao/categorias", Icone: LayoutGrid },
   ];
 
   return (

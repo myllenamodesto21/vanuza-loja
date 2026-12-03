@@ -1,6 +1,6 @@
 "use client";
 
-import { Download, Loader2, Smartphone } from "lucide-react";
+import { Download, Loader2, Smartphone } from "@/components/icones";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
 

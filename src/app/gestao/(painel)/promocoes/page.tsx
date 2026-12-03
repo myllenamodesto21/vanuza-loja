@@ -1,6 +1,6 @@
 "use client";
 
-import { BadgePercent, Loader2, Smartphone, X } from "lucide-react";
+import { BadgePercent, Loader2, Smartphone, X } from "@/components/icones";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";

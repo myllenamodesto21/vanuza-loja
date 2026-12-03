@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowDown, ArrowUp, Check, Eye, EyeOff, Loader2, Plus, Trash2 } from "lucide-react";
+import { ArrowDown, ArrowUp, Check, Eye, EyeOff, Loader2, Plus, Trash2 } from "@/components/icones";
 import { useState } from "react";
 
 import { TopoGestao } from "@/components/gestao/casca";
@@ -8,11 +8,12 @@ import { classeCampo } from "@/components/gestao/campos";
 import { useGestao } from "@/components/gestao/provedor";
 import { ICONES_CATEGORIA, IconeCategoria, iconeDaCategoria } from "@/components/icone-categoria";
 import { salvarCategorias } from "@/lib/gestao";
-import { estaNaCategoria, slugificar, type Categoria } from "@/lib/produtos";
+import { DEPARTAMENTOS, estaNaCategoria, slugificar, type Categoria, type Departamento } from "@/lib/produtos";
 import { cn } from "@/lib/utils";
 
 export default function Categorias() {
-  const { categorias, produtos, recarregar, avisar } = useGestao();
+  const { categorias, produtos, menuNovo, recarregar, avisar } = useGestao();
+  const [mundo, setMundo] = useState<Departamento>("beleza");
   const [lista, setLista] = useState<Categoria[]>(categorias);
   const [removidas, setRemovidas] = useState<string[]>([]);
   const [escolhendoIcone, setEscolhendoIcone] = useState<string | null>(null);
@@ -40,7 +41,7 @@ export default function Categorias() {
 
   function adicionar() {
     const id = crypto.randomUUID();
-    setLista((l) => [...l, { id, nome: "", slug: "", icone: "sparkles", ordem: l.length + 1, ativa: true }]);
+    setLista((l) => [...l, { id, nome: "", slug: "", icone: "sparkles", ordem: l.length + 1, ativa: true, departamento: mundo, pai_id: null }]);
     setTimeout(() => document.getElementById(`cat-${id}`)?.focus(), 50);
   }
 
@@ -71,9 +72,25 @@ export default function Categorias() {
   return (
     <div className="px-4 pb-48">
       <TopoGestao titulo="Categorias" voltar="/gestao" />
+      {menuNovo && (
+        <>
+          <div className="mb-1 grid grid-cols-2 rounded-full bg-white/70 p-1 ring-1 ring-linho">
+            {DEPARTAMENTOS.map((d) => (
+              <button key={d.id} type="button" onClick={() => setMundo(d.id)} className={cn("h-10 rounded-full text-sm", mundo === d.id ? "bg-chocolate text-creme" : "text-cacau")}>
+                {d.nome}
+              </button>
+            ))}
+          </div>
+          <p className="mb-4 mt-2 text-xs text-cacau">No menu do site, as categorias ficam em Beleza ou em Moda. Uma categoria pode ficar dentro de outra (ex.: Vestidos dentro de Feminino).</p>
+        </>
+      )}
       <ul className="space-y-2">
-        {lista.map((c, i) => (
-          <li key={c.id} className={cn("rounded-2xl bg-white/70 p-2.5 ring-1 ring-linho/60", !c.ativa && "opacity-60")}>
+        {lista.map((c, i) => ({ c, i })).filter(({ c }) => !menuNovo || c.departamento === mundo).sort((a, b) => {
+          // a subcategoria aparece logo depois da categoria de cima
+          const chave = (x: Categoria) => { const pai = lista.findIndex((y) => y.id === x.pai_id); return pai >= 0 ? pai + 0.5 : lista.indexOf(x); };
+          return chave(a.c) - chave(b.c);
+        }).map(({ c, i }) => (
+          <li key={c.id} className={cn("rounded-2xl bg-white/70 p-2.5 ring-1 ring-linho/60", !c.ativa && "opacity-60", c.pai_id && "ml-6")}>
             <div className="flex items-center gap-2">
               <button type="button" onClick={() => setEscolhendoIcone((a) => (a === c.id ? null : c.id))} className="grid size-12 shrink-0 place-items-center rounded-full bg-creme text-cobre-escuro ring-1 ring-linho" aria-label="Trocar ícone">
                 <IconeCategoria icone={iconeDaCategoria(c)} className="size-6" />
@@ -88,6 +105,43 @@ export default function Categorias() {
                     {ic.nome}
                   </button>
                 ))}
+              </div>
+            )}
+            {menuNovo && (
+              <div className="mt-2 grid grid-cols-2 gap-1.5 text-xs">
+                <label className="flex flex-col gap-1 text-cacau">
+                  Fica dentro de
+                  <select
+                    value={c.pai_id ?? ""}
+                    onChange={(e) => mudar(c.id, { pai_id: e.target.value || null })}
+                    className="h-10 rounded-xl bg-creme px-2 text-sm text-chocolate ring-1 ring-linho"
+                  >
+                    <option value="">Nenhuma (principal)</option>
+                    {lista
+                      .filter((x) => x.id !== c.id && !x.pai_id && x.departamento === c.departamento && !lista.some((f) => f.pai_id === c.id && f.id === x.id))
+                      .map((x) => (
+                        <option key={x.id} value={x.id} disabled={lista.some((f) => f.pai_id === c.id)}>
+                          {x.nome || "(sem nome)"}
+                        </option>
+                      ))}
+                  </select>
+                </label>
+                <label className="flex flex-col gap-1 text-cacau">
+                  No menu
+                  <select
+                    value={c.departamento}
+                    onChange={(e) => {
+                      const d = e.target.value as Departamento;
+                      // As subcategorias vão junto, e a categoria sai de dentro de outra do mundo antigo.
+                      setLista((l) => l.map((x) => (x.id === c.id ? { ...x, departamento: d, pai_id: null } : x.pai_id === c.id ? { ...x, departamento: d } : x)));
+                    }}
+                    className="h-10 rounded-xl bg-creme px-2 text-sm text-chocolate ring-1 ring-linho"
+                  >
+                    {DEPARTAMENTOS.map((d) => (
+                      <option key={d.id} value={d.id}>{d.nome}</option>
+                    ))}
+                  </select>
+                </label>
               </div>
             )}
             <div className="mt-2 flex items-center gap-1 text-cacau">

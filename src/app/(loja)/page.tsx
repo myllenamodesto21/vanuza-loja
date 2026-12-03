@@ -1,8 +1,9 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight } from "@/components/icones";
 import Link from "next/link";
 import { connection } from "next/server";
 
-import { VitrineCategorias } from "@/components/loja/categorias";
+import { CategoriasDoInicio } from "@/components/loja/categorias-do-inicio";
+import { IconeCategoria } from "@/components/icone-categoria";
 import { CarrosselProdutos } from "@/components/loja/carrossel-produtos";
 import { GradeProdutos } from "@/components/loja/cartao-produto";
 import { IconeWhatsapp } from "@/components/loja/icone-whatsapp";
@@ -11,24 +12,28 @@ import { Revelar } from "@/components/loja/revelar";
 import { TituloSecao } from "@/components/loja/titulo-secao";
 import { Versiculo } from "@/components/loja/versiculo";
 import { Vitrine } from "@/components/loja/vitrine";
-import { listarCategorias, listarProdutos, obterLoja } from "@/lib/dados";
-import { emPromocao, type Produto } from "@/lib/produtos";
+import { listarCategorias, listarProdutos, listarTemas, obterLoja } from "@/lib/dados";
+import { emPromocao, produtoEsgotado, type Produto } from "@/lib/produtos";
 import { versiculoDaHora } from "@/lib/versiculos";
 import { linkWhatsapp } from "@/lib/whatsapp";
 
 // Peças da vitrine: destaques, depois promoções, depois as mais novas (só as com foto).
 function pecasDaVitrine(produtos: Produto[]) {
-  const comFoto = produtos.filter((p) => p.fotos.length && !p.esgotado);
+  const comFoto = produtos.filter((p) => p.fotos.length && !produtoEsgotado(p));
   const ordem = [...comFoto.filter((p) => p.destaque), ...comFoto.filter((p) => emPromocao(p)), ...comFoto];
   return [...new Map(ordem.map((p) => [p.id, p])).values()].slice(0, 6);
 }
 
 export default async function Inicio() {
   await connection();
-  const [loja, categorias, produtos] = await Promise.all([obterLoja(), listarCategorias(), listarProdutos()]);
+  const [loja, categorias, produtos, temas] = await Promise.all([obterLoja(), listarCategorias(), listarProdutos(), listarTemas()]);
 
   const vitrine = pecasDaVitrine(produtos);
-  const promocoes = produtos.filter((p) => !p.esgotado && emPromocao(p));
+  const promocoes = produtos.filter((p) => !produtoEsgotado(p) && emPromocao(p));
+  // Temas ligados (Natal, Dia das Mães...) que já têm peças.
+  const colecoes = temas
+    .map((t) => ({ tema: t, pecas: produtos.filter((p) => p.temas.includes(t.id) && !produtoEsgotado(p)) }))
+    .filter((c) => c.pecas.length > 0);
   const novidades = produtos.slice(0, 12);
 
   return (
@@ -54,12 +59,32 @@ export default async function Inicio() {
 
       <Revelar className="mt-9 px-4">
         <TituloSecao titulo="Categorias" detalhe="encontre o seu estilo" href="/buscar" />
-        <VitrineCategorias categorias={categorias} produtos={produtos} />
+        <CategoriasDoInicio categorias={categorias} produtos={produtos} />
       </Revelar>
 
       <div className="mt-10 px-4">
         <Versiculo inicial={versiculoDaHora()} />
       </div>
+
+      {colecoes.map(({ tema, pecas }) => (
+        <Revelar key={tema.id} className="mt-10 px-4">
+          <div className="mb-5 flex items-end justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <span className="grid size-11 place-items-center rounded-full bg-areia text-cobre">
+                <IconeCategoria icone={tema.icone} className="size-6" />
+              </span>
+              <div>
+                <p className="mb-1 text-[10.5px] uppercase tracking-[0.3em] text-cobre">coleção</p>
+                <h2 className="font-titulo text-[30px] font-light leading-none tracking-tight">{tema.nome}</h2>
+              </div>
+            </div>
+            <Link href={`/buscar?tema=${tema.slug}`} className="flex shrink-0 items-center gap-1 pb-0.5 text-[13px] text-cobre-escuro">
+              Ver tudo <ArrowRight className="size-3.5" />
+            </Link>
+          </div>
+          <CarrosselProdutos produtos={pecas.slice(0, 12)} />
+        </Revelar>
+      ))}
 
       {promocoes.length > 0 && (
         <Revelar className="mt-10 px-4">

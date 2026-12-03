@@ -3,7 +3,7 @@
 import { formatarMoeda } from "./formatacao";
 import { CAMINHO_WHATSAPP } from "@/components/loja/icone-whatsapp";
 
-import { descontoPercentual, ehNovo, emPromocao, ultimasPecas, urlFoto, type Loja, type Produto } from "./produtos";
+import { descontoPercentual, ehNovo, emPromocao, faixaDePreco, ultimasPecas, urlFoto, type Loja, type Produto } from "./produtos";
 import { telefoneBonito } from "./whatsapp";
 
 const L = 1080;
@@ -163,7 +163,9 @@ export async function gerarImagemStatus(produto: Produto, loja: Loja, categoria?
   const altCategoria = categoria ? 72 : 0;
   const altNome = (linhas.length - 1) * 72;
   const altPreco = 100;
-  const comOpcoes = produto.tamanhos.length > 0;
+  // Caixinhas: as opções (fragrâncias, cores) ou, sem elas, os tamanhos/ml.
+  const opcoes = produto.variacoes.length ? produto.variacoes.filter((v) => !v.esgotado).map((v) => v.nome) : produto.tamanhos;
+  const comOpcoes = opcoes.length > 0;
   const altOpcoes = comOpcoes ? 46 + 54 : 0;
   const conteudo = 24 + altCategoria + 46 + altNome + altPreco + altOpcoes;
   const livre = RODAPE - 40 - FH - conteudo;
@@ -184,10 +186,20 @@ export async function gerarImagemStatus(produto: Produto, loja: Loja, categoria?
   // Preço em destaque; na promoção, o preço antigo riscado ao lado.
   ctx.font = `400 92px ${titulo}`;
   ctx.fillStyle = promo ? COR.vinho : COR.cafe;
-  const atual = formatarMoeda(promo ? (produto.preco_promocional as number) : produto.preco);
-  ctx.fillText(atual, M, y);
-  if (promo) {
-    const xa = M + ctx.measureText(atual).width + 30;
+  const { minimo, variado } = faixaDePreco(produto);
+  let xPreco = M;
+  if (variado) {
+    ctx.font = `400 34px ${corpo}`;
+    ctx.fillStyle = COR.taupe;
+    ctx.fillText("a partir de", M, y - 6);
+    xPreco = M + ctx.measureText("a partir de ").width + 6;
+    ctx.font = `400 92px ${titulo}`;
+    ctx.fillStyle = promo ? COR.vinho : COR.cafe;
+  }
+  const atual = formatarMoeda(minimo);
+  ctx.fillText(atual, xPreco, y);
+  if (promo && !variado) {
+    const xa = xPreco + ctx.measureText(atual).width + 30;
     ctx.font = `400 38px ${corpo}`;
     ctx.fillStyle = COR.taupe;
     const antigo = formatarMoeda(produto.preco);
@@ -202,7 +214,7 @@ export async function gerarImagemStatus(produto: Produto, loja: Loja, categoria?
     ctx.lineWidth = 2;
     ctx.strokeStyle = COR.linho;
     let x = M;
-    for (const t of produto.tamanhos) {
+    for (const t of opcoes) {
       const w = Math.max(60, ctx.measureText(t).width + 36);
       if (x + w > L - M) {
         ctx.fillStyle = COR.taupe;

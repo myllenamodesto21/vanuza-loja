@@ -71,7 +71,7 @@ export function MarcasQueRevendemos() {
               {faixa.map((m, i) => (
                 <Link
                   key={`${m.nome}-${i}`}
-                  href={`/buscar?q=${encodeURIComponent(m.busca)}`}
+                  href={`/buscar?marca=${encodeURIComponent(m.nome)}`}
                   aria-hidden={i >= MARCAS.length}
                   tabIndex={i >= MARCAS.length ? -1 : 0}
                   className="flex h-9 shrink-0 items-center whitespace-nowrap text-chocolate/70 transition hover:text-chocolate active:scale-95"

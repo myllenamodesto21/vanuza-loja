@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, ChevronDown, Loader2, MessageCircleQuestion, RotateCcw, Trash2, X } from "lucide-react";
+import { Check, ChevronDown, Loader2, MessageCircleQuestion, RotateCcw, Trash2, X } from "@/components/icones";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
@@ -114,7 +114,7 @@ function CartaoPedido({ pedido }: { pedido: Pedido }) {
                     {i.quantidade > 1 && `${i.quantidade}x `}
                     {i.nome}
                   </Link>
-                  <span className="text-xs text-cacau">{[i.tamanho, i.cor].filter(Boolean).join(" · ") || "sem tamanho"}</span>
+                  <span className="text-xs text-cacau">{[i.variacao, i.tamanho, i.cor].filter(Boolean).join(" · ") || "sem tamanho"}</span>
                 </span>
                 <span className="text-sm">{formatarMoeda(i.preco * i.quantidade)}</span>
               </li>

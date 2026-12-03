@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Fingerprint, Loader2, Trash2 } from "lucide-react";
+import { Check, Fingerprint, Loader2, Trash2 } from "@/components/icones";
 import { useCallback, useEffect, useState } from "react";
 
 import { formatarData } from "@/lib/formatacao";
