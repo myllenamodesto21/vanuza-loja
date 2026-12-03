@@ -38,7 +38,7 @@ export function Vitrine({ produtos, categorias }: { produtos: Produto[]; categor
 
   return (
     <section
-      className="relative mx-3 overflow-hidden rounded-[30px] bg-chocolate md:mx-4"
+      className="relative overflow-hidden bg-chocolate md:mx-4 md:rounded-md"
       onMouseEnter={() => setPausada(true)}
       onMouseLeave={() => setPausada(false)}
       onPointerDown={(e) => {
@@ -97,13 +97,13 @@ export function Vitrine({ produtos, categorias }: { produtos: Produto[]; categor
                   ativo ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0",
                 )}
               >
-                <p className={cn("text-[10.5px] uppercase tracking-[0.3em]", promo ? "text-[#f3b9a3]" : "text-rose")}>{rotulo(p, categoria)}</p>
-                <h2 className="mt-2 font-titulo text-[30px] font-light leading-[1.1] md:text-5xl">{p.nome}</h2>
+                <p className={cn("text-[10.5px] uppercase tracking-[0.3em]", promo ? "text-[#e7c2b3]" : "text-rose")}>{rotulo(p, categoria)}</p>
+                <h2 className="mt-2.5 font-titulo text-[30px] font-extralight leading-[1.1] tracking-tight md:text-5xl">{p.nome}</h2>
                 <p className="mt-3 flex items-baseline gap-2.5">
                   {promo && <span className="text-sm text-creme/55 line-through">{formatarMoeda(p.preco)}</span>}
                   <span className="text-xl font-medium">{formatarMoeda(promo ? (p.preco_promocional as number) : p.preco)}</span>
                 </p>
-                <span className="mt-5 inline-flex h-11 w-fit items-center gap-2 rounded-full bg-creme px-5 text-sm text-chocolate">
+                <span className="mt-6 inline-flex h-11 w-fit items-center gap-2.5 rounded-[3px] bg-creme px-5 text-[11.5px] uppercase tracking-[0.16em] text-chocolate">
                   Ver peça <ArrowRight className="size-4" />
                 </span>
               </div>
@@ -116,10 +116,10 @@ export function Vitrine({ produtos, categorias }: { produtos: Produto[]; categor
             <div className="absolute inset-x-5 top-4 z-20 flex gap-1.5">
               {produtos.map((p, i) => (
                 <button key={p.id} type="button" onClick={() => ir(i)} className="h-4 flex-1 py-1.5" aria-label={`Peça ${i + 1}`}>
-                  <span className="block h-[3px] overflow-hidden rounded-full bg-creme/30">
+                  <span className="block h-[2px] overflow-hidden bg-creme/30">
                     <span
                       key={`${i}-${atual}`}
-                      className={cn("block h-full rounded-full bg-creme", i < atual ? "w-full" : i > atual ? "w-0" : "w-0 animate-[encher_linear_forwards]")}
+                      className={cn("block h-full bg-creme", i < atual ? "w-full" : i > atual ? "w-0" : "w-0 animate-[encher_linear_forwards]")}
                       style={i === atual ? { animationDuration: `${TEMPO}ms`, animationPlayState: pausada ? "paused" : "running" } : undefined}
                     />
                   </span>

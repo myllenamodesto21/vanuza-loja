@@ -1,16 +1,16 @@
 @import "tailwindcss";
 
 @theme {
-  --color-creme: #f7f1ea;
-  --color-areia: #efe3d6;
-  --color-linho: #e4d3c1;
-  --color-rose: #c99a7d;
-  --color-cobre: #a5694a;
-  --color-cobre-escuro: #86503a;
-  --color-chocolate: #3a2419;
-  --color-cacau: #6b4a3a;
+  --color-creme: #f8f5f0;
+  --color-areia: #f0e9e1;
+  --color-linho: #e2d8cc;
+  --color-rose: #c8ab8e;
+  --color-cobre: #9a7657;
+  --color-cobre-escuro: #6d533e;
+  --color-chocolate: #2b211c;
+  --color-cacau: #6e6157;
   --color-whatsapp: #25d366;
-  --color-promo: #b8473a;
+  --color-promo: #8b3a3a;
 
   --font-titulo: var(--fonte-titulo), system-ui, sans-serif;
   --font-sans: var(--fonte-corpo), system-ui, sans-serif;
@@ -64,10 +64,10 @@ body {
 
 /* Gradiente rose gold, como o aro da logo */
 .ouro-rose {
-  background-image: linear-gradient(120deg, #8a5338 0%, #d9a98a 30%, #f3d6c2 48%, #c48b6b 62%, #8a5338 100%);
+  background-image: linear-gradient(120deg, #7d6149 0%, #cdb193 30%, #efe2d0 48%, #b4977a 62%, #7d6149 100%);
 }
 .texto-ouro-rose {
-  background-image: linear-gradient(120deg, #7d4a32 0%, #c48b6b 35%, #e6bfa5 50%, #a5694a 70%, #6e3f2a 100%);
+  background-image: linear-gradient(120deg, #5e4634 0%, #a88a6c 35%, #d6bfa3 50%, #8f7055 70%, #4f3b2c 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -86,7 +86,7 @@ body {
 
 /* Espaço da barra de baixo do celular (com a área do iPhone) */
 .pb-barra {
-  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
 }
 .seguro-baixo {
   padding-bottom: env(safe-area-inset-bottom);

@@ -38,7 +38,7 @@ export function Galeria({ fotos, nome, children }: { fotos: string[]; nome: stri
 
   if (!fotos.length) {
     return (
-      <div className="relative overflow-hidden md:rounded-[28px]">
+      <div className="relative overflow-hidden md:rounded-md">
         <FotoProduto nome={nome} className="aspect-[4/5] w-full" />
         {children}
       </div>
@@ -47,7 +47,7 @@ export function Galeria({ fotos, nome, children }: { fotos: string[]; nome: stri
 
   return (
     <div>
-      <div className="relative overflow-hidden md:rounded-[28px]">
+      <div className="relative overflow-hidden md:rounded-md">
         <div ref={trilho} onScroll={aoRolar} className="sem-rolagem flex snap-x snap-mandatory overflow-x-auto">
           {fotos.map((f, i) => (
             <button key={f} type="button" className="w-full shrink-0 snap-center" onClick={() => setCheia(i)} aria-label={`Ver foto ${i + 1} em tela cheia`}>
@@ -73,7 +73,7 @@ export function Galeria({ fotos, nome, children }: { fotos: string[]; nome: stri
       {fotos.length > 1 && (
         <div className="sem-rolagem mt-3 hidden gap-2 overflow-x-auto md:flex">
           {fotos.map((f, i) => (
-            <button key={f} type="button" onClick={() => irPara(i)} className={cn("shrink-0 overflow-hidden rounded-xl ring-2 transition", i === atual ? "ring-cobre" : "ring-transparent opacity-70")}>
+            <button key={f} type="button" onClick={() => irPara(i)} className={cn("shrink-0 overflow-hidden rounded-sm ring-1 transition", i === atual ? "ring-chocolate" : "ring-transparent opacity-60")}>
               <FotoProduto caminho={f} nome="" className="h-20 w-16" />
             </button>
           ))}

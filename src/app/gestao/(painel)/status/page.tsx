@@ -10,7 +10,7 @@ import { SeletorProdutos } from "@/components/gestao/seletor-produtos";
 import { compartilharImagens, gerarImagemStatus } from "@/lib/status";
 
 function Status() {
-  const { produtos, loja, avisar } = useGestao();
+  const { produtos, categorias, loja, avisar } = useGestao();
   const params = useSearchParams();
   const disponiveis = produtos.filter((p) => p.visivel && !p.esgotado);
   const [ids, setIds] = useState<string[]>(() => (params.get("ids") ?? "").split(",").filter((id) => produtos.some((p) => p.id === id)));
@@ -24,7 +24,7 @@ function Status() {
     try {
       const escolhidos = ids.map((id) => produtos.find((p) => p.id === id)).filter((p) => p != null);
       const arquivos: File[] = [];
-      for (const p of escolhidos) arquivos.push(await gerarImagemStatus(p, loja));
+      for (const p of escolhidos) arquivos.push(await gerarImagemStatus(p, loja, categorias.find((c) => c.id === p.categoria_id)?.nome));
       setImagens(arquivos.map((arquivo) => ({ arquivo, url: URL.createObjectURL(arquivo) })));
     } catch (e) {
       avisar((e as Error).message || "Não deu para montar a imagem.", "erro");

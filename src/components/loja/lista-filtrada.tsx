@@ -23,8 +23,8 @@ function Chip({ ativo, onClick, children }: { ativo: boolean; onClick: () => voi
       type="button"
       onClick={onClick}
       className={cn(
-        "h-9 shrink-0 rounded-full px-4 text-[13px] transition active:scale-95",
-        ativo ? "bg-chocolate text-creme" : "bg-white/70 text-cacau ring-1 ring-linho",
+        "h-9 shrink-0 rounded-[4px] px-3.5 text-[12.5px] transition active:scale-95",
+        ativo ? "bg-chocolate text-creme" : "text-cacau ring-1 ring-linho",
       )}
     >
       {children}
@@ -79,8 +79,8 @@ export function ListaFiltrada({
     <div>
       <div className="sticky top-16 z-30 -mx-4 bg-creme/90 px-4 pb-3 pt-1 backdrop-blur-xl">
         {comBusca && (
-          <label className="mb-3 flex h-12 items-center gap-2 rounded-full bg-white/80 px-4 ring-1 ring-linho focus-within:ring-2 focus-within:ring-rose">
-            <Search className="size-5 text-cacau" strokeWidth={1.6} />
+          <label className="mb-3 flex h-12 items-center gap-2 rounded-[4px] bg-white/60 px-4 ring-1 ring-linho focus-within:ring-chocolate/50">
+            <Search className="size-[18px] text-cacau" strokeWidth={1.3} />
             <input
               type="search"
               value={busca}
@@ -102,8 +102,8 @@ export function ListaFiltrada({
             type="button"
             onClick={() => setFiltrosAbertos((a) => !a)}
             className={cn(
-              "flex h-9 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-[13px] ring-1 transition active:scale-95",
-              filtrosAbertos || filtrosAtivos ? "bg-rose/25 text-chocolate ring-rose" : "bg-white/70 text-cacau ring-linho",
+              "flex h-9 shrink-0 items-center gap-1.5 rounded-[4px] px-3.5 text-[12.5px] ring-1 transition active:scale-95",
+              filtrosAbertos || filtrosAtivos ? "text-chocolate ring-chocolate/60" : "text-cacau ring-linho",
             )}
           >
             <SlidersHorizontal className="size-4" />
@@ -116,7 +116,7 @@ export function ListaFiltrada({
           ))}
         </div>
         {filtrosAbertos && (
-          <div className="mt-3 animate-surgir space-y-3 rounded-3xl bg-white/80 p-4 ring-1 ring-linho">
+          <div className="mt-3 animate-surgir space-y-4 rounded-md bg-white/70 p-4 ring-1 ring-linho">
             <div>
               <p className="mb-2 text-xs uppercase tracking-[0.18em] text-cacau">Ordenar</p>
               <div className="flex flex-wrap gap-2">
@@ -158,7 +158,7 @@ export function ListaFiltrada({
       {lista.length ? (
         <GradeProdutos produtos={lista} />
       ) : (
-        <div className="rounded-3xl bg-areia/60 px-6 py-12 text-center text-cacau">
+        <div className="rounded-md border border-linho px-6 py-12 text-center text-cacau">
           Nada encontrado por aqui. Tente outra busca ou chame a Vanuza no WhatsApp.
         </div>
       )}

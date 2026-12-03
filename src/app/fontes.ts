@@ -4,7 +4,7 @@ import { Great_Vibes, Jost, Outfit } from "next/font/google";
 // corpo em Jost e o detalhe manuscrito em Great Vibes.
 export const fonteTitulo = Outfit({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["200", "300", "400", "500", "600"],
   variable: "--fonte-titulo",
   display: "swap",
 });

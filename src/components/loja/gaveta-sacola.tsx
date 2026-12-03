@@ -33,10 +33,10 @@ export function GavetaSacola({ whatsapp }: { whatsapp: string }) {
   return (
     <div className="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label="Sacola">
       <button type="button" aria-label="Fechar" onClick={fechar} className="absolute inset-0 bg-chocolate/40 backdrop-blur-[2px]" />
-      <div className="absolute inset-x-0 bottom-0 flex max-h-[88dvh] animate-subir flex-col rounded-t-[28px] bg-creme shadow-2xl md:inset-y-0 md:left-auto md:right-0 md:max-h-none md:w-[420px] md:rounded-none md:rounded-l-[28px]">
+      <div className="absolute inset-x-0 bottom-0 flex max-h-[88dvh] animate-subir flex-col rounded-t-lg bg-creme shadow-2xl md:inset-y-0 md:left-auto md:right-0 md:max-h-none md:w-[420px] md:rounded-none">
         <div className="mx-auto mt-2.5 h-1.5 w-12 rounded-full bg-linho md:hidden" />
         <div className="flex items-center justify-between px-5 pb-3 pt-3 md:pt-6">
-          <h2 className="font-titulo text-2xl font-medium">Sua sacola</h2>
+          <h2 className="font-titulo text-[22px] font-light tracking-tight">Sua sacola</h2>
           <button type="button" onClick={fechar} className="grid size-10 place-items-center rounded-full hover:bg-areia" aria-label="Fechar">
             <X className="size-5" />
           </button>
@@ -48,7 +48,7 @@ export function GavetaSacola({ whatsapp }: { whatsapp: string }) {
               <ShoppingBag className="size-7 text-cobre" strokeWidth={1.4} />
             </div>
             <p className="text-cacau">Sua sacola está vazia.</p>
-            <Link href="/buscar" onClick={fechar} className="rounded-full bg-chocolate px-6 py-3 text-sm text-creme">
+            <Link href="/buscar" onClick={fechar} className="rounded-[4px] bg-chocolate px-6 py-3 text-[11.5px] uppercase tracking-[0.16em] text-creme">
               Ver produtos
             </Link>
           </div>
@@ -58,12 +58,12 @@ export function GavetaSacola({ whatsapp }: { whatsapp: string }) {
               {sacola.itens.map((item) => {
                 const foto = urlFoto(item.foto ?? undefined, true);
                 return (
-                  <li key={item.chave} className="flex gap-3 rounded-2xl bg-white/60 p-2.5 ring-1 ring-linho/60">
+                  <li key={item.chave} className="flex gap-3 border-b border-linho pb-3">
                     {foto ? (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={foto} alt="" className="h-20 w-16 shrink-0 rounded-xl object-cover" />
+                      <img src={foto} alt="" className="h-20 w-16 shrink-0 rounded-sm object-cover" />
                     ) : (
-                      <div className="h-20 w-16 shrink-0 rounded-xl bg-areia" />
+                      <div className="h-20 w-16 shrink-0 rounded-sm bg-areia" />
                     )}
                     <div className="flex min-w-0 flex-1 flex-col">
                       <Link href={`/produto/${item.produtoId}`} onClick={fechar} className="line-clamp-2 text-sm leading-snug">
@@ -73,7 +73,7 @@ export function GavetaSacola({ whatsapp }: { whatsapp: string }) {
                         {[item.tamanho && (/ml$/i.test(item.tamanho) ? item.tamanho : `Tam. ${item.tamanho}`), item.cor].filter(Boolean).join(" · ")}
                       </span>
                       <div className="mt-auto flex items-center justify-between pt-1">
-                        <div className="flex items-center rounded-full bg-areia">
+                        <div className="flex items-center rounded-[4px] ring-1 ring-linho">
                           <button type="button" className="grid size-8 place-items-center" aria-label="Menos um" onClick={() => sacola.mudarQuantidade(item.chave, item.quantidade - 1)}>
                             {item.quantidade === 1 ? <Trash2 className="size-3.5" /> : <Minus className="size-3.5" />}
                           </button>
@@ -92,13 +92,13 @@ export function GavetaSacola({ whatsapp }: { whatsapp: string }) {
             <div className="seguro-baixo border-t border-linho/70 bg-creme px-5 pt-4">
               <div className="mb-3 flex items-baseline justify-between">
                 <span className="text-cacau">Total</span>
-                <span className="text-2xl font-semibold tracking-tight">{formatarMoeda(sacola.total)}</span>
+                <span className="text-2xl font-medium tracking-tight">{formatarMoeda(sacola.total)}</span>
               </div>
               <a
                 href={pedido}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mb-2 flex h-14 items-center justify-center gap-2.5 rounded-full bg-whatsapp text-[15px] font-medium text-white shadow-lg shadow-whatsapp/30 transition active:scale-[0.98]"
+                className="mb-2 flex h-14 items-center justify-center gap-2.5 rounded-[4px] bg-chocolate text-[12.5px] uppercase tracking-[0.14em] text-creme transition active:scale-[0.98]"
               >
                 <IconeWhatsapp className="size-5" />
                 Finalizar pedido no WhatsApp

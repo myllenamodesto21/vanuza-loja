@@ -11,14 +11,14 @@ export function Selos({ produto }: { produto: Produto }) {
   if (produto.esgotado) selos.push({ texto: "Esgotado", classe: "bg-chocolate/85 text-creme" });
   else {
     if (emPromocao(produto)) selos.push({ texto: `-${descontoPercentual(produto)}%`, classe: "bg-promo text-white" });
-    if (ehNovo(produto)) selos.push({ texto: "Novo", classe: "bg-creme/95 text-cobre-escuro" });
+    if (ehNovo(produto)) selos.push({ texto: "Novo", classe: "bg-creme/95 text-chocolate" });
     if (ultimasPecas(produto)) selos.push({ texto: "Últimas peças", classe: "bg-creme/95 text-promo" });
   }
   if (!selos.length) return null;
   return (
     <div className="pointer-events-none absolute left-2 top-2 flex flex-col items-start gap-1">
       {selos.map((s) => (
-        <span key={s.texto} className={cn("rounded-full px-2.5 py-0.5 text-[11px] font-medium tracking-wide shadow-sm backdrop-blur", s.classe)}>
+        <span key={s.texto} className={cn("rounded-[3px] px-2 py-[3px] text-[9.5px] font-medium uppercase tracking-[0.14em] backdrop-blur", s.classe)}>
           {s.texto}
         </span>
       ))}
@@ -33,7 +33,7 @@ export function CartaoProduto({ produto, indice = 0, escuro = false }: { produto
       className="group block animate-surgir"
       style={{ animationDelay: `${Math.min(indice, 8) * 45}ms` }}
     >
-      <div className={cn("relative overflow-hidden rounded-2xl ring-1", escuro ? "ring-white/10" : "ring-linho/70")}>
+      <div className={cn("relative overflow-hidden rounded-md", escuro ? "ring-1 ring-white/10" : "")}>
         <FotoProduto
           caminho={produto.fotos[0]}
           nome={produto.nome}
@@ -45,13 +45,13 @@ export function CartaoProduto({ produto, indice = 0, escuro = false }: { produto
         />
         <Selos produto={produto} />
         {produto.fotos.length > 1 && (
-          <span className="absolute bottom-2 right-2 rounded-full bg-chocolate/55 px-2 py-0.5 text-[10px] text-creme backdrop-blur">
+          <span className="absolute bottom-2 right-2 rounded-[3px] bg-chocolate/55 px-1.5 py-[3px] text-[9.5px] uppercase tracking-[0.12em] text-creme backdrop-blur">
             {produto.fotos.length} fotos
           </span>
         )}
       </div>
       <div className="px-0.5 pt-2.5">
-        <h3 className={cn("line-clamp-2 text-[13.5px] leading-snug", escuro ? "text-creme/90" : "text-chocolate/90")}>{produto.nome}</h3>
+        <h3 className={cn("line-clamp-2 text-[13px] leading-snug tracking-[0.01em]", escuro ? "text-creme/85" : "text-chocolate/80")}>{produto.nome}</h3>
         <div className="mt-1">
           <Preco produto={produto} escuro={escuro} />
         </div>

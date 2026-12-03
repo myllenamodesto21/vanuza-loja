@@ -1,8 +1,10 @@
 // Monta a imagem do status do WhatsApp (1080 x 1920) no próprio celular.
 
 import { formatarMoeda } from "./formatacao";
-import { descontoPercentual, emPromocao, nomeDasOpcoes, urlFoto, type Loja, type Produto } from "./produtos";
-import { enderecoDoSite, telefoneBonito } from "./whatsapp";
+import { CAMINHO_WHATSAPP } from "@/components/loja/icone-whatsapp";
+
+import { descontoPercentual, ehNovo, emPromocao, ultimasPecas, urlFoto, type Loja, type Produto } from "./produtos";
+import { telefoneBonito } from "./whatsapp";
 
 const L = 1080;
 const A = 1920;
@@ -61,158 +63,184 @@ function quebrarLinhas(ctx: CanvasRenderingContext2D, texto: string, largura: nu
   return linhas;
 }
 
-function gradienteRose(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number) {
-  const g = ctx.createLinearGradient(x, y, x + w, y + h);
-  g.addColorStop(0, "#8a5338");
-  g.addColorStop(0.3, "#d9a98a");
-  g.addColorStop(0.48, "#f3d6c2");
-  g.addColorStop(0.62, "#c48b6b");
-  g.addColorStop(1, "#8a5338");
-  return g;
+// Espaçamento entre letras, desenhado letra a letra (funciona em todo navegador).
+function textoEspacado(ctx: CanvasRenderingContext2D, texto: string, x: number, y: number, espaco: number, alinhar: "left" | "center" | "right" = "left") {
+  const larguras = [...texto].map((c) => ctx.measureText(c).width);
+  const total = larguras.reduce((s, w) => s + w, 0) + espaco * (texto.length - 1);
+  let cx = alinhar === "center" ? x - total / 2 : alinhar === "right" ? x - total : x;
+  const antes = ctx.textAlign;
+  ctx.textAlign = "left";
+  [...texto].forEach((c, i) => {
+    ctx.fillText(c, cx, y);
+    cx += larguras[i] + espaco;
+  });
+  ctx.textAlign = antes;
+  return total;
 }
 
-export async function gerarImagemStatus(produto: Produto, loja: Loja): Promise<File> {
+const COR = {
+  marfim: "#f8f5f0",
+  areia: "#f0e9e1",
+  linho: "#e2d8cc",
+  bronze: "#9a7657",
+  cafe: "#2b211c",
+  taupe: "#6e6157",
+  vinho: "#8b3a3a",
+};
+
+// Status do WhatsApp (1080 x 1920): a foto em 4:5 no alto, do jeito que foi tirada, e embaixo
+// um painel limpo com o nome, o preço em destaque, as opções e o WhatsApp da loja.
+export async function gerarImagemStatus(produto: Produto, loja: Loja, categoria?: string): Promise<File> {
   const titulo = fonteDaVariavel("--fonte-titulo", "system-ui, sans-serif");
   const corpo = fonteDaVariavel("--fonte-corpo", "system-ui, sans-serif");
   await Promise.all([
-    document.fonts.load(`500 64px ${titulo}`),
+    document.fonts.load(`300 64px ${titulo}`),
+    document.fonts.load(`400 96px ${titulo}`),
     document.fonts.load(`500 40px ${corpo}`),
+    document.fonts.load(`400 30px ${corpo}`),
   ]).catch(() => {});
 
   const canvas = document.createElement("canvas");
   canvas.width = L;
   canvas.height = A;
   const ctx = canvas.getContext("2d")!;
-
-  // Fundo creme com brilhos suaves.
-  const fundo = ctx.createLinearGradient(0, 0, L, A);
-  fundo.addColorStop(0, "#f8efe6");
-  fundo.addColorStop(0.55, "#f3e4d6");
-  fundo.addColorStop(1, "#e7cfba");
-  ctx.fillStyle = fundo;
+  ctx.fillStyle = COR.marfim;
   ctx.fillRect(0, 0, L, A);
-  for (const [x, y, r, cor] of [
-    [980, 160, 420, "rgba(201,154,125,0.28)"],
-    [60, 1700, 480, "rgba(255,255,255,0.55)"],
-  ] as const) {
-    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
-    g.addColorStop(0, cor);
-    g.addColorStop(1, "rgba(255,255,255,0)");
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, L, A);
-  }
 
-  // Logo.
-  const logo = await carregarImagem("/marca.png");
-  ctx.save();
-  ctx.beginPath();
-  ctx.arc(L / 2, 150, 92, 0, Math.PI * 2);
-  ctx.clip();
-  ctx.drawImage(logo, L / 2 - 92, 58, 184, 184);
-  ctx.restore();
-
-  // Foto do produto (4:5) com aro rose gold.
-  const fx = 150, fy = 282, fw = 780, fh = 975;
-  ctx.save();
-  ctx.shadowColor = "rgba(90,50,30,0.28)";
-  ctx.shadowBlur = 60;
-  ctx.shadowOffsetY = 24;
-  retanguloArredondado(ctx, fx - 8, fy - 8, fw + 16, fh + 16, 56);
-  ctx.fillStyle = gradienteRose(ctx, fx, fy, fw, fh);
-  ctx.fill();
-  ctx.restore();
-  ctx.save();
-  retanguloArredondado(ctx, fx, fy, fw, fh, 48);
-  ctx.clip();
+  // Foto (4:5, largura inteira).
+  const FH = 1350;
   const src = urlFoto(produto.fotos[0]);
   if (src) {
-    cobrir(ctx, await carregarImagem(src), fx, fy, fw, fh);
+    cobrir(ctx, await carregarImagem(src), 0, 0, L, FH);
   } else {
-    ctx.fillStyle = "#efe3d6";
-    ctx.fillRect(fx, fy, fw, fh);
-    ctx.globalAlpha = 0.25;
-    ctx.drawImage(logo, L / 2 - 220, fy + fh / 2 - 220, 440, 440);
+    ctx.fillStyle = COR.areia;
+    ctx.fillRect(0, 0, L, FH);
+    const logo = await carregarImagem("/marca.png");
+    ctx.globalAlpha = 0.3;
+    ctx.drawImage(logo, L / 2 - 230, FH / 2 - 230, 460, 460);
     ctx.globalAlpha = 1;
   }
-  ctx.restore();
 
+  // Assinatura da loja no alto, sobre um véu suave.
+  const veu = ctx.createLinearGradient(0, 0, 0, 300);
+  veu.addColorStop(0, "rgba(43,33,28,0.5)");
+  veu.addColorStop(1, "rgba(43,33,28,0)");
+  ctx.fillStyle = veu;
+  ctx.fillRect(0, 0, L, 300);
+  ctx.fillStyle = "#fff";
+  ctx.font = `300 46px ${titulo}`;
+  textoEspacado(ctx, "VANUZA", L / 2, 118, 18, "center");
+  ctx.font = `400 15px ${corpo}`;
+  ctx.globalAlpha = 0.85;
+  textoEspacado(ctx, "EMPREENDIMENTOS", L / 2, 156, 7, "center");
+  ctx.globalAlpha = 1;
+
+  // Selo de destaque na foto.
   const promo = emPromocao(produto);
-  if (promo) {
-    // Selo de desconto.
-    const cx = fx + fw - 40, cy = fy + 40;
-    ctx.save();
-    ctx.shadowColor = "rgba(0,0,0,0.25)";
-    ctx.shadowBlur = 24;
-    ctx.beginPath();
-    ctx.arc(cx, cy, 108, 0, Math.PI * 2);
-    ctx.fillStyle = "#b8473a";
+  const selo = promo
+    ? { texto: `${descontoPercentual(produto)}% OFF`, fundo: COR.vinho, cor: "#fff" }
+    : ehNovo(produto)
+      ? { texto: "NOVIDADE", fundo: COR.marfim, cor: COR.cafe }
+      : ultimasPecas(produto)
+        ? { texto: "ÚLTIMAS PEÇAS", fundo: COR.marfim, cor: COR.vinho }
+        : null;
+  if (selo) {
+    ctx.font = `500 30px ${corpo}`;
+    const larg = [...selo.texto].reduce((s, c) => s + ctx.measureText(c).width, 0) + 5 * (selo.texto.length - 1);
+    const sx = 80, sy = FH - 104, sh = 64;
+    ctx.fillStyle = selo.fundo;
+    retanguloArredondado(ctx, sx, sy, larg + 56, sh, 6);
     ctx.fill();
-    ctx.restore();
-    ctx.fillStyle = "#fff";
-    ctx.textAlign = "center";
-    ctx.font = `600 64px ${corpo}`;
-    ctx.fillText(`-${descontoPercentual(produto)}%`, cx, cy + 14);
-    ctx.font = `500 26px ${corpo}`;
-    ctx.fillText("PROMOÇÃO", cx, cy + 52);
+    ctx.fillStyle = selo.cor;
+    textoEspacado(ctx, selo.texto, sx + 28, sy + 43, 5);
   }
 
-  // Nome.
-  ctx.textAlign = "center";
-  ctx.fillStyle = "#3a2419";
-  ctx.font = `500 64px ${titulo}`;
-  const linhas = quebrarLinhas(ctx, produto.nome, 900, 2);
-  let y = 1368;
-  linhas.forEach((linha, i) => ctx.fillText(linha, L / 2, y + i * 70));
-  y += (linhas.length - 1) * 70;
+  // Painel de informações, centralizado na altura entre a foto e o rodapé.
+  const M = 80;
+  const RODAPE = 1806;
+  ctx.font = `300 62px ${titulo}`;
+  const linhas = quebrarLinhas(ctx, produto.nome, L - 2 * M, 2);
+  const altCategoria = categoria ? 72 : 0;
+  const altNome = (linhas.length - 1) * 72;
+  const altPreco = 100;
+  const comOpcoes = produto.tamanhos.length > 0;
+  const altOpcoes = comOpcoes ? 46 + 54 : 0;
+  const conteudo = 24 + altCategoria + 46 + altNome + altPreco + altOpcoes;
+  const livre = RODAPE - 40 - FH - conteudo;
+  let y = FH + 40 + Math.max(0, livre / 2) + 24;
+  if (categoria) {
+    ctx.fillStyle = COR.bronze;
+    ctx.font = `500 24px ${corpo}`;
+    textoEspacado(ctx, categoria.toUpperCase(), M, y, 6);
+    y += altCategoria;
+  }
+  y += 22;
 
-  // Preço.
+  ctx.fillStyle = COR.cafe;
+  ctx.font = `300 62px ${titulo}`;
+  linhas.forEach((linha, i) => ctx.fillText(linha, M, y + i * 72));
+  y += altNome + altPreco;
+
+  // Preço em destaque; na promoção, o preço antigo riscado ao lado.
+  ctx.font = `400 92px ${titulo}`;
+  ctx.fillStyle = promo ? COR.vinho : COR.cafe;
+  const atual = formatarMoeda(promo ? (produto.preco_promocional as number) : produto.preco);
+  ctx.fillText(atual, M, y);
   if (promo) {
-    y += 62;
-    ctx.font = `400 42px ${corpo}`;
-    ctx.fillStyle = "#6b4a3a";
-    const de = `de ${formatarMoeda(produto.preco)}`;
-    const largura = ctx.measureText(de).width;
-    ctx.fillText(de, L / 2, y);
-    ctx.fillRect(L / 2 - largura / 2, y - 14, largura, 3);
-    y += 112;
-    ctx.fillStyle = "#b8473a";
-    ctx.font = `600 104px ${corpo}`;
-    ctx.fillText(`por ${formatarMoeda(produto.preco_promocional as number)}`, L / 2, y);
-  } else {
-    y += 122;
-    ctx.fillStyle = "#3a2419";
-    ctx.font = `600 108px ${corpo}`;
-    ctx.fillText(formatarMoeda(produto.preco), L / 2, y);
+    const xa = M + ctx.measureText(atual).width + 30;
+    ctx.font = `400 38px ${corpo}`;
+    ctx.fillStyle = COR.taupe;
+    const antigo = formatarMoeda(produto.preco);
+    ctx.fillText(antigo, xa, y - 6);
+    ctx.fillRect(xa, y - 19, ctx.measureText(antigo).width, 2.5);
   }
 
-  // Tamanhos.
-  if (produto.tamanhos.length) {
-    ctx.font = `400 34px ${corpo}`;
-    ctx.fillStyle = "#6b4a3a";
-    const tamanhos = produto.tamanhos.slice(0, 10).join("  ·  ");
-    ctx.fillText(nomeDasOpcoes(produto.tamanhos) === "Volume" ? tamanhos : `Tam.  ${tamanhos}`, L / 2, y + 68);
+  // Opções (tamanhos ou ml) em caixinhas de traço fino.
+  if (comOpcoes) {
+    y += 46;
+    ctx.font = `400 27px ${corpo}`;
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = COR.linho;
+    let x = M;
+    for (const t of produto.tamanhos) {
+      const w = Math.max(60, ctx.measureText(t).width + 36);
+      if (x + w > L - M) {
+        ctx.fillStyle = COR.taupe;
+        ctx.fillText("…", x + 4, y + 37);
+        break;
+      }
+      retanguloArredondado(ctx, x, y, w, 54, 5);
+      ctx.stroke();
+      ctx.fillStyle = COR.cafe;
+      ctx.textAlign = "center";
+      ctx.fillText(t, x + w / 2, y + 37);
+      ctx.textAlign = "left";
+      x += w + 12;
+    }
   }
 
-  // Endereço do catálogo.
-  ctx.fillStyle = "#a5694a";
-  ctx.font = `400 34px ${corpo}`;
-  ctx.fillText(enderecoDoSite().replace(/^https?:\/\//, ""), L / 2, 1736);
-
-  // WhatsApp.
-  const pw = 760, ph = 104, px = (L - pw) / 2, py = 1772;
-  retanguloArredondado(ctx, px, py, pw, ph, ph / 2);
-  ctx.fillStyle = "#3a2419";
-  ctx.fill();
-  ctx.fillStyle = "#f7f1ea";
-  ctx.font = `500 44px ${corpo}`;
-  ctx.fillText(`Peça já: ${telefoneBonito(loja.whatsapp)}`, L / 2, py + 68);
+  // Rodapé: traço fino e o WhatsApp.
+  ctx.fillStyle = COR.linho;
+  ctx.fillRect(M, RODAPE, L - 2 * M, 2);
+  ctx.save();
+  ctx.translate(M, RODAPE + 44);
+  ctx.scale(44 / 24, 44 / 24);
+  ctx.fillStyle = COR.bronze;
+  ctx.fill(new Path2D(CAMINHO_WHATSAPP));
+  ctx.restore();
+  ctx.fillStyle = COR.cafe;
+  ctx.font = `500 36px ${corpo}`;
+  ctx.fillText(telefoneBonito(loja.whatsapp), M + 64, RODAPE + 79);
+  ctx.fillStyle = COR.taupe;
+  ctx.font = `400 21px ${corpo}`;
+  textoEspacado(ctx, "PEÇA PELO WHATSAPP", L - M, RODAPE + 75, 4, "right");
 
   const blob: Blob = await new Promise((resolver, rejeitar) =>
     canvas.toBlob((b) => (b ? resolver(b) : rejeitar(new Error("Falhou ao gerar a imagem."))), "image/jpeg", 0.92),
   );
   const nome = produto.nome
     .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
+    .replace(/[\u0300-\u036f]/g, "")
     .replace(/[^a-zA-Z0-9]+/g, "-")
     .toLowerCase()
     .slice(0, 40);

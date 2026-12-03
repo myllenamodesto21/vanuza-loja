@@ -14,7 +14,16 @@ const ITENS = [
   { href: "/promocoes", nome: "Promoções", Icone: BadgePercent },
 ];
 
-// Barra de baixo no celular, ao alcance do polegar.
+function Item({ ativo, children }: { ativo: boolean; children: React.ReactNode }) {
+  return (
+    <span className={cn("relative flex flex-1 flex-col items-center gap-1 pb-2 pt-2.5 text-[9.5px] uppercase tracking-[0.14em] transition", ativo ? "text-chocolate" : "text-cacau/65")}>
+      {ativo && <span className="absolute inset-x-[30%] top-0 h-px bg-chocolate" />}
+      {children}
+    </span>
+  );
+}
+
+// Barra de baixo no celular: lisa, com um traço fino, ao alcance do polegar.
 export function BarraInferior() {
   const caminho = usePathname();
   const sacola = useSacola();
@@ -22,39 +31,31 @@ export function BarraInferior() {
   if (caminho.startsWith("/produto/")) return null;
 
   return (
-    <nav className="fixed inset-x-3 bottom-3 z-40 md:hidden" style={{ marginBottom: "env(safe-area-inset-bottom)" }}>
-      <div className="flex items-stretch justify-around rounded-[26px] border border-white/60 bg-creme/85 p-1.5 shadow-[0_10px_40px_-12px_rgba(58,36,25,0.35)] backdrop-blur-xl">
+    <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-linho bg-creme/95 backdrop-blur-xl md:hidden" style={{ paddingBottom: "env(safe-area-inset-bottom)" }}>
+      <div className="flex items-stretch">
         {ITENS.map(({ href, nome, Icone }) => {
           const ativo = href === "/" ? caminho === "/" : caminho.startsWith(href);
           return (
-            <Link
-              key={href}
-              href={href}
-              className={cn(
-                "flex flex-1 flex-col items-center gap-0.5 rounded-2xl py-2 text-[10.5px] transition active:scale-90",
-                ativo ? "bg-chocolate text-creme" : "text-cacau",
-              )}
-            >
-              <Icone className="size-[21px]" strokeWidth={1.6} />
-              {nome}
+            <Link key={href} href={href} className="flex flex-1 active:opacity-60">
+              <Item ativo={ativo}>
+                <Icone className="size-[20px]" strokeWidth={1.25} />
+                {nome}
+              </Item>
             </Link>
           );
         })}
-        <button
-          type="button"
-          onClick={sacola.abrir}
-          className="relative flex flex-1 flex-col items-center gap-0.5 rounded-2xl py-2 text-[10.5px] text-cacau transition active:scale-90"
-        >
-          <ShoppingBag className="size-[21px]" strokeWidth={1.6} />
-          Sacola
-          {sacola.quantidade > 0 && (
-            <span
-              key={sacola.pulo}
-              className="absolute right-[22%] top-1 grid min-w-[18px] animate-pulo place-items-center rounded-full bg-cobre px-1 text-[10px] font-semibold text-white"
-            >
-              {sacola.quantidade}
+        <button type="button" onClick={sacola.abrir} className="flex flex-1 active:opacity-60">
+          <Item ativo={false}>
+            <span className="relative">
+              <ShoppingBag className="size-[20px]" strokeWidth={1.25} />
+              {sacola.quantidade > 0 && (
+                <span key={sacola.pulo} className="absolute -right-2.5 -top-1.5 grid min-w-4 animate-pulo place-items-center rounded-full bg-chocolate px-1 text-[9px] font-medium tracking-normal text-creme">
+                  {sacola.quantidade}
+                </span>
+              )}
             </span>
-          )}
+            Sacola
+          </Item>
         </button>
       </div>
     </nav>

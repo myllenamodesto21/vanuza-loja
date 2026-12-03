@@ -23,7 +23,7 @@ export function Cabecalho() {
     <header
       className={cn(
         "sticky top-0 z-40 transition-all duration-300",
-        rolou ? "border-b border-linho/70 bg-creme/85 backdrop-blur-xl" : "bg-transparent",
+        rolou ? "border-b border-linho bg-creme/90 backdrop-blur-xl" : "border-b border-transparent bg-creme",
       )}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4">
@@ -31,12 +31,12 @@ export function Cabecalho() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/marca-pequena.webp" alt="" className="size-10 rounded-full" />
           <span className="leading-none">
-            <span className="block font-titulo text-[22px] font-medium tracking-[0.12em] texto-ouro-rose">VANUZA</span>
-            <span className="block text-[8.5px] tracking-[0.32em] text-cacau">EMPREENDIMENTOS</span>
+            <span className="block font-titulo text-[20px] font-light tracking-[0.34em] text-chocolate">VANUZA</span>
+            <span className="mt-0.5 block text-[7.5px] tracking-[0.42em] text-cobre">EMPREENDIMENTOS</span>
           </span>
         </Link>
 
-        <nav className="ml-6 hidden items-center gap-6 text-sm text-cacau md:flex">
+        <nav className="ml-8 hidden items-center gap-7 text-[11.5px] uppercase tracking-[0.18em] text-cacau md:flex">
           <Link href="/" className="hover:text-cobre">Início</Link>
           <Link href="/promocoes" className="hover:text-cobre">Promoções</Link>
           <Link href="/buscar" className="hover:text-cobre">Todos os produtos</Link>
@@ -48,7 +48,7 @@ export function Cabecalho() {
             className="grid size-11 place-items-center rounded-full text-chocolate transition hover:bg-areia active:scale-90"
             aria-label="Buscar"
           >
-            <Search className="size-5" strokeWidth={1.6} />
+            <Search className="size-[19px]" strokeWidth={1.3} />
           </Link>
           <button
             type="button"
@@ -56,11 +56,11 @@ export function Cabecalho() {
             className="relative grid size-11 place-items-center rounded-full text-chocolate transition hover:bg-areia active:scale-90"
             aria-label={`Sacola, ${sacola.quantidade} itens`}
           >
-            <ShoppingBag className="size-5" strokeWidth={1.6} />
+            <ShoppingBag className="size-[19px]" strokeWidth={1.3} />
             {sacola.quantidade > 0 && (
               <span
                 key={sacola.pulo}
-                className="absolute right-1 top-1 grid min-w-5 animate-pulo place-items-center rounded-full bg-cobre px-1 text-[10px] font-semibold text-white"
+                className="absolute right-1.5 top-1.5 grid min-w-4 animate-pulo place-items-center rounded-full bg-chocolate px-1 text-[9px] font-medium text-creme"
               >
                 {sacola.quantidade}
               </span>

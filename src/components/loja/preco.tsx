@@ -14,8 +14,8 @@ export function Preco({ produto, grande = false, escuro = false }: { produto: Pr
       <span
         className={cn(
           "font-semibold tracking-tight",
-          promo ? (escuro ? "text-[#f3b9a3]" : "text-promo") : escuro ? "text-creme" : "text-chocolate",
-          grande ? "text-3xl" : "text-[15px]",
+          promo ? (escuro ? "text-[#e7c2b3]" : "text-promo") : escuro ? "text-creme" : "text-chocolate",
+          grande ? "text-[28px] font-medium" : "text-[14.5px]",
         )}
       >
         {formatarMoeda(promo ? (produto.preco_promocional as number) : produto.preco)}

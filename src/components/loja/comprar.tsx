@@ -24,8 +24,8 @@ function Opcoes({ titulo, opcoes, valor, aoEscolher, alerta }: { titulo: string;
             type="button"
             onClick={() => aoEscolher(o)}
             className={cn(
-              "h-11 min-w-11 rounded-full px-4 text-sm transition active:scale-95",
-              valor === o ? "bg-chocolate text-creme shadow-md" : "bg-white/80 ring-1 ring-linho",
+              "h-11 min-w-12 rounded-[4px] px-4 text-[13px] tracking-wide transition active:scale-95",
+              valor === o ? "bg-chocolate text-creme" : "ring-1 ring-linho hover:ring-chocolate/40",
             )}
           >
             {o}
@@ -82,14 +82,14 @@ export function Comprar({ produto, whatsapp }: { produto: Produto; whatsapp: str
   if (produto.esgotado) {
     return (
       <div className="space-y-3">
-        <p className="rounded-2xl bg-areia px-4 py-3 text-sm text-cacau">
+        <p className="rounded-md bg-areia px-4 py-3 text-sm text-cacau">
           Esgotado no momento. Chame a Vanuza: pode chegar de novo ou ter algo parecido.
         </p>
         <a
           href={linkWhatsapp(whatsapp, `Oi, Vanuza! O "${produto.nome}" vai voltar? ${enderecoDoSite()}/produto/${produto.id}`)}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex h-14 items-center justify-center gap-2.5 rounded-full bg-whatsapp font-medium text-white"
+          className="flex h-13 items-center justify-center gap-2.5 rounded-[4px] bg-chocolate text-[13px] uppercase tracking-[0.14em] text-creme"
         >
           <IconeWhatsapp className="size-5" /> Avise quando chegar
         </a>
@@ -112,12 +112,12 @@ export function Comprar({ produto, whatsapp }: { produto: Produto; whatsapp: str
             type="button"
             onClick={adicionar}
             className={cn(
-              "flex h-14 flex-1 items-center justify-center gap-2 rounded-full text-[15px] font-medium transition active:scale-[0.97]",
-              adicionado ? "bg-cobre text-white" : "bg-chocolate text-creme",
+              "flex h-13 flex-1 items-center justify-center gap-2 rounded-[4px] text-[12.5px] uppercase tracking-[0.12em] transition active:scale-[0.98]",
+              adicionado ? "bg-cobre text-white" : "text-chocolate ring-1 ring-chocolate/70",
             )}
           >
             {adicionado ? <Check className="size-5" /> : <ShoppingBag className="size-5" strokeWidth={1.7} />}
-            {adicionado ? "Na sacola!" : "Pôr na sacola"}
+            {adicionado ? "Na sacola" : "Sacola"}
           </button>
           <a
             href={linkWhatsapp(whatsapp, mensagemDeUmProduto(item, enderecoDoSite()))}
@@ -126,16 +126,16 @@ export function Comprar({ produto, whatsapp }: { produto: Produto; whatsapp: str
             }}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex h-14 items-center justify-center gap-2 rounded-full bg-whatsapp px-5 text-[15px] font-medium text-white shadow-lg shadow-whatsapp/25 transition active:scale-[0.97]"
+            className="flex h-13 flex-1 items-center justify-center gap-2 rounded-[4px] bg-chocolate px-4 text-[12.5px] uppercase tracking-[0.12em] text-creme transition active:scale-[0.98]"
             aria-label="Pedir pelo WhatsApp"
           >
             <IconeWhatsapp className="size-5" />
-            <span className="hidden min-[400px]:inline">Pedir</span>
+            <span>Pedir</span>
           </a>
           <button
             type="button"
             onClick={compartilhar}
-            className="grid size-14 shrink-0 place-items-center rounded-full bg-white/80 ring-1 ring-linho transition active:scale-90"
+            className="grid size-13 shrink-0 place-items-center rounded-[4px] ring-1 ring-linho transition active:scale-95"
             aria-label="Compartilhar"
           >
             <Share2 className="size-5" strokeWidth={1.6} />

@@ -8,7 +8,7 @@ import { IconeWhatsapp } from "./icone-whatsapp";
 
 export function Rodape({ loja }: { loja: Loja }) {
   return (
-    <footer className="mt-16 border-t border-linho/70 bg-areia/60">
+    <footer className="mt-16 border-t border-linho">
       <div className="mx-auto max-w-6xl px-5 pb-28 pt-10 md:pb-12">
         <div className="flex flex-col items-center text-center">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -20,16 +20,16 @@ export function Rodape({ loja }: { loja: Loja }) {
             href={linkWhatsapp(loja.whatsapp, "Oi, Vanuza! Vim pelo catálogo.")}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-3 rounded-2xl bg-white/70 p-4 ring-1 ring-linho/60"
+            className="flex items-center gap-3 border-b border-linho px-1 py-4"
           >
-            <IconeWhatsapp className="size-5 text-whatsapp" />
+            <IconeWhatsapp className="size-5 text-cobre" />
             <span>{telefoneBonito(loja.whatsapp)}</span>
           </a>
           <a
             href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(loja.endereco)}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-3 rounded-2xl bg-white/70 p-4 ring-1 ring-linho/60"
+            className="flex items-center gap-3 border-b border-linho px-1 py-4"
           >
             <MapPin className="size-5 text-cobre" strokeWidth={1.6} />
             <span>{loja.endereco}</span>
@@ -39,7 +39,7 @@ export function Rodape({ loja }: { loja: Loja }) {
               href={`https://instagram.com/${loja.instagram.replace(/^@/, "")}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-3 rounded-2xl bg-white/70 p-4 ring-1 ring-linho/60"
+              className="flex items-center gap-3 border-b border-linho px-1 py-4"
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} className="size-5 text-cobre" aria-hidden><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" /></svg>
               <span>@{loja.instagram.replace(/^@/, "")}</span>

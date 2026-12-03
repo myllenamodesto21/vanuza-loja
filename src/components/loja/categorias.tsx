@@ -16,7 +16,7 @@ export function VitrineCategorias({ categorias, produtos }: { categorias: Catego
           <Link
             key={c.id}
             href={`/categoria/${c.slug}`}
-            className="group relative aspect-[3/4] w-[40%] shrink-0 snap-start overflow-hidden rounded-[22px] sm:w-[28%] lg:w-[18%]"
+            className="group relative aspect-[3/4] w-[40%] shrink-0 snap-start overflow-hidden rounded-md sm:w-[28%] lg:w-[18%]"
           >
             {foto ? (
               <>
@@ -26,11 +26,11 @@ export function VitrineCategorias({ categorias, produtos }: { categorias: Catego
               </>
             ) : (
               <div className="absolute inset-0 grid place-items-center bg-gradient-to-br from-areia via-[#f1e4d7] to-linho">
-                <IconeCategoria icone={iconeDaCategoria(c)} className="mb-6 size-10 text-cobre/80" strokeWidth={1.1} />
+                <IconeCategoria icone={iconeDaCategoria(c)} className="mb-6 size-9 text-cobre/80" strokeWidth={1} />
               </div>
             )}
             <div className={cn("absolute inset-x-0 bottom-0 p-3.5", foto ? "text-creme" : "text-chocolate")}>
-              <p className="text-[13px] font-medium uppercase tracking-[0.16em]">{c.nome}</p>
+              <p className="text-[12px] font-medium uppercase tracking-[0.2em]">{c.nome}</p>
               <p className={cn("mt-0.5 text-[11px]", foto ? "text-creme/75" : "text-cacau")}>
                 {daCategoria.length} {daCategoria.length === 1 ? "peça" : "peças"}
               </p>
@@ -59,7 +59,7 @@ export function AbasCategorias({ categorias, ativa }: { categorias: Categoria[];
             )}
           >
             {c.nome}
-            {selecionada && <span className="absolute inset-x-0 -bottom-px h-[2px] rounded-full bg-cobre" />}
+            {selecionada && <span className="absolute inset-x-0 -bottom-px h-px bg-chocolate" />}
           </Link>
         );
       })}

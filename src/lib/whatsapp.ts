@@ -21,25 +21,24 @@ export function telefoneBonito(numero: string) {
 }
 
 function detalhes(item: Pick<ItemSacola, "tamanho" | "cor">) {
-  const partes = [item.tamanho && (/ml$/i.test(item.tamanho) ? item.tamanho : `tam. ${item.tamanho}`), item.cor && `cor ${item.cor}`].filter(Boolean);
-  return partes.length ? ` (${partes.join(", ")})` : "";
+  return [item.tamanho && (/ml$/i.test(item.tamanho) ? item.tamanho : `Tam. ${item.tamanho}`), item.cor && `Cor ${item.cor}`].filter(Boolean);
 }
 
+function linkCurto(site: string, id: string) {
+  return `${site.replace(/^https?:\/\//, "")}/produto/${id}`;
+}
+
+// Mensagem que chega no WhatsApp da loja: limpa, com o que importa em negrito.
 export function mensagemDoPedido(itens: ItemSacola[], site: string) {
-  const linhas = itens.map(
-    (i) =>
-      `• ${i.quantidade}x ${i.nome}${detalhes(i)}: ${formatarMoeda(i.preco * i.quantidade)}\n  ${site}/produto/${i.produtoId}`,
+  const blocos = itens.map((i) =>
+    [
+      `*${i.quantidade > 1 ? `${i.quantidade}x ` : ""}${i.nome}*`,
+      [...detalhes(i), formatarMoeda(i.preco * i.quantidade)].join(" · "),
+      linkCurto(site, i.produtoId),
+    ].join("\n"),
   );
   const total = itens.reduce((soma, i) => soma + i.preco * i.quantidade, 0);
-  return [
-    "Oi, Vanuza! Vi no catálogo e quero estes itens:",
-    "",
-    ...linhas,
-    "",
-    `Total: ${formatarMoeda(total)}`,
-    "",
-    "Ainda tem disponível?",
-  ].join("\n");
+  return ["Oi, Vanuza! ✨", "Quero fazer um pedido pelo catálogo:", "", blocos.join("\n\n"), "", `*Total: ${formatarMoeda(total)}*`, "", "Ainda tem disponível?"].join("\n");
 }
 
 export function mensagemDeUmProduto(
@@ -47,10 +46,12 @@ export function mensagemDeUmProduto(
   site: string,
 ) {
   return [
-    `Oi, Vanuza! Tenho interesse neste item:`,
+    "Oi, Vanuza! ✨",
+    "Tenho interesse nesta peça:",
     "",
-    `• ${item.nome}${detalhes(item)}: ${formatarMoeda(item.preco)}`,
-    `${site}/produto/${item.produtoId}`,
+    `*${item.nome}*`,
+    [...detalhes(item), formatarMoeda(item.preco)].join(" · "),
+    linkCurto(site, item.produtoId),
     "",
     "Ainda tem disponível?",
   ].join("\n");
