@@ -150,6 +150,8 @@ export function ultimasPecas(p: Produto) {
 
 export function urlFoto(caminho: string | undefined, mini = false) {
   if (!caminho) return null;
+  // Fotos que eu subo junto com o site (pasta public/fotos-catalogo): já são um endereço.
+  if (caminho.startsWith("/") || caminho.startsWith("http")) return mini ? caminhoDaMiniatura(caminho) : caminho;
   const base = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const arquivo = mini ? caminhoDaMiniatura(caminho) : caminho;
   return `${base}/storage/v1/object/public/produtos/${arquivo}`;

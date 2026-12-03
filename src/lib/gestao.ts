@@ -150,7 +150,9 @@ export async function enviarFoto(arquivo: File) {
   return caminho;
 }
 
-export async function removerFotos(caminhos: string[]) {
+export async function removerFotos(todos: string[]) {
+  // As fotos que vêm com o site (começam com "/") não estão no Storage.
+  const caminhos = todos.filter((c) => !c.startsWith("/") && !c.startsWith("http"));
   if (!caminhos.length) return;
   await supabaseNavegador()
     .storage.from("produtos")
