@@ -43,6 +43,12 @@
   color-scheme: light;
 }
 
+/* Barrinha da vitrine que enche enquanto a peça aparece */
+@keyframes encher {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
 html {
   -webkit-tap-highlight-color: transparent;
   scroll-behavior: smooth;

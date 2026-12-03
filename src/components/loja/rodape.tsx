@@ -13,7 +13,7 @@ export function Rodape({ loja }: { loja: Loja }) {
         <div className="flex flex-col items-center text-center">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/marca.webp" alt="Vanuza Empreendimentos" className="size-28" />
-          <p className="mt-3 font-manuscrita text-3xl text-cobre">{loja.frase}</p>
+          <p className="mt-3 text-[11px] uppercase tracking-[0.3em] text-cobre">{loja.nome}</p>
         </div>
         <div className="mx-auto mt-8 grid max-w-md gap-3 text-sm">
           <a

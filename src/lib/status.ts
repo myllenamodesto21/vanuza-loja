@@ -1,8 +1,8 @@
 // Monta a imagem do status do WhatsApp (1080 x 1920) no próprio celular.
 
 import { formatarMoeda } from "./formatacao";
-import { descontoPercentual, emPromocao, urlFoto, type Loja, type Produto } from "./produtos";
-import { telefoneBonito } from "./whatsapp";
+import { descontoPercentual, emPromocao, nomeDasOpcoes, urlFoto, type Loja, type Produto } from "./produtos";
+import { enderecoDoSite, telefoneBonito } from "./whatsapp";
 
 const L = 1080;
 const A = 1920;
@@ -74,11 +74,9 @@ function gradienteRose(ctx: CanvasRenderingContext2D, x: number, y: number, w: n
 export async function gerarImagemStatus(produto: Produto, loja: Loja): Promise<File> {
   const titulo = fonteDaVariavel("--fonte-titulo", "system-ui, sans-serif");
   const corpo = fonteDaVariavel("--fonte-corpo", "system-ui, sans-serif");
-  const manuscrita = fonteDaVariavel("--fonte-manuscrita", "cursive");
   await Promise.all([
     document.fonts.load(`500 64px ${titulo}`),
     document.fonts.load(`500 40px ${corpo}`),
-    document.fonts.load(`400 60px ${manuscrita}`),
   ]).catch(() => {});
 
   const canvas = document.createElement("canvas");
@@ -192,13 +190,13 @@ export async function gerarImagemStatus(produto: Produto, loja: Loja): Promise<F
     ctx.font = `400 34px ${corpo}`;
     ctx.fillStyle = "#6b4a3a";
     const tamanhos = produto.tamanhos.slice(0, 10).join("  ·  ");
-    ctx.fillText(`Tam.  ${tamanhos}`, L / 2, y + 68);
+    ctx.fillText(nomeDasOpcoes(produto.tamanhos) === "Volume" ? tamanhos : `Tam.  ${tamanhos}`, L / 2, y + 68);
   }
 
-  // Frase da loja, manuscrita.
+  // Endereço do catálogo.
   ctx.fillStyle = "#a5694a";
-  ctx.font = `400 58px ${manuscrita}`;
-  ctx.fillText(loja.frase, L / 2, 1730);
+  ctx.font = `400 34px ${corpo}`;
+  ctx.fillText(enderecoDoSite().replace(/^https?:\/\//, ""), L / 2, 1736);
 
   // WhatsApp.
   const pw = 760, ph = 104, px = (L - pw) / 2, py = 1772;

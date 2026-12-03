@@ -129,7 +129,7 @@ export function ListaFiltrada({
             </div>
             {tamanhos.length > 0 && (
               <div>
-                <p className="mb-2 text-xs uppercase tracking-[0.18em] text-cacau">Tamanho</p>
+                <p className="mb-2 text-xs uppercase tracking-[0.18em] text-cacau">Tamanho ou volume</p>
                 <div className="flex flex-wrap gap-2">
                   {tamanhos.map((t) => (
                     <Chip key={t} ativo={tamanho === t} onClick={() => setTamanho((a) => (a === t ? null : t))}>

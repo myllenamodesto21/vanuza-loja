@@ -6,7 +6,7 @@ import { useState } from "react";
 import { TopoGestao } from "@/components/gestao/casca";
 import { classeCampo } from "@/components/gestao/campos";
 import { useGestao } from "@/components/gestao/provedor";
-import { ICONES_CATEGORIA, IconeCategoria } from "@/components/icone-categoria";
+import { ICONES_CATEGORIA, IconeCategoria, iconeDaCategoria } from "@/components/icone-categoria";
 import { salvarCategorias } from "@/lib/gestao";
 import { slugificar, type Categoria } from "@/lib/produtos";
 import { cn } from "@/lib/utils";
@@ -75,7 +75,7 @@ export default function Categorias() {
           <li key={c.id} className={cn("rounded-2xl bg-white/70 p-2.5 ring-1 ring-linho/60", !c.ativa && "opacity-60")}>
             <div className="flex items-center gap-2">
               <button type="button" onClick={() => setEscolhendoIcone((a) => (a === c.id ? null : c.id))} className="grid size-12 shrink-0 place-items-center rounded-full bg-creme text-cobre-escuro ring-1 ring-linho" aria-label="Trocar ícone">
-                <IconeCategoria icone={c.icone} className="size-6" />
+                <IconeCategoria icone={iconeDaCategoria(c)} className="size-6" />
               </button>
               <input id={`cat-${c.id}`} value={c.nome} onChange={(e) => mudar(c.id, { nome: e.target.value.slice(0, 40) })} placeholder="Nome" className={cn(classeCampo, "h-12 text-base")} />
             </div>

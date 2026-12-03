@@ -116,5 +116,20 @@ export const ATALHOS_TAMANHOS: { nome: string; valores: string[] }[] = [
   { nome: "Calçado", valores: ["33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44"] },
   { nome: "Infantil", valores: ["RN", "1", "2", "4", "6", "8", "10", "12", "14", "16"] },
   { nome: "Jeans", valores: ["36", "38", "40", "42", "44", "46", "48"] },
-  { nome: "Perfume", valores: ["30 ml", "50 ml", "75 ml", "100 ml"] },
+  {
+    nome: "ml",
+    valores: ["5 ml", "10 ml", "15 ml", "25 ml", "30 ml", "50 ml", "60 ml", "75 ml", "80 ml", "90 ml", "100 ml", "120 ml", "150 ml", "200 ml", "250 ml", "300 ml", "500 ml"],
+  },
 ];
+
+// "Volume" quando as opções são em ml (perfume, cabelo...); senão, "Tamanho".
+export function nomeDasOpcoes(tamanhos: string[]) {
+  return tamanhos.length > 0 && tamanhos.every((t) => /\d\s*ml$/i.test(t.trim())) ? "Volume" : "Tamanho";
+}
+
+// Qual grupo de tamanhos abre primeiro no cadastro, pela categoria.
+export function grupoDeTamanhoDaCategoria(icone: string) {
+  const nome = { perfume: "ml", batom: "ml", cabelo: "ml", sapato: "Calçado", tenis: "Calçado", infantil: "Infantil" }[icone];
+  const i = ATALHOS_TAMANHOS.findIndex((g) => g.nome === nome);
+  return i < 0 ? 0 : i;
+}

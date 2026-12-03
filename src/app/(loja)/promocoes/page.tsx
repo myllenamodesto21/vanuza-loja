@@ -16,8 +16,8 @@ export default async function Promocoes() {
   return (
     <div className="pb-barra px-4 pt-2 md:pb-0">
       <div className="mb-5 mt-2">
-        <p className="font-manuscrita text-2xl leading-none text-cobre">aproveite enquanto dura</p>
-        <h1 className="font-titulo text-4xl font-medium">Promoções</h1>
+        <p className="mb-1.5 text-[10.5px] uppercase tracking-[0.3em] text-cobre">por tempo limitado</p>
+        <h1 className="font-titulo text-[34px] font-light tracking-tight">Promoções</h1>
       </div>
       {emPromo.length ? (
         <ListaFiltrada produtos={emPromo} categorias={comPromo.length > 1 ? comPromo : undefined} />

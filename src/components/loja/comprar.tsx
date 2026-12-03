@@ -3,7 +3,7 @@
 import { Check, Share2, ShoppingBag } from "lucide-react";
 import { useState } from "react";
 
-import { precoAtual, type Produto } from "@/lib/produtos";
+import { nomeDasOpcoes, precoAtual, type Produto } from "@/lib/produtos";
 import { enderecoDoSite, linkWhatsapp, mensagemDeUmProduto } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
 
@@ -100,7 +100,7 @@ export function Comprar({ produto, whatsapp }: { produto: Produto; whatsapp: str
   return (
     <div className="space-y-5">
       {produto.tamanhos.length > 0 && (
-        <Opcoes titulo="Tamanho" opcoes={produto.tamanhos} valor={tamanho} aoEscolher={setTamanho} alerta={alerta && faltaTamanho} />
+        <Opcoes titulo={nomeDasOpcoes(produto.tamanhos)} opcoes={produto.tamanhos} valor={tamanho} aoEscolher={setTamanho} alerta={alerta && faltaTamanho} />
       )}
       {produto.cores.length > 0 && (
         <Opcoes titulo="Cor" opcoes={produto.cores} valor={cor} aoEscolher={setCor} alerta={alerta && faltaCor} />

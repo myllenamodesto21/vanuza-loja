@@ -21,7 +21,7 @@ export function telefoneBonito(numero: string) {
 }
 
 function detalhes(item: Pick<ItemSacola, "tamanho" | "cor">) {
-  const partes = [item.tamanho && `tam. ${item.tamanho}`, item.cor && `cor ${item.cor}`].filter(Boolean);
+  const partes = [item.tamanho && (/ml$/i.test(item.tamanho) ? item.tamanho : `tam. ${item.tamanho}`), item.cor && `cor ${item.cor}`].filter(Boolean);
   return partes.length ? ` (${partes.join(", ")})` : "";
 }
 

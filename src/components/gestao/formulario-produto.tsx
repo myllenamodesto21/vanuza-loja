@@ -5,10 +5,10 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
-import { IconeCategoria } from "@/components/icone-categoria";
+import { IconeCategoria, iconeDaCategoria } from "@/components/icone-categoria";
 import { formatarData, formatarMoeda, hojeISO, lerPreco, precoParaCampo, somarDias } from "@/lib/formatacao";
 import { excluirProdutos, removerFotos, salvarProduto, type DadosProduto } from "@/lib/gestao";
-import { ATALHOS_TAMANHOS, type Produto } from "@/lib/produtos";
+import { ATALHOS_TAMANHOS, grupoDeTamanhoDaCategoria, nomeDasOpcoes, type Produto } from "@/lib/produtos";
 import { cn } from "@/lib/utils";
 
 import { Bloco, classeCampo, Interruptor, Pilula } from "./campos";
@@ -37,7 +37,14 @@ export function FormularioProduto({ produto }: { produto?: Produto }) {
   const [precoPromo, setPrecoPromo] = useState(precoParaCampo(produto?.preco_promocional));
   const [promoAte, setPromoAte] = useState<string>(produto?.promocao_ate ?? "");
   const [tamanhos, setTamanhos] = useState<string[]>(produto?.tamanhos ?? []);
-  const [grupoTamanho, setGrupoTamanho] = useState(0);
+  const [grupoTamanho, setGrupoTamanho] = useState(() => {
+    const c = categorias.find((x) => x.id === produto?.categoria_id);
+    if (produto?.tamanhos.length) {
+      const i = ATALHOS_TAMANHOS.findIndex((g) => produto.tamanhos.some((t) => g.valores.includes(t)));
+      if (i >= 0) return i;
+    }
+    return c ? grupoDeTamanhoDaCategoria(iconeDaCategoria(c)) : 0;
+  });
   const [tamanhoNovo, setTamanhoNovo] = useState("");
   const [cores, setCores] = useState<string[]>(produto?.cores ?? []);
   const [corNova, setCorNova] = useState("");
@@ -201,14 +208,18 @@ export function FormularioProduto({ produto }: { produto?: Produto }) {
               <button
                 key={c.id}
                 type="button"
-                onClick={() => setCategoriaId((a) => (a === c.id ? null : c.id))}
+                onClick={() => {
+                  setCategoriaId((a) => (a === c.id ? null : c.id));
+                  // perfume abre direto nas opções de ml, calçado na numeração...
+                  if (!tamanhos.length) setGrupoTamanho(grupoDeTamanhoDaCategoria(iconeDaCategoria(c)));
+                }}
                 className={cn(
                   "flex flex-col items-center gap-1 rounded-2xl py-3 text-xs transition active:scale-95",
                   categoriaId === c.id ? "bg-chocolate text-creme" : "bg-creme ring-1 ring-linho",
                   !c.ativa && "opacity-60",
                 )}
               >
-                <IconeCategoria icone={c.icone} className="size-6" strokeWidth={1.5} />
+                <IconeCategoria icone={iconeDaCategoria(c)} className="size-6" strokeWidth={1.5} />
                 {c.nome}
               </button>
             ))}
@@ -251,7 +262,7 @@ export function FormularioProduto({ produto }: { produto?: Produto }) {
           )}
         </Bloco>
 
-        <Bloco titulo="Tamanhos" dica="Toque para marcar. Deixe vazio se for tamanho único.">
+        <Bloco titulo={nomeDasOpcoes(tamanhos) === "Volume" ? "Volume (ml)" : "Tamanhos"} dica="Toque para marcar o que tem. Perfume, cabelo e maquiagem: use a aba ml. Deixe vazio se for único.">
           <div className="sem-rolagem -mx-4 mb-3 flex gap-1.5 overflow-x-auto px-4">
             {ATALHOS_TAMANHOS.map((g, i) => (
               <button key={g.nome} type="button" onClick={() => setGrupoTamanho(i)} className={cn("h-8 shrink-0 rounded-full px-3 text-xs", grupoTamanho === i ? "bg-rose/40 text-chocolate" : "text-cacau")}>
@@ -275,7 +286,7 @@ export function FormularioProduto({ produto }: { produto?: Produto }) {
             </div>
           )}
           <form className="mt-3 flex gap-2" onSubmit={(e) => { e.preventDefault(); adicionarLivre(tamanhoNovo, tamanhos, setTamanhos, () => setTamanhoNovo("")); }}>
-            <input value={tamanhoNovo} onChange={(e) => setTamanhoNovo(e.target.value)} placeholder="Outro tamanho" className={cn(classeCampo, "h-11 text-base")} />
+            <input value={tamanhoNovo} onChange={(e) => setTamanhoNovo(e.target.value)} placeholder="Outro (ex.: 35 ml, G5)" className={cn(classeCampo, "h-11 text-base")} />
             <button type="submit" className="h-11 shrink-0 rounded-2xl bg-areia px-4 text-sm">Pôr</button>
           </form>
         </Bloco>
@@ -315,7 +326,7 @@ export function FormularioProduto({ produto }: { produto?: Produto }) {
 
         <Bloco>
           <Interruptor ligado={visivel} aoMudar={setVisivel} rotulo="Aparece na loja" detalhe="Desligado, fica guardado só aqui na gestão" />
-          <Interruptor ligado={destaque} aoMudar={setDestaque} rotulo="Queridinho" detalhe="Aparece em destaque no início da loja" />
+          <Interruptor ligado={destaque} aoMudar={setDestaque} rotulo="Destaque" detalhe="Aparece na vitrine do início da loja" />
         </Bloco>
 
         {produto && (

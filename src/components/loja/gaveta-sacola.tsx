@@ -70,7 +70,7 @@ export function GavetaSacola({ whatsapp }: { whatsapp: string }) {
                         {item.nome}
                       </Link>
                       <span className="text-xs text-cacau">
-                        {[item.tamanho && `Tam. ${item.tamanho}`, item.cor].filter(Boolean).join(" · ")}
+                        {[item.tamanho && (/ml$/i.test(item.tamanho) ? item.tamanho : `Tam. ${item.tamanho}`), item.cor].filter(Boolean).join(" · ")}
                       </span>
                       <div className="mt-auto flex items-center justify-between pt-1">
                         <div className="flex items-center rounded-full bg-areia">

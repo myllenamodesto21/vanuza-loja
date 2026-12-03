@@ -48,6 +48,37 @@ function Salto(props: Props) {
   );
 }
 
+function Batom(props: Props) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={props.strokeWidth ?? 1.5} strokeLinecap="round" strokeLinejoin="round" className={props.className} aria-hidden>
+      <path d="M9.5 9.5V5.2c0-.5.3-.9.7-1.1L14 2.5v7" />
+      <rect x="8.5" y="9.5" width="6.5" height="3.5" rx="0.6" />
+      <path d="M8 13h7.5v7.5c0 .6-.4 1-1 1h-5.5c-.6 0-1-.4-1-1V13Z" />
+    </svg>
+  );
+}
+
+function Cabelo(props: Props) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={props.strokeWidth ?? 1.5} strokeLinecap="round" strokeLinejoin="round" className={props.className} aria-hidden>
+      <path d="M12 3c-4 0-6.5 3-6.5 7 0 3.5-1 6-2 8 2 .8 4 .8 5.5-.5" />
+      <path d="M12 3c4 0 6.5 3 6.5 7 0 3.5 1 6 2 8-2 .8-4 .8-5.5-.5" />
+      <path d="M8.5 9.5c1.5-1 3.5-3 4-5 .8 2 2.5 3.8 3.5 4.5" />
+      <path d="M9 11.5c0 3 1.3 5 3 5s3-2 3-5" />
+    </svg>
+  );
+}
+
+function Pincel(props: Props) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={props.strokeWidth ?? 1.5} strokeLinecap="round" strokeLinejoin="round" className={props.className} aria-hidden>
+      <path d="M14.5 3.5c2 0 3.5 1.8 3.5 4.2 0 1.6-.8 3-2 3.8h-3c-1.2-.8-2-2.2-2-3.8 0-2.4 1.5-4.2 3.5-4.2Z" />
+      <path d="M13 11.5h3l-.6 3h-1.8z" />
+      <path d="M14.5 14.5 9 21" />
+    </svg>
+  );
+}
+
 const LUCIDE: Record<string, React.ComponentType<LucideProps>> = {
   camisa: Shirt,
   infantil: Baby,
@@ -67,6 +98,9 @@ const PROPRIOS: Record<string, (p: Props) => React.ReactElement> = {
   vestido: Vestido,
   perfume: Perfume,
   sapato: Salto,
+  batom: Batom,
+  cabelo: Cabelo,
+  pincel: Pincel,
 };
 
 export const ICONES_CATEGORIA: { chave: string; nome: string }[] = [
@@ -77,6 +111,9 @@ export const ICONES_CATEGORIA: { chave: string; nome: string }[] = [
   { chave: "sapato", nome: "Salto" },
   { chave: "tenis", nome: "Tênis" },
   { chave: "bolsa", nome: "Bolsa" },
+  { chave: "batom", nome: "Maquiagem" },
+  { chave: "pincel", nome: "Pincel" },
+  { chave: "cabelo", nome: "Cabelo" },
   { chave: "mochila", nome: "Mochila" },
   { chave: "joia", nome: "Joia" },
   { chave: "relogio", nome: "Relógio" },
@@ -86,6 +123,29 @@ export const ICONES_CATEGORIA: { chave: string; nome: string }[] = [
   { chave: "coroa", nome: "Coroa" },
   { chave: "sparkles", nome: "Brilho" },
 ];
+
+// Categoria com o ícone padrão (brilho): adivinha pelo nome (ex.: "Maquiagem" vira o batom).
+const PELO_NOME: [RegExp, string][] = [
+  [/maqui|make|batom|beleza/, "batom"],
+  [/cabel|hair|capilar/, "cabelo"],
+  [/kit|present|gift/, "presente"],
+  [/perfum|fragr/, "perfume"],
+  [/femin|vestid|mulher/, "vestido"],
+  [/mascul|homem|camis/, "camisa"],
+  [/infant|crian|kids|beb/, "infantil"],
+  [/cal[cç]ad|sapat|sand/, "sapato"],
+  [/t[eê]nis/, "tenis"],
+  [/bols/, "bolsa"],
+  [/joia|bijou|acess/, "joia"],
+  [/rel[oó]g/, "relogio"],
+  [/[oó]culos/, "oculos"],
+];
+
+export function iconeDaCategoria(c: { icone: string; nome: string; slug?: string }) {
+  if (c.icone && c.icone !== "sparkles") return c.icone;
+  const texto = `${c.nome} ${c.slug ?? ""}`.toLowerCase();
+  return PELO_NOME.find(([re]) => re.test(texto))?.[1] ?? "sparkles";
+}
 
 export function IconeCategoria({ icone, className, strokeWidth = 1.5 }: { icone: string } & Props) {
   const Proprio = PROPRIOS[icone];

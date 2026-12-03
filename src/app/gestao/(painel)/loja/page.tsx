@@ -10,7 +10,6 @@ import { ListaDigitais } from "@/components/gestao/digital";
 import { useGestao } from "@/components/gestao/provedor";
 import { salvarLoja } from "@/lib/gestao";
 import { telefoneBonito } from "@/lib/whatsapp";
-import { cn } from "@/lib/utils";
 
 function Campo({ rotulo, children }: { rotulo: string; children: React.ReactNode }) {
   return (
@@ -66,9 +65,6 @@ export default function AjustesDaLoja() {
           </Campo>
           <Campo rotulo="Horário (opcional)">
             <input value={dados.horario ?? ""} onChange={(e) => setDados({ ...dados, horario: e.target.value })} placeholder="Seg a sáb, das 8h às 18h" className={classeCampo} />
-          </Campo>
-          <Campo rotulo="Frase da loja">
-            <input value={dados.frase} onChange={(e) => setDados({ ...dados, frase: e.target.value })} className={cn(classeCampo, "font-manuscrita text-2xl text-cobre")} />
           </Campo>
           <button type="button" onClick={salvar} disabled={salvando} className="flex h-14 w-full items-center justify-center gap-2 rounded-full bg-chocolate text-creme disabled:opacity-60">
             {salvando ? <Loader2 className="size-5 animate-spin" /> : <Check className="size-5" />} Salvar
