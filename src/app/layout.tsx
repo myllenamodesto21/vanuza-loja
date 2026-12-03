@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     siteName: "Vanuza Empreendimentos",
     images: [{ url: "/compartilhar.jpg", width: 1200, height: 630 }],
   },
-  appleWebApp: { capable: true, title: "Vanuza", statusBarStyle: "default" },
+  appleWebApp: { capable: true, title: "Loja Vanuza", statusBarStyle: "default" },
 };
 
 export const viewport: Viewport = {

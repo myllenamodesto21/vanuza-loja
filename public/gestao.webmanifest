@@ -1,6 +1,6 @@
 {
-  "name": "Loja Vanuza (gestão)",
-  "short_name": "Loja Vanuza",
+  "name": "Gestão da Loja Vanuza",
+  "short_name": "Gestão Vanuza",
   "start_url": "/gestao",
   "scope": "/",
   "display": "standalone",

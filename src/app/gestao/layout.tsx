@@ -4,7 +4,7 @@ export const metadata: Metadata = {
   title: "Gestão da loja",
   robots: { index: false, follow: false },
   manifest: "/gestao.webmanifest",
-  appleWebApp: { capable: true, title: "Loja Vanuza", statusBarStyle: "default" },
+  appleWebApp: { capable: true, title: "Gestão Vanuza", statusBarStyle: "default" },
 };
 
 export const viewport: Viewport = { themeColor: "#f7f1ea" };

@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Vanuza Empreendimentos",
-    short_name: "Vanuza",
+    name: "Loja Vanuza",
+    short_name: "Loja Vanuza",
     description: "Catálogo da loja. Peça pelo WhatsApp.",
     start_url: "/",
     display: "standalone",
