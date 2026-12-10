@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 import { useGestao } from "./provedor";
 
 type Envio = { id: string; previa: string };
-const MAX = 10;
+const MAX = 60;
 
 export function FotosDoProduto({ fotos, aoMudar, aoEnviar }: { fotos: string[]; aoMudar: Dispatch<SetStateAction<string[]>>; aoEnviar: (n: number) => void }) {
   const { avisar } = useGestao();

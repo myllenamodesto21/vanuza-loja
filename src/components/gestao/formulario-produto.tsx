@@ -197,7 +197,7 @@ export function FormularioProduto({ produto }: { produto?: Produto }) {
         }
       />
       <div className="space-y-3 px-4">
-        <Bloco titulo="Fotos" dica="A primeira é a capa. Pode pôr até 10.">
+        <Bloco titulo="Fotos" dica="A primeira é a capa. Com cores ou fragrâncias, ponha a foto de cada uma.">
           <FotosDoProduto fotos={fotos} aoMudar={setFotos} aoEnviar={(n) => setEnviando((e) => e + n)} />
         </Bloco>
 
