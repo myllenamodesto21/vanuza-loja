@@ -21,6 +21,15 @@ const CHAMADAS: Record<string, string> = {
   bolsas: "Para levar tudo o que importa, com charme.",
 };
 
+// Fotos de campanha feitas para banner: a larga no computador (texto do lado livre da foto)
+// e a quadrada no celular (foto em cima, texto embaixo). `x` é onde fica o produto na larga.
+const BANNERS: Record<string, { largo: string; quadrado: string; x: number; fundo: string }> = {
+  perfumaria: { largo: "/banners/perfumaria-largo.webp", quadrado: "/banners/perfumaria-quadrado.webp", x: 30, fundo: "#5b2a22" },
+  "corpo-e-banho": { largo: "/banners/corpo-e-banho-largo.webp", quadrado: "/banners/corpo-e-banho-quadrado.webp", x: 33, fundo: "#2b1a10" },
+  cabelos: { largo: "/banners/cabelos-largo.webp", quadrado: "/banners/cabelos-quadrado.webp", x: 55, fundo: "#3a3128" },
+  infantil: { largo: "/banners/infantil-largo.webp", quadrado: "/banners/infantil-quadrado.webp", x: 30, fundo: "#1f4f86" },
+};
+
 export type Mundo = { categoria: Categoria; produtos: Produto[]; foto: string | null };
 
 // Escolhe as categorias com mais produtos e uma foto de campanha diferente para cada uma.
@@ -47,6 +56,8 @@ export function MundoDaCategoria({ mundo, todas }: { mundo: Mundo; todas: Catego
   const tipos = subcategorias(todas, categoria.id);
   const href = `/categoria/${categoria.slug}`;
   const imagem = urlFoto(foto ?? undefined);
+  const banner = BANNERS[categoria.slug];
+  if (banner) return <MundoComBanner mundo={mundo} tipos={tipos} banner={banner} />;
   return (
     <Revelar className="mt-12">
       <div className="relative -mx-0 overflow-hidden bg-chocolate md:mx-4 md:rounded-md">
@@ -73,6 +84,56 @@ export function MundoDaCategoria({ mundo, todas }: { mundo: Mundo; todas: Catego
             </div>
           )}
           <Link href={href} className="pointer-events-auto mt-5 inline-flex h-11 w-fit items-center gap-2.5 rounded-[3px] bg-creme px-5 text-[11.5px] uppercase tracking-[0.16em] text-chocolate active:scale-[0.97]">
+            Ver {produtos.length} {produtos.length === 1 ? "produto" : "produtos"} <ArrowRight className="size-4" />
+          </Link>
+        </div>
+      </div>
+      <div className="mt-5 px-4">
+        <CarrosselProdutos produtos={produtos.slice(0, 12)} />
+      </div>
+    </Revelar>
+  );
+}
+
+// Banner com foto de campanha: no celular a foto quadrada em cima e o texto embaixo, na cor do fundo
+// da foto; no computador a foto larga inteira e o texto do lado em que não há produto.
+function MundoComBanner({ mundo, tipos, banner }: { mundo: Mundo; tipos: Categoria[]; banner: (typeof BANNERS)[string] }) {
+  const { categoria, produtos } = mundo;
+  const href = `/categoria/${categoria.slug}`;
+  const textoNaDireita = banner.x < 50;
+  return (
+    <Revelar className="mt-12">
+      <div className="relative overflow-hidden text-creme md:mx-4 md:rounded-md" style={{ backgroundColor: banner.fundo }}>
+        <Link href={href} className="group relative block overflow-hidden" aria-label={`Ver ${categoria.nome}`}>
+          <picture>
+            <source media="(min-width: 768px)" srcSet={banner.largo} />
+            { }
+            <img src={banner.quadrado} alt="" loading="lazy" className="block aspect-square w-full object-cover transition duration-[1400ms] group-hover:scale-[1.02] md:aspect-[2000/867]" />
+          </picture>
+          <div className="absolute inset-x-0 bottom-0 h-2/5 md:hidden" style={{ background: `linear-gradient(to top, ${banner.fundo}, transparent)` }} />
+          <div
+            className="absolute inset-0 hidden md:block"
+            style={{ background: `linear-gradient(${textoNaDireita ? "to left" : "to right"}, ${banner.fundo} 0%, ${banner.fundo}cc 30%, transparent 58%)` }}
+          />
+        </Link>
+        <div
+          className={`relative -mt-10 px-6 pb-8 md:pointer-events-none md:absolute md:inset-y-0 md:mt-0 md:flex md:w-[42%] md:flex-col md:justify-center md:px-12 md:pb-0 ${
+            textoNaDireita ? "md:right-0" : "md:left-0"
+          }`}
+        >
+          <p className="text-[10.5px] uppercase tracking-[0.3em] text-creme/70">{categoria.departamento === "moda" ? "Moda" : "Beleza"}</p>
+          <h2 className="mt-2 font-titulo text-[38px] font-extralight leading-none tracking-tight md:text-6xl">{categoria.nome}</h2>
+          <p className="mt-3 max-w-sm text-[14px] leading-relaxed text-creme/85">{CHAMADAS[categoria.slug] ?? `Conheça tudo de ${categoria.nome.toLowerCase()} que chegou na loja.`}</p>
+          {tipos.length > 0 && (
+            <div className="-mx-6 mt-4 flex gap-2 overflow-x-auto px-6 [scrollbar-width:none] md:pointer-events-auto md:mx-0 md:flex-wrap md:overflow-visible md:px-0">
+              {tipos.map((t) => (
+                <Link key={t.id} href={`/categoria/${t.slug}`} className="shrink-0 rounded-full px-3.5 py-2 text-[11.5px] tracking-wide text-creme ring-1 ring-creme/45 transition active:bg-creme/20 md:hover:bg-creme/15">
+                  {t.nome}
+                </Link>
+              ))}
+            </div>
+          )}
+          <Link href={href} className="mt-5 inline-flex h-11 w-fit items-center gap-2.5 rounded-[3px] bg-creme px-5 text-[11.5px] uppercase tracking-[0.16em] text-chocolate active:scale-[0.97] md:pointer-events-auto">
             Ver {produtos.length} {produtos.length === 1 ? "produto" : "produtos"} <ArrowRight className="size-4" />
           </Link>
         </div>
