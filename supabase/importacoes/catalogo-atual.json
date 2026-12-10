@@ -1,0 +1,2757 @@
+{
+ "produtos": [
+  {
+   "id": "b6d2e6d8-6ecf-4a2e-b33d-ce9ebd26c727",
+   "n": "Accordes Desodorante Colônia 80 ml",
+   "p": 249.9,
+   "m": "O Boticário",
+   "c": "desodorante-colonia",
+   "vis": false,
+   "g": "Fragrância",
+   "v": [
+    {
+     "id": "o1",
+     "n": "Accordes",
+     "p": null
+    },
+    {
+     "id": "o2",
+     "n": "Harmonia",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": "97edd2ad-bd8e-498c-a208-e27f2fa92add",
+   "n": "Arbo Desodorante Colônia 100 ml",
+   "p": 185,
+   "m": "O Boticário",
+   "c": "desodorante-colonia",
+   "vis": false,
+   "g": "Fragrância",
+   "v": [
+    {
+     "id": "o1",
+     "n": "Arbo",
+     "p": null
+    },
+    {
+     "id": "o2",
+     "n": "Atlântica",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": "c5f2e01d-15cd-4576-b10f-7f899d87cbe6",
+   "n": "As Meninas Superpoderosas Hidratante Labial Uma Heroína o Tempo Todo 9 g",
+   "p": 42.9,
+   "m": "Quem disse, Berenice?",
+   "c": "maquiagem",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "06997a8b-7ec4-45fb-9a82-dcf8a4bd92ec",
+   "n": "Avon Aquavibe Body Splash 1 Litro",
+   "p": 98,
+   "m": "Avon",
+   "c": "body-splash",
+   "vis": false,
+   "g": "Fragrância",
+   "v": [
+    {
+     "id": "o1",
+     "n": "Baby Smell",
+     "p": null
+    },
+    {
+     "id": "o2",
+     "n": "Lavanda",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": "60ca3cb9-5ac0-44c1-b427-89979b86e20f",
+   "n": "Avon Care Face Gel de Limpeza Facial 6 em 1 120 g",
+   "p": 33,
+   "m": "Avon",
+   "c": "rosto",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "c89748ab-8028-4a7e-af7c-c0edf5354171",
+   "n": "Balm Pós-Barba Men 110 g",
+   "p": 64.9,
+   "m": "O Boticário",
+   "c": "rosto",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "2a2ebdda-bbbd-442c-8ce6-3d1c62e04a3d",
+   "n": "Base Líquida Instamatte 30 ml",
+   "p": 70,
+   "m": "Quem disse, Berenice?",
+   "c": "maquiagem",
+   "vis": false,
+   "g": "Cor",
+   "v": [
+    {
+     "id": "o1",
+     "n": "100F",
+     "p": null
+    },
+    {
+     "id": "o2",
+     "n": "160Q",
+     "p": null
+    },
+    {
+     "id": "o4",
+     "n": "175F",
+     "p": null
+    },
+    {
+     "id": "o3",
+     "n": "185F",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": "77c1e704-964a-4285-b7c5-110be03dc724",
+   "n": "Batom Cremoso Rosa 250 3,8 g",
+   "p": 23.9,
+   "m": "Quem disse, Berenice?",
+   "c": "maquiagem",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "2445f85d-f3fd-44c7-aa55-bd7fc6941648",
+   "n": "Batom Hidratante 3,8 g",
+   "p": 53,
+   "m": "Quem disse, Berenice?",
+   "c": "maquiagem",
+   "vis": false,
+   "g": "Cor",
+   "v": [
+    {
+     "id": "o1",
+     "n": "Rosax",
+     "p": null
+    },
+    {
+     "id": "o2",
+     "n": "Nudelina",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": "8e9c7638-c2f2-4b40-a137-0cb0fb6cdd86",
+   "n": "Batom Líquido Cremoso Laranjite dos Sonhos 4 ml",
+   "p": 52.9,
+   "m": "Quem disse, Berenice?",
+   "c": "maquiagem",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "ea152782-460e-4811-8efa-03956c36b199",
+   "n": "Batom Líquido Terracota Tô Ousando",
+   "p": 58.9,
+   "m": "O Boticário",
+   "c": "maquiagem",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "385b4c07-0088-483a-9ac0-82f2da6df516",
+   "n": "Berêstick 3 em 1 Friends Rachel I Got Off the Plane 4 g",
+   "p": 54.9,
+   "m": "Quem disse, Berenice?",
+   "c": "maquiagem",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "d897f6d4-442f-4d5c-8f60-6dab3200d97f",
+   "n": "Bolsa Marrom com Alça O Boticário",
+   "p": 60,
+   "m": "O Boticário",
+   "c": "bolsas",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "36f2089d-5e11-4f8c-9109-eda26912740f",
+   "n": "Boti Baby Colônia do Sol 100 ml",
+   "p": 98,
+   "m": "O Boticário",
+   "c": "colonias-infantis",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "581d2023-c1f6-4ce6-93f9-d6d5d7762f09",
+   "n": "Boti.Sun Acqua Fluido Protetor Solar Facial Antioleosidade FPS 30 40 ml",
+   "p": 76.9,
+   "m": "O Boticário",
+   "c": "rosto",
+   "vis": true,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "0bfc3d21-103b-4197-b77d-dfb342eddbcd",
+   "n": "Botica 214 Eau de Parfum 75 ml",
+   "p": 230,
+   "m": "O Boticário",
+   "c": "eau-de-parfum",
+   "vis": false,
+   "g": "Fragrância",
+   "v": [
+    {
+     "id": "o1",
+     "n": "Golden Gardênia",
+     "p": null
+    },
+    {
+     "id": "o2",
+     "n": "Sevilla Dorada",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": "990d0120-0fab-4087-8244-0f1b3c292f56",
+   "n": "Botica 214 Eau de Parfum Masculino 90 ml",
+   "p": 240,
+   "m": "O Boticário",
+   "c": "eau-de-parfum",
+   "vis": false,
+   "g": "Fragrância",
+   "v": [
+    {
+     "id": "o1",
+     "n": "Fiji Paradise",
+     "p": null
+    },
+    {
+     "id": "o2",
+     "n": "African Sunrise",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": "21982483-ae2b-407d-8c67-7666915c1aa1",
+   "n": "Boticollection Acqua Fresca Desodorante Colônia 100 ml",
+   "p": 175,
+   "m": "O Boticário",
+   "c": "desodorante-colonia",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "663e30eb-c659-4cb6-9367-0c2eb35ca5ca",
+   "n": "Botik Protetor Solar Facial Fluido FPS 80 Ácido Hialurônico 40 ml",
+   "p": 109.9,
+   "m": "O Boticário",
+   "c": "rosto",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "fad36fe5-8c4b-433c-bce7-ca1c424f7477",
+   "n": "Celebre Sua Força Desodorante Colônia Masculino 100 ml",
+   "p": 119.9,
+   "m": "O Boticário",
+   "c": "desodorante-colonia",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "07828008-bab0-475d-b47f-32cceb4477c0",
+   "n": "Coffee Man Desodorante Antitranspirante Aerosol 125 ml",
+   "p": 39.9,
+   "m": "O Boticário",
+   "c": "desodorantes",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "234c807c-6f11-49e8-9409-fe0b41f419cd",
+   "n": "Coffee Man Seduction Desodorante Colônia 100 ml",
+   "p": 230,
+   "m": "O Boticário",
+   "c": "desodorante-colonia",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "1d95306d-2137-49ba-8147-1e9c174d3587",
+   "n": "Coffee Woman Addictive Desodorante Colônia 10 ml",
+   "p": 44.9,
+   "m": "O Boticário",
+   "c": "desodorante-colonia",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "2fd3a2b2-ca36-4c6e-857b-d06ec04b3036",
+   "n": "Coffee Woman Seduction Desodorante Colônia 100 ml",
+   "p": 230,
+   "m": "O Boticário",
+   "c": "desodorante-colonia",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "ca5d7837-4fd3-420c-bfea-23b1ca7a3ba8",
+   "n": "Cuide-se Bem Body Splash Desodorante Colônia 200 ml",
+   "p": 95,
+   "m": "O Boticário",
+   "c": "body-splash",
+   "vis": false,
+   "g": "Fragrância",
+   "v": [
+    {
+     "id": "o1",
+     "n": "Pessegura",
+     "p": null
+    },
+    {
+     "id": "o2",
+     "n": "Acerola e Vai",
+     "p": null
+    },
+    {
+     "id": "o3",
+     "n": "Doçura na Pessegura",
+     "p": null
+    },
+    {
+     "id": "o4",
+     "n": "Nuvem",
+     "p": null
+    },
+    {
+     "id": "o5",
+     "n": "Amoruda",
+     "p": null
+    },
+    {
+     "id": "o6",
+     "n": "Rosa e Algodão",
+     "p": null
+    },
+    {
+     "id": "o7",
+     "n": "Beijinho",
+     "p": null
+    },
+    {
+     "id": "o8",
+     "n": "Feira Cachos de Uva",
+     "p": null
+    },
+    {
+     "id": "o9",
+     "n": "Deleite Caramelizado",
+     "p": null
+    },
+    {
+     "id": "o10",
+     "n": "Lavandinha",
+     "p": null
+    },
+    {
+     "id": "o11",
+     "n": "Boa Noite",
+     "p": null
+    },
+    {
+     "id": "o12",
+     "n": "Deleite Chocolatudo",
+     "p": null
+    },
+    {
+     "id": "o13",
+     "n": "Show de Banho",
+     "p": null
+    },
+    {
+     "id": "o14",
+     "n": "Deleite",
+     "p": null
+    },
+    {
+     "id": "o15",
+     "n": "Nuvem de Alegria",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": "fe2bebe7-4199-4e93-9383-6118a6b2002a",
+   "n": "Cuide-se Bem Deleite Manteiga Hidratante Corporal 200 g",
+   "p": 72.9,
+   "m": "O Boticário",
+   "c": "corpo-e-banho",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "d5dc3c4d-8202-4b55-90a5-ed5cd020c933",
+   "n": "Cuide-se Bem Desodorante Antitranspirante Roll-on Protect and Beauty 55 ml",
+   "p": 27,
+   "m": "O Boticário",
+   "c": "desodorantes",
+   "vis": true,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "d064f613-00d0-4bef-a15e-67b77649b59e",
+   "n": "Cuide-se Bem Kit Sabonetes em Barra Sortidos",
+   "p": 40,
+   "m": "O Boticário",
+   "c": "corpo-e-banho",
+   "vis": false,
+   "g": "Kit",
+   "v": [
+    {
+     "id": "o1",
+     "n": "Nuvem de Alegria",
+     "p": null
+    },
+    {
+     "id": "o2",
+     "n": "Mixed",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": "518a61df-c4cb-4407-bae3-7ccc9609705a",
+   "n": "Cuide-se Bem Sabonete em Barra 4 x 80 g",
+   "p": 40,
+   "m": "O Boticário",
+   "c": "corpo-e-banho",
+   "vis": false,
+   "g": "Fragrância",
+   "v": [
+    {
+     "id": "o1",
+     "n": "Deleite",
+     "p": 38.9
+    },
+    {
+     "id": "o2",
+     "n": "Nuvem",
+     "p": null
+    },
+    {
+     "id": "o3",
+     "n": "Doçura na Pessegura",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": "338c28f8-9a31-47a1-a650-21f71d85905a",
+   "n": "Dr. Botica Nuvem de Ideias Espuma de Banho 150 ml",
+   "p": 62.9,
+   "m": "O Boticário",
+   "c": "infantil",
+   "vis": true,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "e5f0525a-e0d9-4aab-86af-50b09205cb58",
+   "n": "Dream Body Splash Desodorante Colônia 200 ml",
+   "p": 119.9,
+   "m": "O Boticário",
+   "c": "body-splash",
+   "vis": false,
+   "g": "Fragrância",
+   "v": [
+    {
+     "id": "o1",
+     "n": "Céu de Baunilha",
+     "p": null
+    },
+    {
+     "id": "o2",
+     "n": "Amor no Ar",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": "bc145633-62a4-4e45-9048-a209a86ae252",
+   "n": "Egeo Desodorante Colônia 90 ml",
+   "p": 165,
+   "m": "O Boticário",
+   "c": "desodorante-colonia",
+   "vis": false,
+   "g": "Fragrância",
+   "v": [
+    {
+     "id": "o1",
+     "n": "Choc High",
+     "p": null
+    },
+    {
+     "id": "o2",
+     "n": "Dolce Colors",
+     "p": null
+    },
+    {
+     "id": "o3",
+     "n": "Dolce",
+     "p": null
+    },
+    {
+     "id": "o4",
+     "n": "Banana",
+     "p": null
+    },
+    {
+     "id": "o5",
+     "n": "Cogu",
+     "p": null
+    },
+    {
+     "id": "o6",
+     "n": "Vanilla Obsession",
+     "p": null
+    },
+    {
+     "id": "o7",
+     "n": "Bomb Black",
+     "p": null
+    },
+    {
+     "id": "o8",
+     "n": "Piña Blast",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": "290bc5c0-b1b7-49a9-9714-45571848465c",
+   "n": "Elysée Eau de Parfum 50 ml",
+   "p": 319.9,
+   "m": "O Boticário",
+   "c": "eau-de-parfum",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "09347fcf-4841-469e-81bc-ccab93845bf6",
+   "n": "Eudora Club 6 Desodorante Body Spray 100 ml",
+   "p": 48,
+   "m": "Eudora",
+   "c": "body-splash",
+   "vis": true,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "ea1a47e1-e09d-4cba-ac0c-235e413d4b76",
+   "n": "Eudora Club 6 Perfume Masculino 95 ml",
+   "p": 155,
+   "m": "Eudora",
+   "c": "desodorante-colonia",
+   "vis": false,
+   "g": "Fragrância",
+   "v": [
+    {
+     "id": "o1",
+     "n": "Prestige (eau de parfum)",
+     "p": null
+    },
+    {
+     "id": "o2",
+     "n": "Voyage",
+     "p": 154.9
+    },
+    {
+     "id": "o3",
+     "n": "Fever",
+     "p": 157
+    }
+   ]
+  },
+  {
+   "id": "495e0acc-01ee-4dd5-8590-2adaec972a54",
+   "n": "Eudora Diva Mirage Desodorante Colônia 100 ml",
+   "p": 155,
+   "m": "Eudora",
+   "c": "desodorante-colonia",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "54a86e69-22d7-41ec-a71f-89b590ef91dc",
+   "n": "Eudora Glam Amulips Case para Batom Rosa Glamour",
+   "p": 68,
+   "m": "Eudora",
+   "c": "maquiagem",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "d8ec3861-7de1-4ab8-9e98-6b3a624b7e83",
+   "n": "Eudora Glam Blush em Pó Peach Bellini 5 g",
+   "p": 74.9,
+   "m": "Eudora",
+   "c": "maquiagem",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "a933655d-a315-47ff-bf98-bba626f81882",
+   "n": "Eudora Glam Duo Clinical Batom Líquido Micropigmentação 3,5 g",
+   "p": 65.9,
+   "m": "Eudora",
+   "c": "maquiagem",
+   "vis": false,
+   "g": "Cor",
+   "v": [
+    {
+     "id": "o1",
+     "n": "Magenta Enigmático",
+     "p": null
+    },
+    {
+     "id": "o2",
+     "n": "Rosado Essencial",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": "1f774519-4dec-4953-83a5-f23fe6afdc73",
+   "n": "Eudora H Acqua Desodorante Colônia 100 ml",
+   "p": 124.9,
+   "m": "Eudora",
+   "c": "desodorante-colonia",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "1f027083-8a2b-4496-bd41-3fa1b462e31a",
+   "n": "Eudora H Flow Desodorante Antitranspirante Aerosol",
+   "p": 35,
+   "m": "Eudora",
+   "c": "desodorantes",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "ba5c3526-982a-4d29-a65c-e7afad0a6d31",
+   "n": "Eudora Impression Desodorante Body Spray 100 ml",
+   "p": 48,
+   "m": "Eudora",
+   "c": "body-splash",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "0152174f-3af3-4aad-bae5-620df49dc38b",
+   "n": "Eudora Instance Creme Perfumado para Mãos 30 g",
+   "p": 22.9,
+   "m": "Eudora",
+   "c": "corpo-e-banho",
+   "vis": false,
+   "g": "Fragrância",
+   "v": [
+    {
+     "id": "o1",
+     "n": "Frutas Vermelhas",
+     "p": null
+    },
+    {
+     "id": "o2",
+     "n": "Baunilha Nuit",
+     "p": null
+    },
+    {
+     "id": "o3",
+     "n": "Karité",
+     "p": null
+    },
+    {
+     "id": "o4",
+     "n": "Ameixa e Praliné",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": "3df06b2b-9193-4d81-a14a-957e86f86256",
+   "n": "Eudora Instance Sabonete Vegetal em Barra 4 x 80 g",
+   "p": 40,
+   "m": "Eudora",
+   "c": "corpo-e-banho",
+   "vis": false,
+   "g": "Fragrância",
+   "v": [
+    {
+     "id": "o1",
+     "n": "Cereja e Amêndoas",
+     "p": null
+    },
+    {
+     "id": "o2",
+     "n": "Morango Irresistível",
+     "p": null
+    },
+    {
+     "id": "o3",
+     "n": "Rosa Absoluta",
+     "p": null
+    },
+    {
+     "id": "o4",
+     "n": "Sortidos",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": "505f64c0-b538-4fb7-90c2-6e52de6da263",
+   "n": "Eudora Intention For Man Desodorante Body Spray 100 ml",
+   "p": 47,
+   "m": "Eudora",
+   "c": "body-splash",
+   "vis": true,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "3f0c1719-51db-4453-89cc-4c399bf522ae",
+   "n": "Eudora Kiss Me Now Desodorante Colônia 50 ml",
+   "p": 109.9,
+   "m": "Eudora",
+   "c": "desodorante-colonia",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "cc348f16-353b-488e-886b-d92a8993a110",
+   "n": "Eudora Lyra Desodorante Colônia 75 ml",
+   "p": 144.9,
+   "m": "Eudora",
+   "c": "desodorante-colonia",
+   "vis": false,
+   "g": "Fragrância",
+   "v": [
+    {
+     "id": "o1",
+     "n": "Happy",
+     "p": null
+    },
+    {
+     "id": "o2",
+     "n": "Joy",
+     "p": 179.9
+    }
+   ]
+  },
+  {
+   "id": "521511e0-a0ba-437d-add5-c0280aaa3f2b",
+   "n": "Eudora Magnific Eau de Parfum 75 ml",
+   "p": 215,
+   "m": "Eudora",
+   "c": "eau-de-parfum",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "c8b1f21c-b520-49be-a6ed-a18c82cd7ca7",
+   "n": "Eudora Make Corretivo Líquido Skin Perfection 4 ml",
+   "p": 60,
+   "m": "Eudora",
+   "c": "maquiagem",
+   "vis": true,
+   "g": "Cor",
+   "v": [
+    {
+     "id": "o1",
+     "n": "190Q",
+     "p": null
+    },
+    {
+     "id": "o2",
+     "n": "225Q",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": "f1e2e5c2-9017-449d-bfac-17f392a6fbd4",
+   "n": "Eudora Make Forever Máscara para Sobrancelhas Incolor à Prova d'Água 4 g",
+   "p": 62.99,
+   "m": "Eudora",
+   "c": "maquiagem",
+   "vis": true,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "37aa58e3-4815-4020-aec0-7d9537b42d17",
+   "n": "Eudora Make Gloss Labial Micro Injection Fúcsia 5,2 ml",
+   "p": 69.9,
+   "m": "Eudora",
+   "c": "maquiagem",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "2b2d4c51-4657-4d30-96f6-fa95311b7c40",
+   "n": "Eudora Make Lápis para Sobrancelhas Turbo Marrom Médio 1,1 g",
+   "p": 39.9,
+   "m": "Eudora",
+   "c": "maquiagem",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "1e30a0c4-3d87-43ac-b9bb-cffbba00bb3c",
+   "n": "Eudora Make O Diabo Veste Prada Batom Líquido Cremoso Fashion Icon Caramel 4 ml",
+   "p": 47.9,
+   "m": "Eudora",
+   "c": "maquiagem",
+   "vis": true,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "66882bce-51c9-4483-8ba8-819f60ce6b8c",
+   "n": "Eudora Matte Supreme Batom Líquido 4 ml",
+   "p": 59.9,
+   "m": "Eudora",
+   "c": "maquiagem",
+   "vis": false,
+   "g": "Cor",
+   "v": [
+    {
+     "id": "o1",
+     "n": "Fúcsia Valioso",
+     "p": null
+    },
+    {
+     "id": "o2",
+     "n": "Rosa Nude Delicado",
+     "p": null
+    },
+    {
+     "id": "o3",
+     "n": "Rosa Nude Conforto",
+     "p": 44.9
+    }
+   ]
+  },
+  {
+   "id": "f31eba1f-0f5e-40d3-b7a8-5b994b986fd8",
+   "n": "Eudora Neo Dermo Creme Hidratante Facial 50 g",
+   "p": 60,
+   "m": "Eudora",
+   "c": "rosto",
+   "vis": true,
+   "g": "Opção",
+   "v": [
+    {
+     "id": "o1",
+     "n": "Multi Effect 5 em 1",
+     "p": null
+    },
+    {
+     "id": "o2",
+     "n": "Hidra Mineral Fortalecedor",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": "25d2adf2-3e8b-415a-9886-e3694629f4ec",
+   "n": "Eudora Neo Dermo Purific Collection Esfoliante Facial 75 g",
+   "p": 49.9,
+   "m": "Eudora",
+   "c": "rosto",
+   "vis": true,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "8fd9524b-af28-496a-9a45-8e72750e4681",
+   "n": "Eudora Noir Eau de Parfum 75 ml",
+   "p": 240,
+   "m": "Eudora",
+   "c": "eau-de-parfum",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "439aa53c-6442-48e2-bc83-d5df73e6f91d",
+   "n": "Eudora Pulse Desodorante Colônia 100 ml",
+   "p": 100,
+   "m": "Eudora",
+   "c": "desodorante-colonia",
+   "vis": false,
+   "g": "Fragrância",
+   "v": [
+    {
+     "id": "o1",
+     "n": "Pulse",
+     "p": null
+    },
+    {
+     "id": "o2",
+     "n": "Power",
+     "p": null
+    },
+    {
+     "id": "o3",
+     "n": "Action",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": "b20a74e8-0311-437a-8ac3-b421ceca9691",
+   "n": "Eudora Rosé Eau de Parfum 75 ml",
+   "p": 220,
+   "m": "Eudora",
+   "c": "eau-de-parfum",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "1ff2e7d0-7bec-4c7b-854b-cd310ab2c826",
+   "n": "Eudora Royal Desodorante Colônia 100 ml",
+   "p": 170,
+   "m": "Eudora",
+   "c": "desodorante-colonia",
+   "vis": false,
+   "g": "Opção",
+   "v": [
+    {
+     "id": "o1",
+     "n": "Masculino",
+     "p": null
+    },
+    {
+     "id": "o2",
+     "n": "Feminino",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": "884ecbf4-b47b-4364-a0d9-a7835ec9bfba",
+   "n": "Eudora Soul Pó Compacto Ultra Matte 10 g",
+   "p": 59.9,
+   "m": "Eudora",
+   "c": "maquiagem",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "cd854282-6289-4cb3-8165-956731ad945c",
+   "n": "Eudora Soul Turbo 7.0 Máscara de Cílios 10 g",
+   "p": 54.9,
+   "m": "Eudora",
+   "c": "maquiagem",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "4d182bf0-5e4e-4b7a-8a4c-a8ed3911c53d",
+   "n": "Eudora Volpe Triumph Desodorante Colônia 100 ml",
+   "p": 174.9,
+   "m": "Eudora",
+   "c": "desodorante-colonia",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "cb2d3fc3-71f7-4b58-acb6-4904b1c264d3",
+   "n": "Floratta Desodorante Colônia 75 ml",
+   "p": 175,
+   "m": "O Boticário",
+   "c": "desodorante-colonia",
+   "vis": false,
+   "g": "Fragrância",
+   "v": [
+    {
+     "id": "o1",
+     "n": "Red Blossom",
+     "p": null
+    },
+    {
+     "id": "o2",
+     "n": "Rose",
+     "p": null
+    },
+    {
+     "id": "o3",
+     "n": "Red",
+     "p": null
+    },
+    {
+     "id": "o4",
+     "n": "Gold",
+     "p": null
+    },
+    {
+     "id": "o5",
+     "n": "My Blue",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": "1d5018e5-7bc4-474d-a10e-415ddf055cf9",
+   "n": "Friends Gel Hidratante Facial Better Mood 80 g",
+   "p": 84.9,
+   "m": "Quem disse, Berenice?",
+   "c": "rosto",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "aa2627bc-a405-443c-964a-ce6887d70c8a",
+   "n": "Glamour Fever Desodorante Colônia 75 ml",
+   "p": 199.9,
+   "m": "O Boticário",
+   "c": "desodorante-colonia",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "c223b6cf-6a07-419b-9b41-1cefd5d07daf",
+   "n": "Gloss Labial Deleite Chocolatudo 4 ml",
+   "p": 50,
+   "m": "Quem disse, Berenice?",
+   "c": "maquiagem",
+   "vis": false,
+   "g": "Cor",
+   "v": [
+    {
+     "id": "o1",
+     "n": "Marrom",
+     "p": null
+    },
+    {
+     "id": "o2",
+     "n": "Rosa",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": "6bc154a0-e776-4f0e-997e-3714c0cc4267",
+   "n": "Gloss Labial dos Sonhos 4 ml",
+   "p": 49.9,
+   "m": "Quem disse, Berenice?",
+   "c": "maquiagem",
+   "vis": false,
+   "g": "Cor",
+   "v": [
+    {
+     "id": "o1",
+     "n": "Cerejex",
+     "p": null
+    },
+    {
+     "id": "o2",
+     "n": "Douradex",
+     "p": null
+    },
+    {
+     "id": "o3",
+     "n": "Vinildex",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": "c7d6f109-83f9-4a56-b191-3ca157c95337",
+   "n": "Her Code Eau de Parfum 50 ml",
+   "p": 260,
+   "m": "O Boticário",
+   "c": "eau-de-parfum",
+   "vis": false,
+   "g": "Fragrância",
+   "v": [
+    {
+     "id": "o1",
+     "n": "Her Code",
+     "p": null
+    },
+    {
+     "id": "o2",
+     "n": "Climax",
+     "p": 255
+    }
+   ]
+  },
+  {
+   "id": "3061afd7-dd75-4d54-aee1-ab66a6c6a368",
+   "n": "Imensi Alive Desodorante Colônia 100 ml",
+   "p": 140,
+   "m": "Eudora",
+   "c": "desodorante-colonia",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "6d71ba86-6ac6-4cde-b75e-311318046674",
+   "n": "Insensatez Desodorante Colônia 100 ml",
+   "p": 175,
+   "m": "O Boticário",
+   "c": "desodorante-colonia",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "2548623d-224f-4b21-a96e-002b941eb3e7",
+   "n": "Instamatte Batom Líquido Roxo Uvali 4 ml",
+   "p": 49.9,
+   "m": "Quem disse, Berenice?",
+   "c": "maquiagem",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "d5592571-64c3-4d3d-ba50-f3befa5c3725",
+   "n": "Intense Batom Cremoso Vermelho 310 3,8 g",
+   "p": 39.9,
+   "m": "O Boticário",
+   "c": "maquiagem",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "213b041b-7cd6-448b-be88-f5929b0b37ad",
+   "n": "Intense Lápis Batom Instalip Mate Vinho Intenso 1,2 g",
+   "p": 23.9,
+   "m": "O Boticário",
+   "c": "maquiagem",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "d0402943-9404-4b43-8ff2-b70a84ccf542",
+   "n": "Kit 2 Desodorantes Antitranspirantes Aerosol Eudora 150 ml",
+   "p": 70,
+   "m": "Eudora",
+   "c": "desodorantes",
+   "vis": false,
+   "g": "Fragrância",
+   "v": [
+    {
+     "id": "o1",
+     "n": "Diva",
+     "p": null
+    },
+    {
+     "id": "o2",
+     "n": "Instance Algodão e Jasmim",
+     "p": null
+    },
+    {
+     "id": "o3",
+     "n": "Instance Karité",
+     "p": null
+    },
+    {
+     "id": "o4",
+     "n": "Instance Frutas Vermelhas",
+     "p": null
+    },
+    {
+     "id": "o5",
+     "n": "Sem Cheiro",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": "7abfe0f8-820c-4186-beaf-bef2cb35bb91",
+   "n": "Kit 2 Desodorantes Antitranspirantes Aerosol O Boticário",
+   "p": 80,
+   "m": "O Boticário",
+   "c": "desodorantes",
+   "vis": false,
+   "g": "Fragrância",
+   "v": [
+    {
+     "id": "o1",
+     "n": "Nativa SPA Ameixa",
+     "p": null
+    },
+    {
+     "id": "o2",
+     "n": "Cuide-se Bem Rosa e Algodão",
+     "p": null
+    },
+    {
+     "id": "o3",
+     "n": "Egeo Dolce",
+     "p": null
+    },
+    {
+     "id": "o4",
+     "n": "Liz",
+     "p": null
+    },
+    {
+     "id": "o5",
+     "n": "Malbec Magnetic",
+     "p": null
+    },
+    {
+     "id": "o6",
+     "n": "Egeo Blue",
+     "p": null
+    },
+    {
+     "id": "o7",
+     "n": "Cuide-se Bem Zero Alumínio (jato seco)",
+     "p": null
+    },
+    {
+     "id": "o8",
+     "n": "Elysée",
+     "p": null
+    },
+    {
+     "id": "o9",
+     "n": "Lily",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": "f316de57-3b30-4d64-90b2-bb82a2690869",
+   "n": "Kit Chique e Envolvente: Batom Vermelho 3,4 g + Case",
+   "p": 67,
+   "m": "Eudora",
+   "c": "maquiagem",
+   "vis": true,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "34ecc25a-3dcd-48e0-b74a-2965d082e058",
+   "n": "Kit Dr. Botica Cabelos Crespos 4ABC: Shampoo Infantil 400 ml + Condicionador",
+   "p": 130,
+   "m": "O Boticário",
+   "c": "infantil",
+   "vis": true,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "9b16690c-e368-4ee7-b68c-8ee6e248d72a",
+   "n": "Kit Dr. Botica Poção do Coração: Colônia Infantil 120 ml + Sabonete",
+   "p": 128,
+   "m": "O Boticário",
+   "c": "kits-e-presentes",
+   "vis": true,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "6bfd377b-7627-49d5-83fe-06cbac2fc513",
+   "n": "Kit Lily L'Or: Shampoo Nutrição Iluminadora 250 ml + Máscara Condicionante 200 g",
+   "p": 145,
+   "m": "O Boticário",
+   "c": "cabelos",
+   "vis": true,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "a2c0b037-8aa0-47e1-a15e-d38a0d4781b4",
+   "n": "Kit Match Escudo de Hidratação",
+   "p": 162,
+   "m": "O Boticário",
+   "c": "cabelos",
+   "vis": true,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "5b7cd387-5085-4da8-b6a8-2dcec8a878c8",
+   "n": "Kit Match Oleosidade Controlada: Shampoo 300 ml + Condicionador 280 ml",
+   "p": 98,
+   "m": "O Boticário",
+   "c": "cabelos",
+   "vis": true,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "b70a346a-8fd6-4ce3-9213-862f94b9de58",
+   "n": "Kit Natura Lumina Força e Reparação Molecular (3 itens)",
+   "p": 202,
+   "m": "Natura",
+   "c": "cabelos",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "73df75d3-d9d7-4041-8268-2aef964743f4",
+   "n": "Kit Natura Naturé Corre-Corre: Colônia + Sabonetes",
+   "p": 125,
+   "m": "Natura",
+   "c": "infantil",
+   "vis": true,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "dc1f46cd-5464-4808-ab7d-153b1701fdf3",
+   "n": "Kit Naturé Shampoo + Condicionador Infantil",
+   "p": 98,
+   "m": "Natura",
+   "c": "cabelos-2",
+   "vis": false,
+   "g": "Opção",
+   "v": [
+    {
+     "id": "o1",
+     "n": "Toin Oin Oin: cachos e crespos",
+     "p": null
+    },
+    {
+     "id": "o2",
+     "n": "Catavento: soltinhos e brilhantes",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": "71a2b269-e7bf-4cf5-8466-f534741a6f63",
+   "n": "Kit Presente Arbo (3 itens)",
+   "p": 120,
+   "m": "O Boticário",
+   "c": "kits-e-presentes",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "11a9511b-a3ac-425c-90c1-2252d8363769",
+   "n": "Kit Presente Coffee Seduction (3 itens)",
+   "p": 149.9,
+   "m": "O Boticário",
+   "c": "kits-e-presentes",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "1a355525-9209-4358-803c-08fb811159a8",
+   "n": "Kit Presente Dia dos Pais Clash: Perfume + Creme Pré e Pós-Barba",
+   "p": 160,
+   "m": "O Boticário",
+   "c": "kits-e-presentes",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "507f0721-bb0b-4a93-a80b-0b949bfee59f",
+   "n": "Kit Presente Dia dos Pais Portinari: Colônia + Body Splash",
+   "p": 200,
+   "m": "O Boticário",
+   "c": "kits-e-presentes",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "91463821-3b5a-474a-8c79-bd07911c6381",
+   "n": "Kit Presente Floratta Blue: Colônia + Loção Corporal + Creme para Mãos",
+   "p": 254.9,
+   "m": "O Boticário",
+   "c": "kits-e-presentes",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "d607e468-16d2-4c0f-ad81-9e8dfa704d4c",
+   "n": "Kit Presente Floratta Rose (3 itens)",
+   "p": 120,
+   "m": "O Boticário",
+   "c": "kits-e-presentes",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "b0663f76-4d79-4c4a-90a3-95646d381c2e",
+   "n": "Kit Presente Her Code: Hidratante + Body Splash",
+   "p": 164,
+   "m": "O Boticário",
+   "c": "kits-e-presentes",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "abc806d5-a247-4ea5-a0b7-16213ab524a1",
+   "n": "Kit Presente Infantil Sophie Spider-Gwen: Colônia + Loção Acetinada",
+   "p": 170,
+   "m": "O Boticário",
+   "c": "kits-e-presentes",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "5756ac61-d174-4c43-bfa7-e30e744236f8",
+   "n": "Kit Presente Masculino Men: Hidrata e Acalma + Celebre Agora",
+   "p": 125,
+   "m": "O Boticário",
+   "c": "kits-e-presentes",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "f123bb4f-ec78-4a81-8759-e81b18a4c554",
+   "n": "Kit Presente Natal Arbo: Perfume + Body Splash",
+   "p": 195,
+   "m": "O Boticário",
+   "c": "kits-e-presentes",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "db1c40bc-6742-44ef-b7cb-302750723a28",
+   "n": "Kit Presente Natal Coffee Woman Seduction: Perfume + Body Splash",
+   "p": 310,
+   "m": "O Boticário",
+   "c": "kits-e-presentes",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "63bb4bc0-b8f8-4ceb-958f-a6937e8a93d4",
+   "n": "Kit Presente Natal Cuide-se Bem Deleite (4 itens)",
+   "p": 145,
+   "m": "O Boticário",
+   "c": "kits-e-presentes",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "3e02ac85-ac8c-417f-ae74-6454a1ae8ca1",
+   "n": "Kit Presente Natal Cuide-se Bem Splashes (3 itens)",
+   "p": 127,
+   "m": "O Boticário",
+   "c": "kits-e-presentes",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "bf8da4da-cfac-493d-baef-36f916435341",
+   "n": "Kit Presente Natal Diva Esplêndida (3 itens)",
+   "p": 150,
+   "m": "Eudora",
+   "c": "kits-e-presentes",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "bc489e8f-8f4b-4f30-8dfa-acd3478e599b",
+   "n": "Kit Presente Natal Egeo Choc (3 itens)",
+   "p": 195,
+   "m": "O Boticário",
+   "c": "kits-e-presentes",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "bb8eee38-28a8-4639-b624-3baa56013593",
+   "n": "Kit Presente Natal Egeo Dolce: Hidratante + Perfume",
+   "p": 175,
+   "m": "O Boticário",
+   "c": "kits-e-presentes",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "338131cf-c62d-43d8-9a6b-58d7c5e14d83",
+   "n": "Kit Presente Natal Instance Morango Irresistível (2 itens)",
+   "p": 75,
+   "m": "Eudora",
+   "c": "kits-e-presentes",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "1c7ee711-a49a-4e11-a501-4ae55e314934",
+   "n": "Kit Presente Natal Magnific Rouge Camélia: Loção Hidratante + Perfume",
+   "p": 175,
+   "m": "Eudora",
+   "c": "kits-e-presentes",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "8eb5e564-2f9e-4fdf-b1d5-cb3ed9432bbd",
+   "n": "Kit Presente Natal Malbec Gold (3 itens)",
+   "p": 200,
+   "m": "O Boticário",
+   "c": "kits-e-presentes",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "39c1be1f-125e-44a8-ba07-421827adca17",
+   "n": "Kit Presente Natal Nativa SPA Jasmim Sambac: Hidratante + Body Splash",
+   "p": 154.9,
+   "m": "O Boticário",
+   "c": "kits-e-presentes",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "6e02acc7-91b5-4dfe-9d58-5d1600bcaf54",
+   "n": "Kit Presente Natal Niina Secrets Make: Iluminador + Delineador + Pincel",
+   "p": 144.9,
+   "m": "Eudora",
+   "c": "kits-e-presentes",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "92dfb8c8-c427-45ff-b8f5-f95e98042f57",
+   "n": "Kit Presente Natal Siàge Nutri Rosé (3 itens)",
+   "p": 140,
+   "m": "Eudora",
+   "c": "kits-e-presentes",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "31a9c405-5742-463c-b3a0-38a0b60a3cce",
+   "n": "Kit Presente Natal Uomini Black: Perfume + Shower Gel 3 em 1 + Lata",
+   "p": 310,
+   "m": "O Boticário",
+   "c": "kits-e-presentes",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "03af7823-f54b-41bb-9b22-d50d82084915",
+   "n": "Kit Presente O.U.i Iconique 001 (3 itens)",
+   "p": 435,
+   "m": "O.U.i Paris",
+   "c": "kits-e-presentes",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "4ae74cb9-8f28-4137-8be0-c65eb7730943",
+   "n": "Kit Siàge Cica Therapy: Shampoo 400 ml + Condicionador 400 ml + Máscara 250 g",
+   "p": 220,
+   "m": "Eudora",
+   "c": "cabelos",
+   "vis": true,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "4daa75e8-6184-45f1-8a89-945f61606b7b",
+   "n": "Kit Siàge Men Cachos e Crespos: Creme, Condicionador e Shampoo",
+   "p": 156,
+   "m": "Eudora",
+   "c": "cabelos",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "be065033-b3a8-4f9c-89ee-2fb7443d04e5",
+   "n": "Kit Siàge Men: Shampoo 250 ml + Condicionador Hidratação 200 ml",
+   "p": 85,
+   "m": "Eudora",
+   "c": "cabelos",
+   "vis": true,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "871a2c2b-3808-48fc-bf8f-31c89502d687",
+   "n": "Kit Siàge Nutri Óleos Poderosos",
+   "p": 103,
+   "m": "Eudora",
+   "c": "cabelos",
+   "vis": true,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "98f623df-f71a-43c5-82db-7ed10375c841",
+   "n": "Kit Siàge Pro Cronology Curvas: Shampoo 250 ml + Condicionador 200 ml",
+   "p": 103,
+   "m": "Eudora",
+   "c": "cabelos",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "6f2fd60c-c012-4e0d-9964-c9d0deccd33e",
+   "n": "Kit Siàge Scalp Rebalance Anticaspa: Shampoo 300 ml + Condicionador 280 ml",
+   "p": 146,
+   "m": "Eudora",
+   "c": "cabelos",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "ca4e94ab-7af2-4e49-8a74-ee5dc2b9ca31",
+   "n": "Kit Siàge Ultra Bond Reset: Shampoo + Condicionador + Máscara",
+   "p": 178,
+   "m": "Eudora",
+   "c": "cabelos",
+   "vis": true,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "9ccd6cd2-e462-45b0-9c4d-862d3911752f",
+   "n": "Kit Siàge Volume Imediato: Shampoo 250 ml + Condicionador 200 ml + Máscara",
+   "p": 178,
+   "m": "Eudora",
+   "c": "cabelos",
+   "vis": true,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "9913e2c9-3b78-4b4e-8145-feb9b82d2e68",
+   "n": "Kit Sophie Spider-Gwen: Colônia + Jelly Cream",
+   "p": 170,
+   "m": "O Boticário",
+   "c": "kits-e-presentes",
+   "vis": true,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "fe490a3d-5bd9-435b-af2e-f70516afb9b9",
+   "n": "Kit Sophie Toy Story: Paleta + Perfume",
+   "p": 243,
+   "m": "O Boticário",
+   "c": "kits-e-presentes",
+   "vis": true,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "0978eb2f-f74b-4ab7-830a-883fbd62862f",
+   "n": "L'Eau de Lily Blanche Desodorante Colônia 75 ml",
+   "p": 220,
+   "m": "O Boticário",
+   "c": "desodorante-colonia",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "60e14002-a6c8-464a-b86f-049e2aa62f93",
+   "n": "Lily Body Splash Desodorante Colônia 200 ml",
+   "p": 125,
+   "m": "O Boticário",
+   "c": "body-splash",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "0eff2c19-7258-4fde-a3d7-5e266f3ed0d8",
+   "n": "Lily Eau de Parfum 75 ml",
+   "p": 319.9,
+   "m": "O Boticário",
+   "c": "eau-de-parfum",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "b51574f9-c9b7-4748-8dc5-922cd9781277",
+   "n": "Linda Desodorante Colônia 100 ml",
+   "p": 200,
+   "m": "O Boticário",
+   "c": "desodorante-colonia",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "9f441d60-eeea-40fa-9ad4-942b8232c241",
+   "n": "Lip & Cheek 3 em 1 Egeo Ube Obsession Lilac Lavanda 2,5 g",
+   "p": 64.9,
+   "m": "Quem disse, Berenice?",
+   "c": "maquiagem",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "fccc6dbe-dc12-412a-affd-0b9b9cbfebaa",
+   "n": "Lip Oil Tangerina 3,5 ml",
+   "p": 54,
+   "m": "Quem disse, Berenice?",
+   "c": "maquiagem",
+   "vis": true,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "c5f8079e-307a-4fc5-a70a-6c671d5d2e76",
+   "n": "Liz Desodorante Colônia 100 ml",
+   "p": 175,
+   "m": "O Boticário",
+   "c": "desodorante-colonia",
+   "vis": false,
+   "g": "Fragrância",
+   "v": [
+    {
+     "id": "o4",
+     "n": "Novo Liz",
+     "p": null
+    },
+    {
+     "id": "o1",
+     "n": "D'Essence",
+     "p": null
+    },
+    {
+     "id": "o2",
+     "n": "Sublime",
+     "p": null
+    },
+    {
+     "id": "o3",
+     "n": "Aura",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": "316ed02e-582d-493a-b6ea-d6ff600e3d0f",
+   "n": "Make B. Batom Rosa Ai Que Loucura by Narcisa 3,6 g",
+   "p": 59.9,
+   "m": "O Boticário",
+   "c": "maquiagem",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "09ce4b79-d592-4bef-b53e-44a96d23881d",
+   "n": "Make B. Lápis Retrátil para Olhos 1,2 g",
+   "p": 69.9,
+   "m": "O Boticário",
+   "c": "maquiagem",
+   "vis": false,
+   "g": "Cor",
+   "v": [
+    {
+     "id": "o1",
+     "n": "Marrom",
+     "p": null
+    },
+    {
+     "id": "o2",
+     "n": "Ultrablack",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": "c87142fe-0d7a-4455-8b8f-6f687c2aed21",
+   "n": "Make B. Lip Chronology Night Mask Balm Labial Noturno 9 g",
+   "p": 59.9,
+   "m": "O Boticário",
+   "c": "maquiagem",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "c6c5517f-9651-401b-bd49-c5cf47d09721",
+   "n": "Make B. Red Boost Batom Líquido Matte Vermelho 5 ml",
+   "p": 69.9,
+   "m": "O Boticário",
+   "c": "maquiagem",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "89d7baeb-1b0a-4dba-86c3-4720f59d9e84",
+   "n": "Make B. Scandal Lashes Máscara de Cílios 10 g",
+   "p": 99.9,
+   "m": "O Boticário",
+   "c": "maquiagem",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "af3aa551-67f9-438e-b923-1fb3fa8bd2d5",
+   "n": "Malbec Black Desodorante Colônia 100 ml",
+   "p": 260,
+   "m": "O Boticário",
+   "c": "desodorante-colonia",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "8eddede6-7e87-4f3c-a206-76a114ad9b7d",
+   "n": "Malbec Eau de Parfum 90 ml",
+   "p": 279.9,
+   "m": "O Boticário",
+   "c": "eau-de-parfum",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "dac287ee-678e-4b3d-a5c8-fa05d41b4dfa",
+   "n": "Malbec Sabonete em Barra 4 x 80 g",
+   "p": 53.9,
+   "m": "O Boticário",
+   "c": "corpo-e-banho",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "0dbbb6aa-6bc1-4309-9fb6-9d2b50b1c56b",
+   "n": "Máscara para Cílios e Sobrancelhas Lavanda Toda Colorida 10 g",
+   "p": 59.9,
+   "m": "Quem disse, Berenice?",
+   "c": "maquiagem",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "af34c312-9bd6-4886-be64-d1e6f9540ebd",
+   "n": "Match Máscara Capilar Escudo de Força 250 g",
+   "p": 67.9,
+   "m": "O Boticário",
+   "c": "cabelos",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "82b0d09d-c4ba-4784-8cc3-ebd1ebd79641",
+   "n": "Mini Kit Presente Cuide-se Bem Nuvem (3 itens)",
+   "p": 115,
+   "m": "O Boticário",
+   "c": "kits-e-presentes",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "3b67fe5c-796f-4aa7-829b-c20d6268285c",
+   "n": "Mini Kit Presente Nativa SPA Ameixa: 3 Loções Nutritivas",
+   "p": 100,
+   "m": "O Boticário",
+   "c": "kits-e-presentes",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "ae72100e-4f34-4ba7-9a26-7230d7cd2fca",
+   "n": "Nativa SPA Body Splash Desodorante Colônia 200 ml",
+   "p": 109.9,
+   "m": "O Boticário",
+   "c": "body-splash",
+   "vis": false,
+   "g": "Fragrância",
+   "v": [
+    {
+     "id": "o1",
+     "n": "Cereja Rouge",
+     "p": null
+    },
+    {
+     "id": "o2",
+     "n": "Orquídea Lumière",
+     "p": null
+    },
+    {
+     "id": "o3",
+     "n": "Lilac",
+     "p": null
+    },
+    {
+     "id": "o4",
+     "n": "Ameixa Intensa",
+     "p": null
+    },
+    {
+     "id": "o5",
+     "n": "Ameixa",
+     "p": null
+    },
+    {
+     "id": "o6",
+     "n": "Ameixa Negra",
+     "p": null
+    },
+    {
+     "id": "o7",
+     "n": "Morango Ruby",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": "2bfaacbd-a092-47bf-8792-456e214a1d8e",
+   "n": "Nativa SPA Refil Loção Corporal",
+   "p": 95,
+   "m": "O Boticário",
+   "c": "corpo-e-banho",
+   "vis": true,
+   "g": "Fragrância",
+   "v": [
+    {
+     "id": "o1",
+     "n": "Cereja Rouge: loção aveludada 350 ml",
+     "p": null
+    },
+    {
+     "id": "o2",
+     "n": "Ameixa: loção nutritiva 400 ml",
+     "p": null
+    },
+    {
+     "id": "o3",
+     "n": "Ameixa Negra: loção hidratante 350 ml",
+     "p": 69.9
+    }
+   ]
+  },
+  {
+   "id": "36db23ec-711c-459c-a368-f63425790099",
+   "n": "Natura Biografia Caminhos Deo Colônia Masculino 100 ml",
+   "p": 220,
+   "m": "Natura",
+   "c": "desodorante-colonia",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "6c8716bf-7150-45d1-b153-7526ec6e8da0",
+   "n": "Natura Ekos Frescor Cacau Deo Colônia 150 ml",
+   "p": 135,
+   "m": "Natura",
+   "c": "desodorante-colonia",
+   "vis": true,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "191811c2-8704-4c1c-ba35-a87f516d50df",
+   "n": "Natura Ekos Óleo Corporal Baunilha Amazônica 200 ml",
+   "p": 120,
+   "m": "Natura",
+   "c": "corpo-e-banho",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "4514ecd9-56b3-477a-8e7a-063638d354de",
+   "n": "Natura Homem Sagaz Deo Parfum 100 ml",
+   "p": 245,
+   "m": "Natura",
+   "c": "eau-de-parfum",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "81f4e885-fea3-4ee3-ac4e-49bf99677f5d",
+   "n": "Natura Ilía Ser Deo Parfum Feminino 50 ml",
+   "p": 220,
+   "m": "Natura",
+   "c": "eau-de-parfum",
+   "vis": true,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "b0b14e98-3aba-4164-b157-e7d8cac452e6",
+   "n": "Natura Kaiak Masculino 100 ml",
+   "p": 195,
+   "m": "Natura",
+   "c": "desodorante-colonia",
+   "vis": true,
+   "g": "Fragrância",
+   "v": [
+    {
+     "id": "2c245da0",
+     "n": "Aventura",
+     "p": null
+    },
+    {
+     "id": "dc02ebe8",
+     "n": "Vai dar Onda",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": "61950bc6-aa97-490b-b2fe-0e9190e0f2cb",
+   "n": "Natura Luna Deo Parfum 75 ml",
+   "p": 185,
+   "m": "Natura",
+   "c": "eau-de-parfum",
+   "vis": false,
+   "g": "Fragrância",
+   "v": [
+    {
+     "id": "o1",
+     "n": "Fascinante",
+     "p": null
+    },
+    {
+     "id": "o2",
+     "n": "Confiante",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": "77703ec9-44fd-4274-ab52-878df999e991",
+   "n": "Natura Naturé Colônia Infantil 100 ml",
+   "p": 120,
+   "m": "Natura",
+   "c": "colonias-infantis",
+   "vis": false,
+   "g": "Fragrância",
+   "v": [
+    {
+     "id": "o1",
+     "n": "Catavento",
+     "p": null
+    },
+    {
+     "id": "o2",
+     "n": "Pique-Pega",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": "a18687ca-a1b5-4ef2-8b00-5b21dd95e526",
+   "n": "Natura Tododia Creme Hidratante Corporal 400 ml",
+   "p": 95,
+   "m": "Natura",
+   "c": "corpo-e-banho",
+   "vis": false,
+   "g": "Fragrância",
+   "v": [
+    {
+     "id": "o1",
+     "n": "Manga Rosa e Água de Coco",
+     "p": null
+    },
+    {
+     "id": "o2",
+     "n": "Acerola e Hibisco",
+     "p": null
+    },
+    {
+     "id": "o3",
+     "n": "Amora e Flor de Pêssego",
+     "p": null
+    },
+    {
+     "id": "o4",
+     "n": "Noites de Verão",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": "5fb88d4b-2d0c-4c9e-9161-11df9bd8122b",
+   "n": "Natura Una Deo Parfum 75 ml",
+   "p": 345,
+   "m": "Natura",
+   "c": "eau-de-parfum",
+   "vis": false,
+   "g": "Fragrância",
+   "v": [
+    {
+     "id": "o1",
+     "n": "Blush",
+     "p": null
+    },
+    {
+     "id": "o2",
+     "n": "Nude",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": "12e332c3-0208-4af1-8f01-915c1cfc87a8",
+   "n": "Necessaire Dourada Transparente Eudora Collection",
+   "p": 84.9,
+   "m": "Eudora",
+   "c": "bolsas",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "ccb2e653-0bce-4f57-bae2-7d064844b2c3",
+   "n": "Necessaire Infantil Spider-Man e Spider-Gwen",
+   "p": 89.9,
+   "m": "O Boticário",
+   "c": "infantil",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "844ae9ba-c120-48f5-87d8-19f3de781b01",
+   "n": "Necessaire Pink Niina Secrets",
+   "p": 80,
+   "m": "Eudora",
+   "c": "bolsas",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "3443d913-5149-494f-be44-e2db9c6bf3ab",
+   "n": "Necessaire Siàge Rosé Eudora",
+   "p": 70,
+   "m": "Eudora",
+   "c": "bolsas",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "85a8bf13-9b6b-4ad1-bf1b-47b92929045f",
+   "n": "Niina Secrets Baby Espuma de Banho 150 ml",
+   "p": 58.9,
+   "m": "Eudora",
+   "c": "infantil",
+   "vis": true,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "7f69f6ac-8177-45d1-be29-3250891bc435",
+   "n": "Niina Secrets Bruma Nutri Fresh 110 ml",
+   "p": 75,
+   "m": "Eudora",
+   "c": "rosto",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "c26b0e85-fc7a-4bfe-86d6-69e5b9f03e17",
+   "n": "Niina Secrets Desodorante Colônia 100 ml",
+   "p": 180,
+   "m": "Eudora",
+   "c": "desodorante-colonia",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "214a1a28-c3e6-4319-9167-fee8e977baf7",
+   "n": "Niina Secrets Gloss Crystal Cream Turmalina 7 ml",
+   "p": 59.9,
+   "m": "Eudora",
+   "c": "maquiagem",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "02cc8b0e-6b5c-40a9-b893-7ba8fe6f18c9",
+   "n": "Niina Secrets Paleta Multifuncional Luminous Summer 7 g",
+   "p": 54.9,
+   "m": "Eudora",
+   "c": "maquiagem",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "09fe5619-7867-4f67-9dd2-54bfa3772012",
+   "n": "Niina Secrets Pó Solto Perfect Match 12 g",
+   "p": 70,
+   "m": "Eudora",
+   "c": "maquiagem",
+   "vis": false,
+   "g": "Cor",
+   "v": [
+    {
+     "id": "o1",
+     "n": "Cor 3",
+     "p": null
+    },
+    {
+     "id": "o2",
+     "n": "Cor 4",
+     "p": null
+    },
+    {
+     "id": "o3",
+     "n": "Cor 5",
+     "p": null
+    },
+    {
+     "id": "o4",
+     "n": "Cor 6",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": "fbd540ba-e7ec-4563-8977-1c8b11e9064f",
+   "n": "Niina Secrets Primer Hidra Glow 16 ml",
+   "p": 82.9,
+   "m": "Eudora",
+   "c": "maquiagem",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "d8e47549-0544-4df1-b822-4322d8ccff64",
+   "n": "Niina Secrets Skin Demaquilante Cleansing Oil 100 ml",
+   "p": 64.95,
+   "m": "Eudora",
+   "c": "rosto",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "785b494a-7f62-444e-965f-7df893326bc9",
+   "n": "O.U.i Creme Riche Hidratante Corporal 200 g",
+   "p": 156,
+   "m": "O.U.i Paris",
+   "c": "corpo-e-banho",
+   "vis": false,
+   "g": "Fragrância",
+   "v": [
+    {
+     "id": "o1",
+     "n": "Scapin 245",
+     "p": null
+    },
+    {
+     "id": "o2",
+     "n": "Madeleine 862",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": "8f97d0f1-5515-4738-b694-495bca25c076",
+   "n": "O.U.i Eau de Parfum 75 ml",
+   "p": 334,
+   "m": "O.U.i Paris",
+   "c": "eau-de-parfum",
+   "vis": false,
+   "g": "Fragrância",
+   "v": [
+    {
+     "id": "o1",
+     "n": "Désir Parisien 750",
+     "p": 339.9
+    },
+    {
+     "id": "o2",
+     "n": "L'Or de Méditerranée",
+     "p": 339.9
+    },
+    {
+     "id": "o3",
+     "n": "Madeleine 862 La Pistacherie",
+     "p": 360
+    },
+    {
+     "id": "o4",
+     "n": "Madeleine 862",
+     "p": 360
+    },
+    {
+     "id": "o5",
+     "n": "L'Amour-Esse 142",
+     "p": 389
+    },
+    {
+     "id": "o6",
+     "n": "Paradis Rouge",
+     "p": 389
+    },
+    {
+     "id": "o7",
+     "n": "Mon Amie 037",
+     "p": 334
+    },
+    {
+     "id": "o8",
+     "n": "L'Hysope",
+     "p": 389
+    },
+    {
+     "id": "n1",
+     "n": "Hôtel de Ville 193",
+     "p": 389.9
+    },
+    {
+     "id": "n2",
+     "n": "Iconique 001",
+     "p": 334.9
+    },
+    {
+     "id": "n3",
+     "n": "Iconique 001 Intense",
+     "p": 344.9
+    },
+    {
+     "id": "n4",
+     "n": "Désir Parisien 750 Masculino",
+     "p": 339.9
+    }
+   ]
+  },
+  {
+   "id": "0618da62-e48f-4d4f-9a5c-841c87497deb",
+   "n": "O.U.i Homme Creme de Barbear Crème à Raser 100 g",
+   "p": 60,
+   "m": "O.U.i Paris",
+   "c": "rosto",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "33bc88bc-0584-47d5-88ce-9e2722635431",
+   "n": "O.U.i Homme Creme Multifuncional Pós-Barba 6 em 1 50 g",
+   "p": 109,
+   "m": "O.U.i Paris",
+   "c": "rosto",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "d2e99778-e586-4647-bcec-f49d4596a82d",
+   "n": "O.U.i Hôtel de Ville 193 Eau de Parfum 30 ml",
+   "p": 159,
+   "m": "O.U.i Paris",
+   "c": "eau-de-parfum",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "bfb0884d-16d6-4bf8-9b71-be315f0ca107",
+   "n": "Pó Facial Solto Translúcido Instamatte 10 g",
+   "p": 70,
+   "m": "Quem disse, Berenice?",
+   "c": "maquiagem",
+   "vis": false,
+   "g": "Cor",
+   "v": [
+    {
+     "id": "o1",
+     "n": "Amarelê",
+     "p": null
+    },
+    {
+     "id": "o2",
+     "n": "Roselelê",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": "9d517490-22cf-4504-beb0-7a516e1877b6",
+   "n": "Quasar Ice Desodorante Colônia 100 ml",
+   "p": 189,
+   "m": "O Boticário",
+   "c": "desodorante-colonia",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "a0ce7add-4838-477f-9fa2-098783b8faff",
+   "n": "Refil Creme Acetinado Hidratante Corporal 200 g",
+   "p": 99.9,
+   "m": "O Boticário",
+   "c": "corpo-e-banho",
+   "vis": false,
+   "g": "Fragrância",
+   "v": [
+    {
+     "id": "o1",
+     "n": "Lily",
+     "p": null
+    },
+    {
+     "id": "o2",
+     "n": "Elysée Blanc",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": "2cf2a367-3746-4ebc-9c02-0b26585ceeaf",
+   "n": "Siàge Men Condicionador Hidratação Intensa 200 ml",
+   "p": 35,
+   "m": "Eudora",
+   "c": "cabelos",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "51f7f3bb-d07c-43ad-822a-2e3db95db44c",
+   "n": "Siàge Men Gel Capilar Efeito Molhado 150 g",
+   "p": 45,
+   "m": "Eudora",
+   "c": "cabelos",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "19b601f0-40fe-42da-9b42-04afb522a292",
+   "n": "Siàge Men Pomada Modeladora Alta Fixação 90 g",
+   "p": 42.9,
+   "m": "Eudora",
+   "c": "cabelos",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "e57b8b24-6920-4464-9fd5-9e98091655b7",
+   "n": "Skin.q Espuma de Limpeza Nutritiva 150 ml",
+   "p": 80,
+   "m": "Quem disse, Berenice?",
+   "c": "rosto",
+   "vis": true,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "cd795a04-3bd3-4f92-9cfb-35f067e29713",
+   "n": "Skin.q Protetor Solar Facial Delícia FPS 70 40 ml",
+   "p": 85,
+   "m": "Quem disse, Berenice?",
+   "c": "rosto",
+   "vis": false,
+   "g": "Opção",
+   "v": [
+    {
+     "id": "o1",
+     "n": "Sem cor",
+     "p": null
+    },
+    {
+     "id": "o2",
+     "n": "Cor 03",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": "6a28c1a4-ff90-48ae-afd4-6acbe1e0e893",
+   "n": "Skin.q Solução Renovadora Facial Duplo Combate 110 ml",
+   "p": 69.9,
+   "m": "Quem disse, Berenice?",
+   "c": "rosto",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "e7a7d3e3-ea6d-4a32-98b8-6b8bee9cd36d",
+   "n": "Sophie Sabonete em Barra Infantil 3 x 80 g",
+   "p": 44.9,
+   "m": "O Boticário",
+   "c": "corpo-e-banho-2",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "80a5fd2a-3e2f-4aed-9aa2-652a735d7d66",
+   "n": "Super Tint Rosadotint Batom Líquido Matte 4 ml",
+   "p": 76.9,
+   "m": "Quem disse, Berenice?",
+   "c": "maquiagem",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "707b5ca8-b90d-41e2-9f9c-56cc6fa6a2f4",
+   "n": "Supermate Batom Líquido Vermelho Beijo que Fica 4 ml",
+   "p": 59.9,
+   "m": "Quem disse, Berenice?",
+   "c": "maquiagem",
+   "vis": false,
+   "g": null,
+   "v": null
+  },
+  {
+   "id": "bc7fb952-8e63-46fd-b5bb-2477f82bc23c",
+   "n": "The Blend Eau de Parfum 100 ml",
+   "p": 379.9,
+   "m": "O Boticário",
+   "c": "eau-de-parfum",
+   "vis": false,
+   "g": "Fragrância",
+   "v": [
+    {
+     "id": "o1",
+     "n": "The Blend",
+     "p": null
+    },
+    {
+     "id": "o2",
+     "n": "Amber Saffron",
+     "p": 380
+    }
+   ]
+  },
+  {
+   "id": "6a0deeea-1d13-4d17-95fc-bc655acadc41",
+   "n": "Uomini Desodorante Colônia 100 ml",
+   "p": 209.9,
+   "m": "O Boticário",
+   "c": "desodorante-colonia",
+   "vis": false,
+   "g": "Fragrância",
+   "v": [
+    {
+     "id": "o1",
+     "n": "Spirit",
+     "p": null
+    },
+    {
+     "id": "o2",
+     "n": "Infinite",
+     "p": 210
+    },
+    {
+     "id": "o3",
+     "n": "Black",
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": "c06adc74-372b-4ba0-b79a-57873a9ec6da",
+   "n": "Zaad Infinity Eau de Parfum 95 ml",
+   "p": 349.9,
+   "m": "O Boticário",
+   "c": "eau-de-parfum",
+   "vis": false,
+   "g": null,
+   "v": null
+  }
+ ],
+ "categorias": [
+  {
+   "slug": "feminino",
+   "nome": "Feminino",
+   "pai": null
+  },
+  {
+   "slug": "masculino",
+   "nome": "Masculino",
+   "pai": null
+  },
+  {
+   "slug": "infantil",
+   "nome": "Infantil",
+   "pai": null
+  },
+  {
+   "slug": "calcados",
+   "nome": "Calçados",
+   "pai": null
+  },
+  {
+   "slug": "bolsas",
+   "nome": "Bolsas",
+   "pai": null
+  },
+  {
+   "slug": "perfumaria",
+   "nome": "Perfumaria",
+   "pai": null
+  },
+  {
+   "slug": "cabelos",
+   "nome": "Cabelos",
+   "pai": null
+  },
+  {
+   "slug": "maquiagem",
+   "nome": "Maquiagem",
+   "pai": null
+  },
+  {
+   "slug": "kits-e-presentes",
+   "nome": "Kits e Presentes",
+   "pai": null
+  },
+  {
+   "slug": "rosto",
+   "nome": "Rosto",
+   "pai": null
+  },
+  {
+   "slug": "corpo-e-banho",
+   "nome": "Corpo e Banho",
+   "pai": null
+  },
+  {
+   "slug": "cabelos-2",
+   "nome": "Cabelos",
+   "pai": "infantil"
+  },
+  {
+   "slug": "corpo-e-banho-2",
+   "nome": "Corpo e Banho",
+   "pai": "infantil"
+  },
+  {
+   "slug": "infantil-2",
+   "nome": "Infantil",
+   "pai": null
+  },
+  {
+   "slug": "desodorantes",
+   "nome": "Desodorantes",
+   "pai": "corpo-e-banho"
+  },
+  {
+   "slug": "eau-de-parfum",
+   "nome": "Eau de Parfum",
+   "pai": "perfumaria"
+  },
+  {
+   "slug": "desodorante-colonia",
+   "nome": "Desodorante Colônia",
+   "pai": "perfumaria"
+  },
+  {
+   "slug": "body-splash",
+   "nome": "Body Splash e Body Spray",
+   "pai": "perfumaria"
+  },
+  {
+   "slug": "colonias-infantis",
+   "nome": "Colônias Infantis",
+   "pai": "perfumaria"
+  }
+ ]
+}
