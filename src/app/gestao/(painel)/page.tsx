@@ -40,6 +40,11 @@ function CartaoDigital() {
   return <AtivarDigital />;
 }
 
+// Cada opção (cor, fragrância, tamanho) conta como um item; produto sem opções conta 1.
+function itensDoCatalogo(lista: { variacoes?: unknown[] | null }[]) {
+  return lista.reduce((t, p) => t + Math.max(1, p.variacoes?.length ?? 0), 0);
+}
+
 export default function InicioGestao() {
   const { produtos, pedidos, sair, avisar, nome } = useGestao();
   const pedidosNovos = pedidos.filter((p) => p.situacao === "novo");
@@ -114,6 +119,9 @@ export default function InicioGestao() {
           </Link>
         ))}
       </div>
+      <p className="mt-3 text-center text-xs text-cacau">
+        Catálogo: {produtos.length} produtos, {itensDoCatalogo(produtos)} contando cada cor, fragrância e tamanho
+      </p>
 
       <h2 className="mb-3 mt-8 text-xs uppercase tracking-[0.2em] text-cacau">O que vamos fazer?</h2>
       <div className="grid grid-cols-2 gap-3">

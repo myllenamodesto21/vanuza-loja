@@ -109,7 +109,7 @@ export default async function Inicio() {
         )}
         {produtos.length > novidades.length && (
           <Link href="/buscar" className="mx-auto mt-9 flex h-12 w-fit items-center gap-2.5 rounded-[4px] px-7 text-[11.5px] uppercase tracking-[0.18em] text-chocolate ring-1 ring-chocolate/60 transition hover:bg-chocolate hover:text-creme">
-            Ver todos os produtos <ArrowRight className="size-4" />
+            Ver todos os {produtos.length} produtos <ArrowRight className="size-4" />
           </Link>
         )}
       </Revelar>
