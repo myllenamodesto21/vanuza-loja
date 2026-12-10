@@ -21,7 +21,8 @@ export const DEPARTAMENTOS: { id: Departamento; nome: string }[] = [
 export type Tema = { id: string; nome: string; slug: string; icone: string; ativo: boolean; ordem: number };
 
 // Uma opção do produto (fragrância, cor, modelo): foto e preço próprios são opcionais.
-export type Variacao = { id: string; nome: string; preco: number | null; foto: string | null; esgotado: boolean };
+// foto: a principal da opção; fotos: as outras dela (fotos de campanha). Todas também ficam em produto.fotos.
+export type Variacao = { id: string; nome: string; preco: number | null; foto: string | null; fotos?: string[]; esgotado: boolean };
 
 export type Publico = "ela" | "ele" | "infantil" | "unissex";
 export const PUBLICOS: { id: Publico; nome: string }[] = [
@@ -115,7 +116,7 @@ export function normalizarProduto(linha: Record<string, unknown>): Produto {
     marca: p.marca ?? null,
     temas: p.temas ?? [],
     nome_variacoes: p.nome_variacoes ?? null,
-    variacoes: (p.variacoes ?? []).map((v) => ({ ...v, preco: v.preco == null ? null : Number(v.preco), foto: v.foto ?? null, esgotado: Boolean(v.esgotado) })),
+    variacoes: (p.variacoes ?? []).map((v) => ({ ...v, preco: v.preco == null ? null : Number(v.preco), foto: v.foto ?? null, fotos: Array.isArray(v.fotos) ? v.fotos : [], esgotado: Boolean(v.esgotado) })),
     tamanhos: p.tamanhos ?? [],
     cores: p.cores ?? [],
     fotos: p.fotos ?? [],
@@ -268,6 +269,18 @@ export function quantasOpcoes(p: Pick<Produto, "variacoes" | "nome_variacoes">) 
 // "Kaiak · Vai dar onda"), ligados entre si pela página do produto. O cadastro continua um só.
 export type ItemCatalogo = Produto & { chave: string; opcao?: string; nomeBase?: string };
 
+// Fotos de uma opção: as dela primeiro e depois as do produto que não são de outra opção.
+export function fotosDaOpcao(p: Produto, v: Variacao) {
+  const proprias = [v.foto, ...(v.fotos ?? [])].filter((f): f is string => Boolean(f));
+  const deOutras = new Set(p.variacoes.filter((o) => o.id !== v.id).flatMap((o) => [o.foto, ...(o.fotos ?? [])]));
+  return [...new Set([...proprias, ...p.fotos.filter((f) => !deOutras.has(f))])];
+}
+
+// Todas as fotos do produto, com as das opções (para a galeria trocar de foto ao escolher a opção).
+export function todasAsFotos(p: Produto) {
+  return [...new Set([...p.fotos, ...p.variacoes.flatMap((v) => [v.foto, ...(v.fotos ?? [])]).filter((f): f is string => Boolean(f))])];
+}
+
 export function expandirOpcoes(produtos: Produto[], hoje = hojeISO()): ItemCatalogo[] {
   return produtos.flatMap((p): ItemCatalogo[] => {
     if (!p.variacoes.length) return [{ ...p, chave: p.id }];
@@ -280,7 +293,7 @@ export function expandirOpcoes(produtos: Produto[], hoje = hojeISO()): ItemCatal
         opcao: v.id,
         nomeBase: p.nome,
         nome: `${p.nome} · ${v.nome}`,
-        fotos: v.foto ? [v.foto, ...p.fotos.filter((f) => f !== v.foto)] : p.fotos,
+        fotos: fotosDaOpcao(p, v),
         preco: base,
         preco_promocional: promo ? Math.round(base * ((p.preco_promocional as number) / p.preco) * 100) / 100 : null,
         esgotado: p.esgotado || v.esgotado,

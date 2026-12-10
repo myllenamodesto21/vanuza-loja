@@ -11,7 +11,7 @@ import { Galeria } from "@/components/loja/galeria";
 import { TituloSecao } from "@/components/loja/titulo-secao";
 import { listarCatalogo, listarCategorias, obterLoja, obterProduto } from "@/lib/dados";
 import { formatarMoeda } from "@/lib/formatacao";
-import { categoriasDoProduto, estaNaCategoria, faixaDePreco, precoDaVariacao, produtoEsgotado, PUBLICOS, urlFoto } from "@/lib/produtos";
+import { categoriasDoProduto, estaNaCategoria, faixaDePreco, precoDaVariacao, produtoEsgotado, PUBLICOS, urlFoto, fotosDaOpcao, todasAsFotos } from "@/lib/produtos";
 
 type Props = { params: Promise<{ id: string }>; searchParams: Promise<{ opcao?: string }> };
 
@@ -50,10 +50,8 @@ export default async function PaginaProduto({ params, searchParams }: Props) {
   ]);
   if (!produto) notFound();
   const opcao = produto.variacoes.find((v) => v.id === opcaoId && !v.esgotado) ?? null;
-  // A foto da opção aberta vem primeiro na galeria.
-  // A galeria tem as fotos do produto e a de cada opção, para a escolha da opção mostrar a foto dela.
-  const todas = [...produto.fotos, ...produto.variacoes.map((v) => v.foto).filter((f): f is string => Boolean(f))];
-  const fotos = [...new Set(opcao?.foto ? [opcao.foto, ...todas] : todas)];
+  // Galeria: as fotos da opção aberta primeiro, depois todas as outras (escolher outra opção leva à foto dela).
+  const fotos = [...new Set([...(opcao ? fotosDaOpcao(produto, opcao) : []), ...todasAsFotos(produto)])];
 
   const categoria = categorias.find((c) => c.id === produto.categoria_id);
   const parecidos = produtos

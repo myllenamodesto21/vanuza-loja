@@ -126,7 +126,7 @@ export function FormularioProduto({ produto }: { produto?: Produto }) {
       publico,
       temas: temasIds,
       nome_variacoes: variacoes.length ? nomeVariacoes : null,
-      variacoes: variacoes.filter((v) => v.nome.trim()).map((v) => ({ ...v, nome: v.nome.trim(), foto: v.foto && fotos.includes(v.foto) ? v.foto : null })),
+      variacoes: variacoes.filter((v) => v.nome.trim()).map((v) => ({ ...v, nome: v.nome.trim(), foto: v.foto && fotos.includes(v.foto) ? v.foto : null, fotos: (v.fotos ?? []).filter((f) => fotos.includes(f)) })),
     };
 
     setSalvando(true);
