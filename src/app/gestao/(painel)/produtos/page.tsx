@@ -22,6 +22,36 @@ const FILTROS = [
 ] as const;
 type Filtro = (typeof FILTROS)[number]["id"];
 
+// Cada opção (cor, fragrância) com a foto e o nome, para ver o que o produto tem sem abrir.
+function OpcoesNaLista({ produto, destaque, href }: { produto: Produto; destaque: string; href?: string }) {
+  const opcoes = [...produto.variacoes].sort((a, b) => Number(Boolean(destaque) && semAcento(b.nome).includes(destaque)) - Number(Boolean(destaque) && semAcento(a.nome).includes(destaque)));
+  return (
+    <div className="sem-rolagem -mx-2 flex w-[calc(100%+1rem)] basis-full gap-2 overflow-x-auto px-2 pb-1">
+      {opcoes.map((v) => {
+        const achou = Boolean(destaque) && semAcento(v.nome).includes(destaque);
+        const cartao = (
+          <>
+            <FotoProduto caminho={v.foto ?? undefined} nome="" className={cn("h-[60px] w-12 rounded-lg", v.esgotado && "opacity-40")} />
+            <span className={cn("mt-1 line-clamp-2 text-[11px] leading-tight", v.esgotado && "line-through", achou && "font-semibold text-cobre-escuro")}>{v.nome}</span>
+            {v.preco != null && <span className="text-[10.5px] text-cacau">{formatarMoeda(v.preco)}</span>}
+            {!v.foto && <span className="text-[10px] text-promo">sem foto</span>}
+          </>
+        );
+        const classe = cn("flex w-[76px] shrink-0 flex-col items-center rounded-xl p-1.5 text-center", achou ? "bg-rose/30" : "bg-areia/50");
+        return href ? (
+          <Link key={v.id} href={href} className={classe}>
+            {cartao}
+          </Link>
+        ) : (
+          <span key={v.id} className={classe}>
+            {cartao}
+          </span>
+        );
+      })}
+    </div>
+  );
+}
+
 function Lista() {
   const { produtos, categorias, recarregar, avisar } = useGestao();
   const router = useRouter();
@@ -36,7 +66,7 @@ function Lista() {
   const lista = useMemo(() => {
     const termo = semAcento(busca.trim());
     return produtos.filter((p) => {
-      if (termo && !semAcento(p.nome).includes(termo)) return false;
+      if (termo && !semAcento(`${p.nome} ${p.variacoes.map((v) => v.nome).join(" ")}`).includes(termo)) return false;
       if (categoria && !estaNaCategoria(p, categoria)) return false;
       if (filtro === "venda") return p.visivel && !p.esgotado;
       if (filtro === "promocao") return emPromocao(p, hoje);
@@ -45,6 +75,9 @@ function Lista() {
       return true;
     });
   }, [produtos, busca, categoria, filtro, hoje]);
+
+  const itens = lista.reduce((t, p) => t + Math.max(1, p.variacoes.length), 0);
+  const termoDaBusca = semAcento(busca.trim());
 
   function trocarFiltro(id: Filtro) {
     router.replace(id === "todos" ? "/gestao/produtos" : `/gestao/produtos?filtro=${id}`, { scroll: false });
@@ -160,7 +193,9 @@ function Lista() {
         ))}
       </div>
 
-      <p className="mb-2 mt-3 text-xs text-cacau">{lista.length} produtos</p>
+      <p className="mb-2 mt-3 text-xs text-cacau">
+        {lista.length} produtos{itens > lista.length ? `, ${itens} contando cada opção` : ""}
+      </p>
 
       {lista.length === 0 && (
         <div className="rounded-3xl bg-areia/60 p-8 text-center text-cacau">
@@ -202,7 +237,7 @@ function Lista() {
             </>
           );
           return (
-            <li key={p.id} className={cn("flex items-center gap-2 rounded-2xl bg-white/70 p-2 ring-1 transition", marcado ? "ring-2 ring-cobre" : "ring-linho/60")}>
+            <li key={p.id} className={cn("flex flex-wrap items-center gap-2 rounded-2xl bg-white/70 p-2 ring-1 transition", marcado ? "ring-2 ring-cobre" : "ring-linho/60")}>
               {selecao ? (
                 <button type="button" onClick={() => alternar(p.id)} className="flex min-w-0 flex-1 items-center gap-3 text-left">
                   {conteudo}
@@ -234,6 +269,9 @@ function Lista() {
                     </button>
                   </div>
                 </>
+              )}
+              {p.variacoes.length > 0 && (
+                <OpcoesNaLista produto={p} destaque={termoDaBusca} href={selecao ? undefined : `/gestao/produtos/${p.id}`} />
               )}
             </li>
           );
