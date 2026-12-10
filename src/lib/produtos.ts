@@ -270,10 +270,21 @@ export function quantasOpcoes(p: Pick<Produto, "variacoes" | "nome_variacoes">) 
 export type ItemCatalogo = Produto & { chave: string; opcao?: string; nomeBase?: string };
 
 // Fotos de uma opção: as dela primeiro e depois as do produto que não são de outra opção.
+// Opção sem foto própria não pega a foto de outra fragrância (ficaria a mesma foto em produtos diferentes).
 export function fotosDaOpcao(p: Produto, v: Variacao) {
   const proprias = [v.foto, ...(v.fotos ?? [])].filter((f): f is string => Boolean(f));
+  const algumaTemFoto = p.variacoes.some((o) => o.foto);
+  if (!proprias.length && algumaTemFoto) return [];
   const deOutras = new Set(p.variacoes.filter((o) => o.id !== v.id).flatMap((o) => [o.foto, ...(o.fotos ?? [])]));
   return [...new Set([...proprias, ...p.fotos.filter((f) => !deOutras.has(f))])];
+}
+
+// Uma foto de campanha (as produzidas) do produto, para banners: as extras das opções
+// ou as fotos depois da capa; senão, a capa.
+export function fotoDeCampanha(p: Produto) {
+  const principais = new Set(p.variacoes.map((v) => v.foto));
+  const extras = [...p.variacoes.flatMap((v) => v.fotos ?? []), ...p.fotos.slice(1).filter((f) => !principais.has(f))];
+  return extras[0] ?? null;
 }
 
 // Todas as fotos do produto, com as das opções (para a galeria trocar de foto ao escolher a opção).
@@ -285,7 +296,9 @@ export function expandirOpcoes(produtos: Produto[], hoje = hojeISO()): ItemCatal
   return produtos.flatMap((p): ItemCatalogo[] => {
     if (!p.variacoes.length) return [{ ...p, chave: p.id }];
     const promo = emPromocao(p, hoje);
-    return p.variacoes.map((v) => {
+    // No catálogo só entram as opções com foto (as outras aparecem dentro do produto).
+    const algumaTemFoto = p.variacoes.some((v) => v.foto);
+    return p.variacoes.filter((v) => !algumaTemFoto || v.foto).map((v) => {
       const base = v.preco ?? p.preco;
       return {
         ...p,

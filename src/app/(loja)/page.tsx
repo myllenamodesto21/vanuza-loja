@@ -11,9 +11,10 @@ import { MarcasQueRevendemos } from "@/components/loja/marcas";
 import { Revelar } from "@/components/loja/revelar";
 import { TituloSecao } from "@/components/loja/titulo-secao";
 import { Versiculo } from "@/components/loja/versiculo";
+import { MundoDaCategoria, montarMundos } from "@/components/loja/mundo-da-categoria";
 import { Vitrine } from "@/components/loja/vitrine";
-import { listarCatalogo, listarCategorias, listarTemas, obterLoja } from "@/lib/dados";
-import { chaveDoCartao, emPromocao, produtoEsgotado, type Produto } from "@/lib/produtos";
+import { listarCategorias, listarProdutos, listarTemas, obterLoja } from "@/lib/dados";
+import { chaveDoCartao, emPromocao, expandirOpcoes, produtoEsgotado, type Produto } from "@/lib/produtos";
 import { versiculoDaHora } from "@/lib/versiculos";
 import { linkWhatsapp } from "@/lib/whatsapp";
 
@@ -26,7 +27,9 @@ function pecasDaVitrine(produtos: Produto[]) {
 
 export default async function Inicio() {
   await connection();
-  const [loja, categorias, produtos, temas] = await Promise.all([obterLoja(), listarCategorias(), listarCatalogo(), listarTemas()]);
+  // No início cada produto aparece uma vez só (com "4 fragrâncias" no cartão); as opções ficam dentro dele.
+  const [loja, categorias, produtos, temas] = await Promise.all([obterLoja(), listarCategorias(), listarProdutos(), listarTemas()]);
+  const mundos = montarMundos(categorias, produtos);
 
   const vitrine = pecasDaVitrine(produtos);
   const promocoes = produtos.filter((p) => !produtoEsgotado(p) && emPromocao(p));
@@ -62,6 +65,8 @@ export default async function Inicio() {
         <CategoriasDoInicio categorias={categorias} produtos={produtos} />
       </Revelar>
 
+      {mundos[0] && <MundoDaCategoria mundo={mundos[0]} todas={categorias} />}
+
       <div className="mt-10 px-4">
         <Versiculo inicial={versiculoDaHora()} />
       </div>
@@ -86,6 +91,8 @@ export default async function Inicio() {
         </Revelar>
       ))}
 
+      {mundos[1] && <MundoDaCategoria mundo={mundos[1]} todas={categorias} />}
+
       {promocoes.length > 0 && (
         <Revelar className="mt-10 px-4">
           <div className="relative -mx-4 overflow-hidden bg-chocolate px-4 py-9 md:mx-0 md:rounded-md md:px-8">
@@ -96,6 +103,8 @@ export default async function Inicio() {
           </div>
         </Revelar>
       )}
+
+      {mundos[2] && <MundoDaCategoria mundo={mundos[2]} todas={categorias} />}
 
       <Revelar className="mt-10 px-4">
         <TituloSecao titulo="Novidades" detalhe="acabou de chegar" href="/buscar" />
@@ -109,10 +118,12 @@ export default async function Inicio() {
         )}
         {produtos.length > novidades.length && (
           <Link href="/buscar" className="mx-auto mt-9 flex h-12 w-fit items-center gap-2.5 rounded-[4px] px-7 text-[11.5px] uppercase tracking-[0.18em] text-chocolate ring-1 ring-chocolate/60 transition hover:bg-chocolate hover:text-creme">
-            Ver todos os {produtos.length} produtos <ArrowRight className="size-4" />
+            Ver todos os {expandirOpcoes(produtos).length} produtos <ArrowRight className="size-4" />
           </Link>
         )}
       </Revelar>
+
+      {mundos[3] && <MundoDaCategoria mundo={mundos[3]} todas={categorias} />}
 
       <Revelar className="mt-12 px-4">
         <a
