@@ -2,8 +2,8 @@ import { ArrowRight } from "@/components/icones";
 import Link from "next/link";
 import { connection } from "next/server";
 
-import { CategoriasDoInicio } from "@/components/loja/categorias-do-inicio";
 import { IconeCategoria } from "@/components/icone-categoria";
+import { VitrineCategorias } from "@/components/loja/categorias";
 import { CarrosselProdutos } from "@/components/loja/carrossel-produtos";
 import { GradeProdutos } from "@/components/loja/cartao-produto";
 import { IconeWhatsapp } from "@/components/loja/icone-whatsapp";
@@ -14,7 +14,20 @@ import { Versiculo } from "@/components/loja/versiculo";
 import { MundoDaCategoria, montarMundos } from "@/components/loja/mundo-da-categoria";
 import { Vitrine } from "@/components/loja/vitrine";
 import { listarCategorias, listarProdutos, listarTemas, obterLoja } from "@/lib/dados";
-import { chaveDoCartao, emPromocao, expandirOpcoes, produtoEsgotado, type Produto } from "@/lib/produtos";
+import {
+  categoriasDoDepartamento,
+  chaveDoCartao,
+  emPromocao,
+  estaNoDepartamento,
+  expandirOpcoes,
+  produtoEsgotado,
+  urlFoto,
+  type Categoria,
+  type Departamento,
+  type Produto,
+  type Tema,
+} from "@/lib/produtos";
+import { cn } from "@/lib/utils";
 import { versiculoDaHora } from "@/lib/versiculos";
 import { linkWhatsapp } from "@/lib/whatsapp";
 
@@ -25,105 +38,94 @@ function pecasDaVitrine(produtos: Produto[]) {
   return [...new Map(ordem.map((p) => [chaveDoCartao(p), p])).values()].slice(0, 6);
 }
 
+// Coleções (Natal, Ano novo...) separadas por departamento: os kits de Natal na Beleza, os vestidos na Moda.
+function colecoesDo(temas: Tema[], produtos: Produto[]) {
+  return temas
+    .map((t) => ({ tema: t, pecas: produtos.filter((p) => p.temas.includes(t.id) && !produtoEsgotado(p)) }))
+    .filter((c) => c.pecas.length > 0);
+}
+
+const FRASES: Record<Departamento, { chamada: string; colecao: string }> = {
+  beleza: { chamada: "perfumes, maquiagem, corpo e cabelos", colecao: "presentes de beleza" },
+  moda: { chamada: "vestidos, looks e bolsas", colecao: "looks da coleção" },
+};
+
 export default async function Inicio() {
   await connection();
   // No início cada produto aparece uma vez só (com "4 fragrâncias" no cartão); as opções ficam dentro dele.
   const [loja, categorias, produtos, temas] = await Promise.all([obterLoja(), listarCategorias(), listarProdutos(), listarTemas()]);
-  const mundos = montarMundos(categorias, produtos);
 
   const vitrine = pecasDaVitrine(produtos);
   const promocoes = produtos.filter((p) => !produtoEsgotado(p) && emPromocao(p));
-  // Temas ligados (Natal, Dia das Mães...) que já têm peças.
-  const colecoes = temas
-    .map((t) => ({ tema: t, pecas: produtos.filter((p) => p.temas.includes(t.id) && !produtoEsgotado(p)) }))
-    .filter((c) => c.pecas.length > 0);
-  const novidades = produtos.slice(0, 12);
+  const beleza = produtos.filter((p) => estaNoDepartamento(p, "beleza", categorias));
+  const moda = produtos.filter((p) => estaNoDepartamento(p, "moda", categorias) && !estaNoDepartamento(p, "beleza", categorias));
+  const catBeleza = categorias.filter((c) => c.departamento === "beleza");
+  const catModa = categorias.filter((c) => c.departamento === "moda");
+  const mundosBeleza = montarMundos(catBeleza, beleza, 4);
+  const mundosModa = montarMundos(catModa, moda, 2);
+  const fotoModa = moda.find((p) => p.fotos.length && !produtoEsgotado(p))?.fotos[0];
 
   return (
     <div>
-      {vitrine.length > 0 ? (
+      {vitrine.length > 0 && (
         <div className="pt-1">
           <Vitrine produtos={vitrine} categorias={categorias} />
         </div>
-      ) : (
-        <section className="px-4 pt-2">
-          <div className="relative overflow-hidden rounded-md border border-linho px-6 py-10 text-center">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/marca.webp" alt="Vanuza Empreendimentos" className="relative mx-auto size-40 animate-surgir rounded-full shadow-[0_18px_50px_-18px_rgba(134,80,58,0.55)] md:size-52" />
-            <p className="relative mt-5 text-[11px] uppercase tracking-[0.3em] text-cobre">Catálogo</p>
-            <p className="relative mt-1 text-cacau">Escolha aqui e peça direto pelo WhatsApp.</p>
-          </div>
-        </section>
       )}
 
-      <div className="mt-6 px-4">
-        <MarcasQueRevendemos />
-      </div>
+      {/* As duas portas da loja: cada uma leva à sua parte da página. */}
+      {moda.length > 0 && beleza.length > 0 && (
+        <Revelar className="mt-8 px-4">
+          <p className="mb-3 text-center text-[10.5px] uppercase tracking-[0.3em] text-cobre">o que você procura hoje?</p>
+          <div className="grid grid-cols-2 gap-3 md:gap-5">
+            <Porta href="#beleza" nome="Beleza" detalhe={`${expandirOpcoes(beleza).length} produtos`} foto="/banners/perfumaria-quadrado.webp" />
+            <Porta href="#moda" nome="Moda" detalhe={`${moda.length} peças`} foto={fotoModa ? urlFoto(fotoModa) : null} />
+          </div>
+        </Revelar>
+      )}
 
-      <Revelar className="mt-9 px-4">
-        <TituloSecao titulo="Categorias" detalhe="encontre o seu estilo" href="/buscar" />
-        <CategoriasDoInicio categorias={categorias} produtos={produtos} />
-      </Revelar>
+      <ParteDaLoja
+        id="beleza"
+        nome="Beleza"
+        produtos={beleza}
+        categorias={categorias}
+        doDepartamento={categoriasDoDepartamento(categorias, "beleza")}
+        temas={temas}
+        mundos={mundosBeleza}
+        marcas
+      />
 
-      {mundos[0] && <MundoDaCategoria mundo={mundos[0]} todas={categorias} />}
-
-      <div className="mt-10 px-4">
+      <div className="mt-12 px-4">
         <Versiculo inicial={versiculoDaHora()} />
       </div>
 
-      {colecoes.map(({ tema, pecas }) => (
-        <Revelar key={tema.id} className="mt-10 px-4">
-          <div className="mb-5 flex items-end justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <span className="grid size-11 place-items-center rounded-full bg-areia text-cobre">
-                <IconeCategoria icone={tema.icone} className="size-6" />
-              </span>
-              <div>
-                <p className="mb-1 text-[10.5px] uppercase tracking-[0.3em] text-cobre">coleção</p>
-                <h2 className="font-titulo text-[30px] font-light leading-none tracking-tight">{tema.nome}</h2>
-              </div>
-            </div>
-            <Link href={`/buscar?tema=${tema.slug}`} className="flex shrink-0 items-center gap-1 pb-0.5 text-[13px] text-cobre-escuro">
-              Ver tudo <ArrowRight className="size-3.5" />
-            </Link>
-          </div>
-          <CarrosselProdutos produtos={pecas.slice(0, 12)} />
-        </Revelar>
-      ))}
-
-      {mundos[1] && <MundoDaCategoria mundo={mundos[1]} todas={categorias} />}
+      {moda.length > 0 && (
+        <ParteDaLoja
+          id="moda"
+          nome="Moda"
+          produtos={moda}
+          categorias={categorias}
+          doDepartamento={categoriasDoDepartamento(categorias, "moda")}
+          temas={temas}
+          mundos={mundosModa}
+          destacado
+        />
+      )}
 
       {promocoes.length > 0 && (
-        <Revelar className="mt-10 px-4">
+        <Revelar className="mt-12 px-4">
           <div className="relative -mx-4 overflow-hidden bg-chocolate px-4 py-9 md:mx-0 md:rounded-md md:px-8">
-            <div className="relative">
-              <TituloSecao titulo="Promoções" detalhe="por tempo limitado" href="/promocoes" escuro />
-              <CarrosselProdutos produtos={promocoes.slice(0, 12)} escuro />
-            </div>
+            <TituloSecao titulo="Promoções" detalhe="por tempo limitado" href="/promocoes" escuro />
+            <CarrosselProdutos produtos={promocoes.slice(0, 12)} escuro />
           </div>
         </Revelar>
       )}
 
-      {mundos[2] && <MundoDaCategoria mundo={mundos[2]} todas={categorias} />}
-
-      <Revelar className="mt-10 px-4">
-        <TituloSecao titulo="Novidades" detalhe="acabou de chegar" href="/buscar" />
-        {novidades.length > 0 ? (
-          <GradeProdutos produtos={novidades} />
-        ) : (
-          <div className="rounded-md border border-linho px-6 py-12 text-center">
-            <p className="font-titulo text-2xl font-light">Novidades chegando</p>
-            <p className="mt-1 text-sm text-cacau">Os produtos aparecem aqui assim que forem cadastrados.</p>
-          </div>
-        )}
-        {produtos.length > novidades.length && (
-          <Link href="/buscar" className="mx-auto mt-9 flex h-12 w-fit items-center gap-2.5 rounded-[4px] px-7 text-[11.5px] uppercase tracking-[0.18em] text-chocolate ring-1 ring-chocolate/60 transition hover:bg-chocolate hover:text-creme">
-            Ver todos os {expandirOpcoes(produtos).length} produtos <ArrowRight className="size-4" />
-          </Link>
-        )}
-      </Revelar>
-
-      {mundos[3] && <MundoDaCategoria mundo={mundos[3]} todas={categorias} />}
+      {produtos.length > 0 && (
+        <Link href="/buscar" className="mx-auto mt-10 flex h-12 w-fit items-center gap-2.5 rounded-[4px] px-7 text-[11.5px] uppercase tracking-[0.18em] text-chocolate ring-1 ring-chocolate/60 transition hover:bg-chocolate hover:text-creme">
+          Ver todos os {expandirOpcoes(produtos).length} produtos <ArrowRight className="size-4" />
+        </Link>
+      )}
 
       <Revelar className="mt-12 px-4">
         <a
@@ -143,5 +145,111 @@ export default async function Inicio() {
         </a>
       </Revelar>
     </div>
+  );
+}
+
+function Porta({ href, nome, detalhe, foto }: { href: string; nome: string; detalhe: string; foto: string | null }) {
+  return (
+    <a href={href} className="group relative block aspect-[4/5] overflow-hidden rounded-md bg-areia md:aspect-[16/9]">
+      {foto && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={foto} alt="" className="absolute inset-0 size-full object-cover transition duration-700 group-hover:scale-[1.03]" />
+      )}
+      <span className="absolute inset-0 bg-gradient-to-t from-chocolate/85 via-chocolate/20 to-transparent" />
+      <span className="absolute inset-x-0 bottom-0 p-4 text-creme md:p-6">
+        <span className="block font-titulo text-[30px] font-light leading-none tracking-tight md:text-[44px]">{nome}</span>
+        <span className="mt-2 flex items-center gap-1.5 text-[11px] uppercase tracking-[0.2em] text-creme/85">
+          {detalhe} <ArrowRight className="size-3.5" />
+        </span>
+      </span>
+    </a>
+  );
+}
+
+type Mundos = ReturnType<typeof montarMundos>;
+
+// Uma parte inteira da loja (Beleza ou Moda): abertura, categorias, coleções, banners e novidades, sem misturar.
+function ParteDaLoja({
+  id,
+  nome,
+  produtos,
+  categorias,
+  doDepartamento,
+  temas,
+  mundos,
+  marcas = false,
+  destacado = false,
+}: {
+  id: Departamento;
+  nome: string;
+  produtos: Produto[];
+  categorias: Categoria[];
+  doDepartamento: Categoria[];
+  temas: Tema[];
+  mundos: Mundos;
+  marcas?: boolean;
+  destacado?: boolean;
+}) {
+  if (!produtos.length) return null;
+  const colecoes = colecoesDo(temas, produtos);
+  const novidades = produtos.slice(0, 8);
+  const ver = `/buscar?departamento=${id}`;
+
+  return (
+    <section id={id} className={cn("scroll-mt-20", destacado ? "mt-12 bg-areia/70 pb-12 pt-10" : "mt-12")}>
+      <div className="px-4">
+        <div className="flex items-end justify-between gap-3 border-b border-chocolate/15 pb-4">
+          <div>
+            <p className="mb-1 text-[10.5px] uppercase tracking-[0.3em] text-cobre">{FRASES[id].chamada}</p>
+            <h2 className="font-titulo text-[44px] font-light leading-none tracking-tight md:text-[56px]">{nome}</h2>
+          </div>
+          <Link href={ver} className="flex shrink-0 items-center gap-1 pb-1 text-[13px] text-cobre-escuro">
+            Ver tudo <ArrowRight className="size-3.5" />
+          </Link>
+        </div>
+        <div className="mt-5">
+          <VitrineCategorias categorias={doDepartamento} todas={categorias} produtos={produtos} />
+        </div>
+      </div>
+
+      {mundos[0] && <MundoDaCategoria mundo={mundos[0]} todas={categorias} />}
+
+      {colecoes.map(({ tema, pecas }) => (
+        <Revelar key={tema.id} className="mt-10 px-4">
+          <div className="mb-5 flex items-end justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <span className={cn("grid size-11 place-items-center rounded-full text-cobre", destacado ? "bg-creme" : "bg-areia")}>
+                <IconeCategoria icone={tema.icone} className="size-6" />
+              </span>
+              <div>
+                <p className="mb-1 text-[10.5px] uppercase tracking-[0.3em] text-cobre">{FRASES[id].colecao}</p>
+                <h3 className="font-titulo text-[30px] font-light leading-none tracking-tight">{tema.nome}</h3>
+              </div>
+            </div>
+            <Link href={`/buscar?tema=${tema.slug}&departamento=${id}`} className="flex shrink-0 items-center gap-1 pb-0.5 text-[13px] text-cobre-escuro">
+              Ver tudo <ArrowRight className="size-3.5" />
+            </Link>
+          </div>
+          <CarrosselProdutos produtos={pecas.slice(0, 12)} />
+        </Revelar>
+      ))}
+
+      {mundos[1] && <MundoDaCategoria mundo={mundos[1]} todas={categorias} />}
+
+      {marcas && (
+        <div className="mt-10 px-4">
+          <MarcasQueRevendemos />
+        </div>
+      )}
+
+      {mundos[2] && <MundoDaCategoria mundo={mundos[2]} todas={categorias} />}
+
+      <Revelar className="mt-10 px-4">
+        <TituloSecao titulo={`Novidades em ${nome.toLowerCase()}`} detalhe="acabou de chegar" href={ver} />
+        <GradeProdutos produtos={novidades} />
+      </Revelar>
+
+      {mundos[3] && <MundoDaCategoria mundo={mundos[3]} todas={categorias} />}
+    </section>
   );
 }

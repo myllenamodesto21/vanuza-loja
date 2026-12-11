@@ -20,7 +20,7 @@ export default async function Buscar({ searchParams }: { searchParams: Promise<B
   const publico = PUBLICOS.find((p) => p.id === filtros.publico);
 
   // Título do que a cliente escolheu no menu: "Beleza", "Natal", "Natura", "Para ela"...
-  const titulo = departamento?.nome ?? tema?.nome ?? filtros.marca ?? (publico ? `Para ${publico.nome.toLowerCase()}` : "Produtos");
+  const titulo = (tema && departamento ? `${tema.nome} · ${departamento.nome}` : null) ?? departamento?.nome ?? tema?.nome ?? filtros.marca ?? (publico ? `Para ${publico.nome.toLowerCase()}` : "Produtos");
 
   return (
     <div className="px-4 pt-2">
