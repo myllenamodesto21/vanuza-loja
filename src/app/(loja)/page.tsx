@@ -61,7 +61,8 @@ export default async function Inicio() {
   const moda = produtos.filter((p) => estaNoDepartamento(p, "moda", categorias) && !estaNoDepartamento(p, "beleza", categorias));
   const catBeleza = categorias.filter((c) => c.departamento === "beleza");
   const catModa = categorias.filter((c) => c.departamento === "moda");
-  const mundosBeleza = montarMundos(catBeleza, beleza, 4);
+  // Kits e Presentes fica fora dos banners: os kits já aparecem na coleção de Natal logo acima.
+  const mundosBeleza = montarMundos(catBeleza.filter((c) => c.slug !== "kits-e-presentes"), beleza, 4);
   const mundosModa = montarMundos(catModa, moda, 2);
   const fotoModa = moda.find((p) => p.fotos.length && !produtoEsgotado(p))?.fotos[0];
 
