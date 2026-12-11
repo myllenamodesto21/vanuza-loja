@@ -253,6 +253,8 @@ export function estaNoDepartamento(p: Pick<Produto, "categoria_id" | "categorias
 export const NOMES_DE_OPCOES: [string, string][] = [
   ["Fragrância", "fragrâncias"],
   ["Cor", "cores"],
+  ["Tamanho", "tamanhos"],
+  ["Volume", "volumes"],
   ["Modelo", "modelos"],
   ["Tom", "tons"],
   ["Sabor", "sabores"],

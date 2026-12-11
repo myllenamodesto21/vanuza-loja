@@ -87,13 +87,15 @@ export function Comprar({ produto, whatsapp, opcaoInicial, children }: { produto
   const [variacao, setVariacao] = useState<Variacao | null>(
     disponiveis.find((v) => v.id === opcaoInicial) ?? (disponiveis.length === 1 ? disponiveis[0] : null),
   );
-  const [tamanho, setTamanho] = useState<string | null>(produto.tamanhos.length === 1 ? produto.tamanhos[0] : null);
+  const [tamanho, setTamanho] = useState<string | null>(!produto.variacoes.length && produto.tamanhos.length === 1 ? produto.tamanhos[0] : null);
   const [cor, setCor] = useState<string | null>(produto.cores.length === 1 ? produto.cores[0] : null);
   const [alerta, setAlerta] = useState(false);
   const [adicionado, setAdicionado] = useState(false);
 
   const faltaVariacao = produto.variacoes.length > 0 && !variacao;
-  const faltaTamanho = produto.tamanhos.length > 0 && !tamanho;
+  // Tamanho agora é uma opção do produto; a lista antiga só vale para quem não tem opções.
+  const tamanhosAntigos = produto.variacoes.length ? [] : produto.tamanhos;
+  const faltaTamanho = tamanhosAntigos.length > 0 && !tamanho;
   const faltaCor = produto.cores.length > 0 && !cor;
   const promo = emPromocao(produto);
   const preco = precoDaVariacao(produto, variacao);
@@ -183,8 +185,8 @@ export function Comprar({ produto, whatsapp, opcaoInicial, children }: { produto
         {children}
       </div>
       {produto.variacoes.length > 0 && <OpcoesDoProduto produto={produto} valor={variacao} aoEscolher={escolherVariacao} alerta={alerta && faltaVariacao} />}
-      {produto.tamanhos.length > 0 && (
-        <Opcoes titulo={nomeDasOpcoes(produto.tamanhos)} opcoes={produto.tamanhos} valor={tamanho} aoEscolher={setTamanho} alerta={alerta && faltaTamanho} />
+      {tamanhosAntigos.length > 0 && (
+        <Opcoes titulo={nomeDasOpcoes(tamanhosAntigos)} opcoes={tamanhosAntigos} valor={tamanho} aoEscolher={setTamanho} alerta={alerta && faltaTamanho} />
       )}
       {produto.cores.length > 0 && (
         <Opcoes titulo="Cor" opcoes={produto.cores} valor={cor} aoEscolher={setCor} alerta={alerta && faltaCor} />

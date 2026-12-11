@@ -4,7 +4,7 @@ import { ArrowDown, ArrowUp, ImagePlus, Plus, Trash2, X } from "@/components/ico
 import { useState } from "react";
 
 import { formatarMoeda, lerPreco, precoParaCampo } from "@/lib/formatacao";
-import { NOMES_DE_OPCOES, urlFoto, type Variacao } from "@/lib/produtos";
+import { ATALHOS_TAMANHOS, NOMES_DE_OPCOES, urlFoto, type Variacao } from "@/lib/produtos";
 import { cn } from "@/lib/utils";
 
 import { Bloco, classeCampo, Pilula } from "./campos";
@@ -22,6 +22,8 @@ export function OpcoesDoProduto({
   aoMudar,
   fotos,
   precoBase,
+  grupoTamanho,
+  aoMudarGrupoTamanho,
 }: {
   nomeGrupo: string;
   aoMudarNome: (n: string) => void;
@@ -29,7 +31,10 @@ export function OpcoesDoProduto({
   aoMudar: (v: Variacao[]) => void;
   fotos: string[];
   precoBase: number | null;
+  grupoTamanho: number;
+  aoMudarGrupoTamanho: (i: number) => void;
 }) {
+  const ehTamanho = nomeGrupo === "Tamanho" || nomeGrupo === "Volume";
   const [novas, setNovas] = useState("");
   const [escolhendoFoto, setEscolhendoFoto] = useState<string | null>(null);
   const [precos, setPrecos] = useState<Record<string, string>>(() => Object.fromEntries(opcoes.map((o) => [o.id, precoParaCampo(o.preco)])));
@@ -49,6 +54,21 @@ export function OpcoesDoProduto({
     setNovas("");
   }
 
+  // Tamanho e volume: tocar no atalho põe ou tira a opção com esse nome.
+  function alternarTamanho(t: string) {
+    const existe = opcoes.find((o) => o.nome.toLowerCase() === t.toLowerCase());
+    if (existe) return aoMudar(opcoes.filter((o) => o.id !== existe.id));
+    const ordem = ATALHOS_TAMANHOS.flatMap((g) => g.valores);
+    const lista = [...opcoes, { id: novaId(), nome: t, preco: null, foto: null, esgotado: false }];
+    aoMudar(
+      lista
+        .map((o, i) => ({ o, i, k: ordem.indexOf(o.nome) }))
+        .sort((a, b) => (a.k < 0 || b.k < 0 ? a.i - b.i : a.k - b.k))
+        .map((x) => x.o)
+        .slice(0, 30),
+    );
+  }
+
   function mover(i: number, para: number) {
     if (para < 0 || para >= opcoes.length) return;
     const lista = [...opcoes];
@@ -58,7 +78,7 @@ export function OpcoesDoProduto({
   }
 
   return (
-    <Bloco titulo="Opções do produto" dica="Fragrâncias, cores, modelos... da mesma linha, num cadastro só. A cliente escolhe na página do produto.">
+    <Bloco titulo="Opções do produto" dica="Fragrâncias, cores, tamanhos, modelos... num cadastro só. A cliente escolhe na página do produto. Deixe vazio se o produto é único.">
       <p className="mb-2 text-sm text-cacau">As opções são de:</p>
       <div className="sem-rolagem -mx-4 mb-4 flex gap-2 overflow-x-auto px-4">
         {NOMES_DE_OPCOES.map(([n]) => (
@@ -67,6 +87,26 @@ export function OpcoesDoProduto({
           </Pilula>
         ))}
       </div>
+
+      {ehTamanho && (
+        <div className="mb-4 rounded-2xl bg-creme p-3 ring-1 ring-linho">
+          <p className="mb-2 text-xs text-cacau">Toque para marcar os {nomeGrupo === "Volume" ? "volumes" : "tamanhos"} que tem:</p>
+          <div className="sem-rolagem -mx-3 mb-2 flex gap-1.5 overflow-x-auto px-3">
+            {ATALHOS_TAMANHOS.map((g, i) => (
+              <button key={g.nome} type="button" onClick={() => aoMudarGrupoTamanho(i)} className={cn("h-8 shrink-0 rounded-full px-3 text-xs", grupoTamanho === i ? "bg-rose/40 text-chocolate" : "text-cacau")}>
+                {g.nome}
+              </button>
+            ))}
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {ATALHOS_TAMANHOS[grupoTamanho].valores.map((t) => (
+              <Pilula key={t} ativa={opcoes.some((o) => o.nome.toLowerCase() === t.toLowerCase())} onClick={() => alternarTamanho(t)}>
+                {t}
+              </Pilula>
+            ))}
+          </div>
+        </div>
+      )}
 
       {opcoes.length > 0 && (
         <ul className="mb-3 space-y-2">
@@ -137,7 +177,7 @@ export function OpcoesDoProduto({
                   <button
                     type="button"
                     onClick={() => mudar(o.id, { esgotado: !o.esgotado })}
-                    className={cn("h-10 shrink-0 rounded-xl px-3 text-xs", o.esgotado ? "bg-chocolate text-creme" : "bg-white/80 text-cacau ring-1 ring-linho")}
+                    className={cn("h-10 shrink-0 rounded-xl px-3 text-xs", o.esgotado ? "bg-promo text-white" : "bg-white/80 text-cacau ring-1 ring-linho")}
                   >
                     {o.esgotado ? "Esgotada" : "Tem"}
                   </button>
@@ -152,7 +192,7 @@ export function OpcoesDoProduto({
       )}
 
       <form onSubmit={adicionar} className="flex gap-2">
-        <input value={novas} onChange={(e) => setNovas(e.target.value)} placeholder="Ex.: Aventura, Vai dar onda, Clássico" className={cn(classeCampo, "h-11 text-base")} />
+        <input value={novas} onChange={(e) => setNovas(e.target.value)} placeholder={ehTamanho ? "Outro (ex.: 35 ml, G5)" : "Ex.: Aventura, Vai dar onda, Clássico"} className={cn(classeCampo, "h-11 text-base")} />
         <button type="submit" className="flex h-11 shrink-0 items-center gap-1 rounded-2xl bg-chocolate px-4 text-sm text-creme">
           <Plus className="size-4" /> Pôr
         </button>

@@ -12,14 +12,14 @@ export function Bloco({ titulo, dica, children, className }: { titulo?: string; 
   );
 }
 
-export function Interruptor({ ligado, aoMudar, rotulo, detalhe }: { ligado: boolean; aoMudar: (v: boolean) => void; rotulo: string; detalhe?: string }) {
+export function Interruptor({ ligado, aoMudar, rotulo, detalhe, cor }: { ligado: boolean; aoMudar: (v: boolean) => void; rotulo: string; detalhe?: string; cor?: "amarelo" }) {
   return (
     <button type="button" role="switch" aria-checked={ligado} onClick={() => aoMudar(!ligado)} className="flex w-full items-center gap-3 py-1.5 text-left">
       <span className="min-w-0 flex-1">
         <span className="block">{rotulo}</span>
         {detalhe && <span className="block text-xs text-cacau">{detalhe}</span>}
       </span>
-      <span className={cn("relative h-8 w-[52px] shrink-0 rounded-full transition", ligado ? "bg-cobre" : "bg-linho")}>
+      <span className={cn("relative h-8 w-[52px] shrink-0 rounded-full transition", ligado ? (cor === "amarelo" ? "bg-[#e3a92b]" : "bg-cobre") : cor === "amarelo" ? "bg-[#f3dfa6]" : "bg-linho")}>
         <span className={cn("absolute top-1 size-6 rounded-full bg-white shadow transition-all", ligado ? "left-[24px]" : "left-1")} />
       </span>
     </button>

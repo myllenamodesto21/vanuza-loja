@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, ExternalLink, Loader2, Plus, Smartphone, Trash2, X } from "@/components/icones";
+import { Check, ExternalLink, Loader2, Plus, Smartphone, Trash2 } from "@/components/icones";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -40,18 +40,15 @@ export function FormularioProduto({ produto }: { produto?: Produto }) {
   const [comPromo, setComPromo] = useState(produto?.preco_promocional != null);
   const [precoPromo, setPrecoPromo] = useState(precoParaCampo(produto?.preco_promocional));
   const [promoAte, setPromoAte] = useState<string>(produto?.promocao_ate ?? "");
-  const [tamanhos, setTamanhos] = useState<string[]>(produto?.tamanhos ?? []);
   const [grupoTamanho, setGrupoTamanho] = useState(() => {
     const c = categorias.find((x) => x.id === produto?.categoria_id);
-    if (produto?.tamanhos.length) {
-      const i = ATALHOS_TAMANHOS.findIndex((g) => produto.tamanhos.some((t) => g.valores.includes(t)));
+    const nomes = produto?.variacoes.length ? produto.variacoes.map((v) => v.nome) : (produto?.tamanhos ?? []);
+    if (nomes.length) {
+      const i = ATALHOS_TAMANHOS.findIndex((g) => nomes.some((t) => g.valores.includes(t)));
       if (i >= 0) return i;
     }
     return c ? grupoDeTamanhoDaCategoria(iconeDaCategoria(c)) : 0;
   });
-  const [tamanhoNovo, setTamanhoNovo] = useState("");
-  const [cores, setCores] = useState<string[]>(produto?.cores ?? []);
-  const [corNova, setCorNova] = useState("");
   const [controlarEstoque, setControlarEstoque] = useState(produto?.quantidade != null);
   const [quantidade, setQuantidade] = useState(produto?.quantidade ?? 1);
   const [descricao, setDescricao] = useState(produto?.descricao ?? "");
@@ -61,8 +58,16 @@ export function FormularioProduto({ produto }: { produto?: Produto }) {
   const [marca, setMarca] = useState<string>(produto?.marca ?? "");
   const [publico, setPublico] = useState<Publico[]>(produto?.publico ?? []);
   const [temasIds, setTemasIds] = useState<string[]>(produto?.temas ?? []);
-  const [nomeVariacoes, setNomeVariacoes] = useState(produto?.nome_variacoes ?? "Fragrância");
-  const [variacoes, setVariacoes] = useState<Variacao[]>(produto?.variacoes ?? []);
+  // Os tamanhos antigos (sem opções) viram opções de Tamanho ou Volume: tudo num lugar só.
+  const tamanhosViramOpcoes = !!produto && !produto.variacoes.length && produto.tamanhos.length > 0;
+  const [nomeVariacoes, setNomeVariacoes] = useState(
+    tamanhosViramOpcoes ? nomeDasOpcoes(produto.tamanhos) : (produto?.nome_variacoes ?? "Fragrância"),
+  );
+  const [variacoes, setVariacoes] = useState<Variacao[]>(() =>
+    tamanhosViramOpcoes
+      ? produto.tamanhos.map((t) => ({ id: crypto.randomUUID().slice(0, 8), nome: t, preco: null, foto: null, esgotado: false }))
+      : (produto?.variacoes ?? []),
+  );
   const [salvando, setSalvando] = useState(false);
   const [erros, setErros] = useState<Record<string, string>>({});
   const [salvo, setSalvo] = useState<string | null>(null);
@@ -73,24 +78,6 @@ export function FormularioProduto({ produto }: { produto?: Produto }) {
   function aplicarPercentual(p: number) {
     if (!valorPreco) return setErros((e) => ({ ...e, preco: "Ponha o preço primeiro." }));
     setPrecoPromo(precoParaCampo(Math.round(valorPreco * (1 - p / 100) * 100) / 100));
-  }
-
-  function alternarTamanho(t: string) {
-    setTamanhos((atual) => {
-      if (atual.includes(t)) return atual.filter((x) => x !== t);
-      // mantém a ordem do atalho
-      const ordem = ATALHOS_TAMANHOS.flatMap((g) => g.valores);
-      return [...atual, t].sort((a, b) => {
-        const ia = ordem.indexOf(a), ib = ordem.indexOf(b);
-        return (ia < 0 ? 999 : ia) - (ib < 0 ? 999 : ib);
-      });
-    });
-  }
-
-  function adicionarLivre(valor: string, lista: string[], set: (l: string[]) => void, limpar: () => void) {
-    const v = valor.trim();
-    if (v && !lista.some((x) => x.toLowerCase() === v.toLowerCase())) set([...lista, v.slice(0, 20)]);
-    limpar();
   }
 
   async function salvar() {
@@ -107,6 +94,7 @@ export function FormularioProduto({ produto }: { produto?: Produto }) {
     }
     if (enviando > 0) return avisar("Espere as fotos terminarem de subir.", "erro");
 
+    const opcoesValidas = variacoes.filter((v) => v.nome.trim());
     const dados: DadosProduto = {
       nome: nome.trim(),
       descricao: descricao.trim() || null,
@@ -115,8 +103,9 @@ export function FormularioProduto({ produto }: { produto?: Produto }) {
       preco: valorPreco as number,
       preco_promocional: comPromo ? valorPromo : null,
       promocao_ate: comPromo && promoAte ? promoAte : null,
-      tamanhos,
-      cores,
+      // a loja filtra por tamanho: guarda os nomes quando as opções são de tamanho ou volume
+      tamanhos: ["Tamanho", "Volume"].includes(nomeVariacoes) ? opcoesValidas.map((v) => v.nome) : variacoes.length ? (produto?.tamanhos ?? []) : [],
+      cores: produto?.cores ?? [],
       quantidade: controlarEstoque ? Math.max(0, quantidade) : null,
       esgotado: controlarEstoque ? quantidade <= 0 : esgotado,
       visivel,
@@ -126,7 +115,7 @@ export function FormularioProduto({ produto }: { produto?: Produto }) {
       publico,
       temas: temasIds,
       nome_variacoes: variacoes.length ? nomeVariacoes : null,
-      variacoes: variacoes.filter((v) => v.nome.trim()).map((v) => ({ ...v, nome: v.nome.trim(), foto: v.foto && fotos.includes(v.foto) ? v.foto : null, fotos: (v.fotos ?? []).filter((f) => fotos.includes(f)) })),
+      variacoes: opcoesValidas.map((v) => ({ ...v, nome: v.nome.trim(), foto: v.foto && fotos.includes(v.foto) ? v.foto : null, fotos: (v.fotos ?? []).filter((f) => fotos.includes(f)) })),
     };
 
     setSalvando(true);
@@ -207,6 +196,11 @@ export function FormularioProduto({ produto }: { produto?: Produto }) {
             <input value={nome} onChange={(e) => setNome(e.target.value)} maxLength={80} placeholder="Ex.: Vestido midi floral" className={cn(classeCampo, "mt-2", erros.nome && "ring-2 ring-promo")} autoCapitalize="sentences" />
             {erros.nome && <span className="mt-1 block text-sm text-promo">{erros.nome}</span>}
           </label>
+          <label className="mt-4 block">
+            <span className="text-[13px] font-medium uppercase tracking-[0.14em] text-cacau">Descrição</span>
+            <span className="mt-0.5 block text-xs text-cacau/80">Opcional: fragrância, tecido, medidas, detalhes.</span>
+            <textarea value={descricao} onChange={(e) => setDescricao(e.target.value)} maxLength={1000} rows={4} className={cn(classeCampo, "mt-2 h-auto py-3 text-base")} placeholder="Ex.: Tecido leve, não amassa, com forro." />
+          </label>
           <label id="campo-preco" className="mt-4 block">
             <span className="text-[13px] font-medium uppercase tracking-[0.14em] text-cacau">Preço</span>
             <span className={cn("mt-2 flex items-center rounded-2xl bg-creme ring-1 ring-linho focus-within:bg-white focus-within:ring-2 focus-within:ring-rose", erros.preco && "ring-2 ring-promo")}>
@@ -225,7 +219,7 @@ export function FormularioProduto({ produto }: { produto?: Produto }) {
             avisar={avisar}
             // perfume abre direto nas opções de ml, calçado na numeração...
             aoEscolherPrimeira={(c) => {
-              if (!tamanhos.length) setGrupoTamanho(grupoDeTamanhoDaCategoria(iconeDaCategoria(c)));
+              if (!variacoes.length) setGrupoTamanho(grupoDeTamanhoDaCategoria(iconeDaCategoria(c)));
             }}
           />
         </Bloco>
@@ -259,11 +253,51 @@ export function FormularioProduto({ produto }: { produto?: Produto }) {
           </p>
         )}
 
-        <Bloco>
-          <Interruptor ligado={comPromo} aoMudar={setComPromo} rotulo="Está em promoção" detalhe="Aparece com o preço riscado e o selo de desconto" />
+
+        {menuNovo && (
+          <OpcoesDoProduto
+            nomeGrupo={nomeVariacoes}
+            aoMudarNome={setNomeVariacoes}
+            opcoes={variacoes}
+            aoMudar={setVariacoes}
+            fotos={fotos}
+            precoBase={valorPreco}
+            grupoTamanho={grupoTamanho}
+            aoMudarGrupoTamanho={setGrupoTamanho}
+          />
+        )}
+
+
+
+
+        {menuNovo && (
+          <Bloco titulo="Temas" dica="Coleções da época: o produto aparece no tema quando ele estiver ligado.">
+            {temas.length ? (
+              <div className="flex flex-wrap gap-2">
+                {temas.map((t) => (
+                  <Pilula key={t.id} ativa={temasIds.includes(t.id)} onClick={() => setTemasIds(temasIds.includes(t.id) ? temasIds.filter((x) => x !== t.id) : [...temasIds, t.id])} className={cn(!t.ativo && "opacity-60")}>
+                    {t.nome}
+                  </Pilula>
+                ))}
+              </div>
+            ) : (
+              <p className="text-sm text-cacau">Nenhum tema criado.</p>
+            )}
+            <Link href="/gestao/temas" className="mt-3 inline-block text-sm text-cobre-escuro underline-offset-2 hover:underline">
+              Criar ou ligar temas
+            </Link>
+          </Bloco>
+        )}
+
+
+
+        <Bloco titulo="Na loja">
+          <Interruptor ligado={visivel} aoMudar={setVisivel} rotulo="Aparece na loja" detalhe="Desligado, fica guardado só aqui na gestão" />
+          <Interruptor ligado={destaque} aoMudar={setDestaque} rotulo="Destaque" detalhe="Aparece na vitrine do início da loja" />
+          <Interruptor ligado={comPromo} aoMudar={setComPromo} cor="amarelo" rotulo="Está em promoção" detalhe="Aparece com o preço riscado e o selo de desconto" />
           {comPromo && (
-            <div id="campo-promo" className="mt-3 animate-surgir space-y-3 border-t border-linho/70 pt-3">
-              <div className="sem-rolagem -mx-4 flex gap-2 overflow-x-auto px-4">
+            <div id="campo-promo" className="mt-2 animate-surgir space-y-3 rounded-2xl bg-[#fbf1d3] p-3 ring-1 ring-[#efd78e]">
+              <div className="sem-rolagem -mx-3 flex gap-2 overflow-x-auto px-3">
                 {PERCENTUAIS.map((p) => (
                   <Pilula key={p} ativa={!!valorPreco && !!valorPromo && Math.round((1 - valorPromo / valorPreco) * 100) === p} onClick={() => aplicarPercentual(p)}>
                     -{p}%
@@ -295,101 +329,31 @@ export function FormularioProduto({ produto }: { produto?: Produto }) {
           )}
         </Bloco>
 
-        {menuNovo && (
-          <OpcoesDoProduto
-            nomeGrupo={nomeVariacoes}
-            aoMudarNome={setNomeVariacoes}
-            opcoes={variacoes}
-            aoMudar={setVariacoes}
-            fotos={fotos}
-            precoBase={valorPreco}
-          />
-        )}
-
-        <Bloco titulo={nomeDasOpcoes(tamanhos) === "Volume" ? "Volume (ml)" : "Tamanhos"} dica="Toque para marcar o que tem. Perfume, cabelo e maquiagem: use a aba ml. Deixe vazio se for único.">
-          <div className="sem-rolagem -mx-4 mb-3 flex gap-1.5 overflow-x-auto px-4">
-            {ATALHOS_TAMANHOS.map((g, i) => (
-              <button key={g.nome} type="button" onClick={() => setGrupoTamanho(i)} className={cn("h-8 shrink-0 rounded-full px-3 text-xs", grupoTamanho === i ? "bg-rose/40 text-chocolate" : "text-cacau")}>
-                {g.nome}
-              </button>
-            ))}
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {ATALHOS_TAMANHOS[grupoTamanho].valores.map((t) => (
-              <Pilula key={t} ativa={tamanhos.includes(t)} onClick={() => alternarTamanho(t)}>{t}</Pilula>
-            ))}
-          </div>
-          {tamanhos.length > 0 && (
-            <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-linho/70 pt-3 text-sm">
-              <span className="text-cacau">Marcados:</span>
-              {tamanhos.map((t) => (
-                <button key={t} type="button" onClick={() => alternarTamanho(t)} className="flex items-center gap-1 rounded-full bg-chocolate px-2.5 py-1 text-xs text-creme">
-                  {t} <X className="size-3" />
-                </button>
-              ))}
-            </div>
-          )}
-          <form className="mt-3 flex gap-2" onSubmit={(e) => { e.preventDefault(); adicionarLivre(tamanhoNovo, tamanhos, setTamanhos, () => setTamanhoNovo("")); }}>
-            <input value={tamanhoNovo} onChange={(e) => setTamanhoNovo(e.target.value)} placeholder="Outro (ex.: 35 ml, G5)" className={cn(classeCampo, "h-11 text-base")} />
-            <button type="submit" className="h-11 shrink-0 rounded-2xl bg-areia px-4 text-sm">Pôr</button>
-          </form>
-        </Bloco>
-
-        <Bloco titulo="Cores" dica="Opcional. Ex.: Preto, Nude, Rosa.">
-          {cores.length > 0 && (
-            <div className="mb-3 flex flex-wrap gap-1.5">
-              {cores.map((c) => (
-                <button key={c} type="button" onClick={() => setCores(cores.filter((x) => x !== c))} className="flex items-center gap-1 rounded-full bg-chocolate px-3 py-1.5 text-sm text-creme">
-                  {c} <X className="size-3.5" />
-                </button>
-              ))}
-            </div>
-          )}
-          <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); adicionarLivre(corNova, cores, setCores, () => setCorNova("")); }}>
-            <input value={corNova} onChange={(e) => setCorNova(e.target.value)} placeholder="Nome da cor" className={cn(classeCampo, "h-11 text-base")} autoCapitalize="words" />
-            <button type="submit" className="h-11 shrink-0 rounded-2xl bg-areia px-4 text-sm">Pôr</button>
-          </form>
-        </Bloco>
-
-        <Bloco>
+        <Bloco titulo="Estoque">
           <Interruptor ligado={controlarEstoque} aoMudar={setControlarEstoque} rotulo="Contar quantas peças tenho" detalhe="Quando chega a zero, fica esgotado sozinho" />
           {controlarEstoque ? (
-            <div className="mt-3 flex items-center justify-center gap-5 border-t border-linho/70 pt-3">
-              <button type="button" onClick={() => setQuantidade((q) => Math.max(0, q - 1))} className="grid size-12 place-items-center rounded-full bg-areia text-2xl">−</button>
-              <span className="w-16 text-center font-titulo text-4xl font-medium">{quantidade}</span>
-              <button type="button" onClick={() => setQuantidade((q) => q + 1)} className="grid size-12 place-items-center rounded-full bg-areia text-2xl">+</button>
+            <div className="mt-3 border-t border-linho/70 pt-3">
+              <div className="flex items-center justify-center gap-5">
+                <button type="button" onClick={() => setQuantidade((q) => Math.max(0, q - 1))} className="grid size-12 place-items-center rounded-full bg-areia text-2xl">−</button>
+                <span className="w-16 text-center font-titulo text-4xl font-medium">{quantidade}</span>
+                <button type="button" onClick={() => setQuantidade((q) => q + 1)} className="grid size-12 place-items-center rounded-full bg-areia text-2xl">+</button>
+              </div>
+              {quantidade <= 0 && <p className="mt-3 rounded-2xl bg-promo py-2.5 text-center text-sm font-medium text-white">Esgotado</p>}
             </div>
           ) : (
-            <Interruptor ligado={esgotado} aoMudar={setEsgotado} rotulo="Esgotado" detalhe="Continua na loja, com o selo de esgotado" />
+            <button
+              type="button"
+              onClick={() => setEsgotado(!esgotado)}
+              aria-pressed={esgotado}
+              className={cn(
+                "mt-3 flex h-14 w-full items-center justify-center gap-2 rounded-2xl text-base font-medium transition active:scale-[0.98]",
+                esgotado ? "bg-promo text-white" : "bg-white text-promo ring-2 ring-inset ring-promo/60",
+              )}
+            >
+              {esgotado ? <><Check className="size-5" /> Esgotado (toque para voltar a ter)</> : "Marcar como esgotado"}
+            </button>
           )}
-        </Bloco>
-
-        {menuNovo && (
-          <Bloco titulo="Temas" dica="Coleções da época: o produto aparece no tema quando ele estiver ligado.">
-            {temas.length ? (
-              <div className="flex flex-wrap gap-2">
-                {temas.map((t) => (
-                  <Pilula key={t.id} ativa={temasIds.includes(t.id)} onClick={() => setTemasIds(temasIds.includes(t.id) ? temasIds.filter((x) => x !== t.id) : [...temasIds, t.id])} className={cn(!t.ativo && "opacity-60")}>
-                    {t.nome}
-                  </Pilula>
-                ))}
-              </div>
-            ) : (
-              <p className="text-sm text-cacau">Nenhum tema criado.</p>
-            )}
-            <Link href="/gestao/temas" className="mt-3 inline-block text-sm text-cobre-escuro underline-offset-2 hover:underline">
-              Criar ou ligar temas
-            </Link>
-          </Bloco>
-        )}
-
-        <Bloco titulo="Descrição" dica="Opcional: tecido, medidas, fragrância, detalhes.">
-          <textarea value={descricao} onChange={(e) => setDescricao(e.target.value)} maxLength={1000} rows={4} className={cn(classeCampo, "h-auto py-3 text-base")} placeholder="Ex.: Tecido leve, não amassa, com forro." />
-        </Bloco>
-
-        <Bloco>
-          <Interruptor ligado={visivel} aoMudar={setVisivel} rotulo="Aparece na loja" detalhe="Desligado, fica guardado só aqui na gestão" />
-          <Interruptor ligado={destaque} aoMudar={setDestaque} rotulo="Destaque" detalhe="Aparece na vitrine do início da loja" />
+          {!controlarEstoque && esgotado && <p className="mt-1.5 text-center text-xs text-cacau">Continua na loja, com o selo de esgotado.</p>}
         </Bloco>
 
         {produto && (
