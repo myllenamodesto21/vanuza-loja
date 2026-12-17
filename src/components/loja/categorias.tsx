@@ -1,28 +1,50 @@
 import Link from "next/link";
 
 import { IconeCategoria, iconeDaCategoria } from "@/components/icone-categoria";
-import { estaNaCategoriaOuFilhas, urlFoto, type Categoria, type Produto } from "@/lib/produtos";
+import { CAPA_DA_CATEGORIA, campanhaDoProduto, fotosParaCapa } from "@/lib/destaques";
+import { estaNaCategoriaOuFilhas, produtoEsgotado, urlFoto, type Categoria, type Produto } from "@/lib/produtos";
 import { cn } from "@/lib/utils";
 
-// Início: cada categoria num cartão alto com a foto da peça mais nova dela.
+import { ArcosDasPecas, FundoMontado } from "./capa-montada";
+
+// Capa de cada cartão: foto de campanha (escolhida ou de uma linha da categoria), sem repetir entre
+// os cartões; sem campanha, a peça da categoria numa moldura em arco sobre o fundo chocolate.
+function capasDosCartoes(categorias: Categoria[], todas: Categoria[], produtos: Produto[]) {
+  const usadas = new Set<string>();
+  return categorias.map((c) => {
+    const daCategoria = produtos.filter((p) => estaNaCategoriaOuFilhas(p, c, todas));
+    const campanhas = [CAPA_DA_CATEGORIA[c.slug], ...daCategoria.filter((p) => !produtoEsgotado(p)).map(campanhaDoProduto)];
+    const campanha = campanhas.find((f): f is string => Boolean(f) && !usadas.has(f as string)) ?? null;
+    if (campanha) usadas.add(campanha);
+    const peca = campanha ? [] : fotosParaCapa(daCategoria, 1, usadas);
+    peca.forEach((f) => usadas.add(f));
+    return { categoria: c, daCategoria, campanha, peca };
+  });
+}
+
+// Início: cada categoria num cartão alto com uma capa bonita.
 export function VitrineCategorias({ categorias, todas = categorias, produtos }: { categorias: Categoria[]; todas?: Categoria[]; produtos: Produto[] }) {
   return (
     <div className="sem-rolagem -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-4 px-4 pb-1">
-      {categorias.map((c) => {
-        const daCategoria = produtos.filter((p) => estaNaCategoriaOuFilhas(p, c, todas));
-        const capa = daCategoria.find((p) => p.fotos.length && !p.esgotado)?.fotos[0];
-        const foto = urlFoto(capa, true);
+      {capasDosCartoes(categorias, todas, produtos).map(({ categoria: c, daCategoria, campanha, peca }) => {
+        const foto = campanha ? urlFoto(campanha) : peca.length ? "montada" : null;
         return (
           <Link
             key={c.id}
             href={`/categoria/${c.slug}`}
             className="group relative aspect-[3/4] w-[40%] shrink-0 snap-start overflow-hidden rounded-md sm:w-[28%] lg:w-[18%]"
           >
-            {foto ? (
+            {campanha ? (
               <>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={foto} alt="" loading="lazy" className="absolute inset-0 size-full object-cover transition duration-700 group-hover:scale-105 group-active:scale-[1.03]" />
+                <img src={foto ?? ""} alt="" loading="lazy" className="absolute inset-0 size-full object-cover transition duration-700 group-hover:scale-105 group-active:scale-[1.03]" />
                 <div className="absolute inset-0 bg-gradient-to-t from-chocolate/85 via-chocolate/10 to-transparent" />
+              </>
+            ) : peca.length ? (
+              <>
+                <FundoMontado />
+                <ArcosDasPecas fotos={peca} mini className="inset-x-[13%] top-[9%] h-[64%] transition duration-700 group-hover:scale-105" />
+                <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-chocolate to-transparent" />
               </>
             ) : (
               <div className="absolute inset-0 grid place-items-center bg-gradient-to-br from-areia via-[#f1e4d7] to-linho">

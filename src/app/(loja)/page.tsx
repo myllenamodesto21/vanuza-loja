@@ -4,6 +4,7 @@ import { connection } from "next/server";
 
 import { IconeCategoria } from "@/components/icone-categoria";
 import { VitrineCategorias } from "@/components/loja/categorias";
+import { ArcosDasPecas, FundoMontado } from "@/components/loja/capa-montada";
 import { CarrosselProdutos } from "@/components/loja/carrossel-produtos";
 import { GradeProdutos } from "@/components/loja/cartao-produto";
 import { IconeWhatsapp } from "@/components/loja/icone-whatsapp";
@@ -13,15 +14,14 @@ import { TituloSecao } from "@/components/loja/titulo-secao";
 import { Versiculo } from "@/components/loja/versiculo";
 import { MundoDaCategoria, montarMundos } from "@/components/loja/mundo-da-categoria";
 import { Vitrine } from "@/components/loja/vitrine";
+import { CAPA_BELEZA, fotosParaCapa, montarDestaques } from "@/lib/destaques";
 import { listarCategorias, listarProdutos, listarTemas, obterLoja } from "@/lib/dados";
 import {
   categoriasDoDepartamento,
-  chaveDoCartao,
   emPromocao,
   estaNoDepartamento,
   expandirOpcoes,
   produtoEsgotado,
-  urlFoto,
   type Categoria,
   type Departamento,
   type Produto,
@@ -30,13 +30,6 @@ import {
 import { cn } from "@/lib/utils";
 import { versiculoDaHora } from "@/lib/versiculos";
 import { linkWhatsapp } from "@/lib/whatsapp";
-
-// Peças da vitrine: destaques, depois promoções, depois as mais novas (só as com foto).
-function pecasDaVitrine(produtos: Produto[]) {
-  const comFoto = produtos.filter((p) => p.fotos.length && !produtoEsgotado(p));
-  const ordem = [...comFoto.filter((p) => p.destaque), ...comFoto.filter((p) => emPromocao(p)), ...comFoto];
-  return [...new Map(ordem.map((p) => [chaveDoCartao(p), p])).values()].slice(0, 6);
-}
 
 // Coleções (Natal, Ano novo...) separadas por departamento: os kits de Natal na Beleza, os vestidos na Moda.
 function colecoesDo(temas: Tema[], produtos: Produto[]) {
@@ -55,7 +48,6 @@ export default async function Inicio() {
   // No início cada produto aparece uma vez só (com "4 fragrâncias" no cartão); as opções ficam dentro dele.
   const [loja, categorias, produtos, temas] = await Promise.all([obterLoja(), listarCategorias(), listarProdutos(), listarTemas()]);
 
-  const vitrine = pecasDaVitrine(produtos);
   const promocoes = produtos.filter((p) => !produtoEsgotado(p) && emPromocao(p));
   const beleza = produtos.filter((p) => estaNoDepartamento(p, "beleza", categorias));
   const moda = produtos.filter((p) => estaNoDepartamento(p, "moda", categorias) && !estaNoDepartamento(p, "beleza", categorias));
@@ -64,13 +56,17 @@ export default async function Inicio() {
   // Kits e Presentes fica fora dos banners: os kits já aparecem na coleção de Natal logo acima.
   const mundosBeleza = montarMundos(catBeleza.filter((c) => c.slug !== "kits-e-presentes"), beleza, 4);
   const mundosModa = montarMundos(catModa, moda, 2);
-  const fotoModa = moda.find((p) => p.fotos.length && !produtoEsgotado(p))?.fotos[0];
+  // Banner do topo: campanhas mais bonitas e banners montados de moda (não mais as novidades).
+  const destaques = montarDestaques(produtos, categorias, moda);
+  // A porta "Moda" usa peças diferentes das que já estão no banner do topo.
+  const noTopo = new Set(destaques.flatMap((d) => (d.tipo === "montado" ? d.fotos : [])));
+  const capaModa = fotosParaCapa(moda, 3, noTopo);
 
   return (
     <div>
-      {vitrine.length > 0 && (
+      {destaques.length > 0 && (
         <div className="pt-1">
-          <Vitrine produtos={vitrine} categorias={categorias} />
+          <Vitrine destaques={destaques} />
         </div>
       )}
 
@@ -79,8 +75,8 @@ export default async function Inicio() {
         <Revelar className="mt-8 px-4">
           <p className="mb-3 text-center text-[10.5px] uppercase tracking-[0.3em] text-cobre">o que você procura hoje?</p>
           <div className="grid grid-cols-2 gap-3 md:gap-5">
-            <Porta href="#beleza" nome="Beleza" detalhe={`${expandirOpcoes(beleza).length} produtos`} foto="/banners/perfumaria-quadrado.webp" />
-            <Porta href="#moda" nome="Moda" detalhe={`${moda.length} peças`} foto={fotoModa ? urlFoto(fotoModa) : null} />
+            <Porta href="#beleza" nome="Beleza" detalhe={`${expandirOpcoes(beleza).length} produtos`} foto={CAPA_BELEZA} />
+            <Porta href="#moda" nome="Moda" detalhe={`${moda.length} peças`} montadas={capaModa.length >= 3 ? capaModa : fotosParaCapa(moda, 3)} />
           </div>
         </Revelar>
       )}
@@ -149,12 +145,18 @@ export default async function Inicio() {
   );
 }
 
-function Porta({ href, nome, detalhe, foto }: { href: string; nome: string; detalhe: string; foto: string | null }) {
+// Porta com foto de campanha ou, sem campanha (moda), com as peças montadas em arcos.
+function Porta({ href, nome, detalhe, foto, montadas }: { href: string; nome: string; detalhe: string; foto?: string; montadas?: string[] }) {
   return (
     <a href={href} className="group relative block aspect-[4/5] overflow-hidden rounded-md bg-areia md:aspect-[16/9]">
-      {foto && (
+      {foto ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={foto} alt="" className="absolute inset-0 size-full object-cover transition duration-700 group-hover:scale-[1.03]" />
+      ) : (
+        <>
+          <FundoMontado />
+          <ArcosDasPecas fotos={montadas ?? []} mini className="inset-x-[8%] top-[9%] h-[58%] transition duration-700 group-hover:scale-[1.03] md:inset-x-[22%] md:h-[70%]" />
+        </>
       )}
       <span className="absolute inset-0 bg-gradient-to-t from-chocolate/85 via-chocolate/20 to-transparent" />
       <span className="absolute inset-x-0 bottom-0 p-4 text-creme md:p-6">
