@@ -1,8 +1,10 @@
 import { ArrowRight } from "@/components/icones";
 import Link from "next/link";
 
-import { estaNaCategoriaOuFilhas, fotoDeCampanha, produtoEsgotado, subcategorias, urlFoto, type Categoria, type Produto } from "@/lib/produtos";
+import { campanhaDoProduto, fotosParaCapa } from "@/lib/destaques";
+import { estaNaCategoriaOuFilhas, produtoEsgotado, subcategorias, todasAsFotos, urlFoto, type Categoria, type Produto } from "@/lib/produtos";
 
+import { ArcosDasPecas, FundoMontado } from "./capa-montada";
 import { CarrosselProdutos } from "./carrossel-produtos";
 import { Revelar } from "./revelar";
 
@@ -30,29 +32,32 @@ const BANNERS: Record<string, { largo: string; quadrado: string; x: number; fund
   infantil: { largo: "/banners/infantil-largo.webp", quadrado: "/banners/infantil-quadrado.webp", x: 30, fundo: "#1f4f86" },
 };
 
-export type Mundo = { categoria: Categoria; produtos: Produto[]; foto: string | null };
+export type Mundo = { categoria: Categoria; produtos: Produto[]; foto: string | null; pecas: string[] };
 
 // Escolhe as categorias com mais produtos e uma foto de campanha diferente para cada uma.
+// Sem campanha, o banner é montado com três peças em arcos (nunca a foto crua de fundo branco).
 export function montarMundos(categorias: Categoria[], produtos: Produto[], quantos = 4): Mundo[] {
   const usadas = new Set<string>();
   const dia = Math.floor(Date.now() / 86_400_000);
   return categorias
     .filter((c) => !c.pai_id)
-    .map((c) => ({ categoria: c, produtos: produtos.filter((p) => estaNaCategoriaOuFilhas(p, c, categorias) && !produtoEsgotado(p) && p.fotos.length) }))
+    .map((c) => ({ categoria: c, produtos: produtos.filter((p) => estaNaCategoriaOuFilhas(p, c, categorias) && !produtoEsgotado(p) && todasAsFotos(p).length) }))
     .filter((m) => m.produtos.length >= 3)
     .sort((a, b) => b.produtos.length - a.produtos.length)
     .slice(0, quantos)
     .map((m) => {
-      const opcoes = m.produtos.map(fotoDeCampanha).filter((f): f is string => Boolean(f) && !usadas.has(f as string));
-      const foto = opcoes.length ? opcoes[dia % opcoes.length] : (m.produtos.find((p) => !usadas.has(p.fotos[0]))?.fotos[0] ?? null);
+      const opcoes = [...new Set(m.produtos.map(campanhaDoProduto).filter((f): f is string => Boolean(f) && !usadas.has(f as string)))];
+      const foto = opcoes.length ? opcoes[dia % opcoes.length] : null;
       if (foto) usadas.add(foto);
-      return { ...m, foto };
+      const pecas = foto ? [] : fotosParaCapa(m.produtos, 3, usadas);
+      pecas.forEach((f) => usadas.add(f));
+      return { ...m, foto, pecas };
     });
 }
 
 // Banner grande da categoria (foto de campanha, frase e os tipos), com as peças logo abaixo.
 export function MundoDaCategoria({ mundo, todas }: { mundo: Mundo; todas: Categoria[] }) {
-  const { categoria, produtos, foto } = mundo;
+  const { categoria, produtos, foto, pecas } = mundo;
   const tipos = subcategorias(todas, categoria.id);
   const href = `/categoria/${categoria.slug}`;
   const imagem = urlFoto(foto ?? undefined);
@@ -63,11 +68,22 @@ export function MundoDaCategoria({ mundo, todas }: { mundo: Mundo; todas: Catego
       <div className="relative -mx-0 overflow-hidden bg-chocolate md:mx-4 md:rounded-md">
         <Link href={href} className="group block" aria-label={`Ver ${categoria.nome}`}>
           <div className="relative aspect-[4/5] sm:aspect-[16/10] md:aspect-[21/8]">
-            {imagem && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={imagem} alt="" loading="lazy" className="absolute inset-0 size-full object-cover transition duration-[1200ms] group-hover:scale-[1.03] md:left-auto md:w-[62%]" />
+            {imagem ? (
+              <>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={imagem} alt="" loading="lazy" className="absolute inset-0 size-full object-cover transition duration-[1200ms] group-hover:scale-[1.03] md:left-auto md:w-[62%]" />
+                <div className="absolute inset-0 bg-gradient-to-t from-chocolate via-chocolate/30 to-transparent md:bg-gradient-to-r md:from-chocolate md:via-chocolate/60 md:to-transparent" />
+              </>
+            ) : (
+              <>
+                <FundoMontado manuscrito={categoria.nome.split(" ")[0]} />
+                <ArcosDasPecas
+                  fotos={pecas}
+                  className="inset-x-[9%] top-[8%] h-[44%] transition duration-[1200ms] group-hover:scale-[1.02] sm:inset-x-[22%] md:inset-x-auto md:left-[52%] md:right-[8%] md:top-[10%] md:h-[80%]"
+                />
+                <div className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-chocolate via-chocolate/80 to-transparent md:hidden" />
+              </>
             )}
-            <div className="absolute inset-0 bg-gradient-to-t from-chocolate via-chocolate/30 to-transparent md:bg-gradient-to-r md:from-chocolate md:via-chocolate/60 md:to-transparent" />
           </div>
         </Link>
         <div className="pointer-events-none absolute inset-x-0 bottom-0 p-6 pb-7 text-creme md:inset-y-0 md:right-auto md:flex md:w-[46%] md:flex-col md:justify-center md:p-12">
