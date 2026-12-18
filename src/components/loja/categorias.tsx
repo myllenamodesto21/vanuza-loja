@@ -5,7 +5,7 @@ import { CAPA_DA_CATEGORIA, campanhaDoProduto, fotosParaCapa } from "@/lib/desta
 import { estaNaCategoriaOuFilhas, produtoEsgotado, urlFoto, type Categoria, type Produto } from "@/lib/produtos";
 import { cn } from "@/lib/utils";
 
-import { ArcosDasPecas, FundoMontado } from "./capa-montada";
+import { FundoMontado, PecasSoltas } from "./capa-montada";
 
 // Capa de cada cartão: foto de campanha (escolhida ou de uma linha da categoria), sem repetir entre
 // os cartões; sem campanha, a peça da categoria numa moldura em arco sobre o fundo chocolate.
@@ -27,7 +27,7 @@ export function VitrineCategorias({ categorias, todas = categorias, produtos }: 
   return (
     <div className="sem-rolagem -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-4 px-4 pb-1">
       {capasDosCartoes(categorias, todas, produtos).map(({ categoria: c, daCategoria, campanha, peca }) => {
-        const foto = campanha ? urlFoto(campanha) : peca.length ? "montada" : null;
+        const foto = campanha ? urlFoto(campanha) : null;
         return (
           <Link
             key={c.id}
@@ -43,17 +43,16 @@ export function VitrineCategorias({ categorias, todas = categorias, produtos }: 
             ) : peca.length ? (
               <>
                 <FundoMontado />
-                <ArcosDasPecas fotos={peca} mini className="inset-x-[13%] top-[9%] h-[64%] transition duration-700 group-hover:scale-105" />
-                <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-chocolate to-transparent" />
+                <PecasSoltas fotos={peca} mini className="inset-x-[6%] top-[5%] h-[70%] transition duration-700 group-hover:scale-105" />
               </>
             ) : (
               <div className="absolute inset-0 grid place-items-center bg-gradient-to-br from-areia via-[#f1e4d7] to-linho">
                 <IconeCategoria icone={iconeDaCategoria(c)} className="mb-6 size-9 text-cobre/80" strokeWidth={1} />
               </div>
             )}
-            <div className={cn("absolute inset-x-0 bottom-0 p-3.5", foto ? "text-creme" : "text-chocolate")}>
+            <div className={cn("absolute inset-x-0 bottom-0 p-3.5", campanha ? "text-creme" : "text-chocolate")}>
               <p className="text-[12px] font-medium uppercase tracking-[0.2em]">{c.nome}</p>
-              <p className={cn("mt-0.5 text-[11px]", foto ? "text-creme/75" : "text-cacau")}>
+              <p className={cn("mt-0.5 text-[11px]", campanha ? "text-creme/75" : "text-cacau")}>
                 {daCategoria.length} {daCategoria.length === 1 ? "peça" : "peças"}
               </p>
             </div>
