@@ -4,7 +4,7 @@ import { connection } from "next/server";
 
 import { IconeCategoria } from "@/components/icone-categoria";
 import { VitrineCategorias } from "@/components/loja/categorias";
-import { ArcosDasPecas, FundoMontado } from "@/components/loja/capa-montada";
+import { FundoMontado, PecasSoltas } from "@/components/loja/capa-montada";
 import { CarrosselProdutos } from "@/components/loja/carrossel-produtos";
 import { GradeProdutos } from "@/components/loja/cartao-produto";
 import { IconeWhatsapp } from "@/components/loja/icone-whatsapp";
@@ -155,13 +155,13 @@ function Porta({ href, nome, detalhe, foto, montadas }: { href: string; nome: st
       ) : (
         <>
           <FundoMontado />
-          <ArcosDasPecas fotos={montadas ?? []} mini className="inset-x-[8%] top-[9%] h-[58%] transition duration-700 group-hover:scale-[1.03] md:inset-x-[22%] md:h-[70%]" />
+          <PecasSoltas fotos={montadas ?? []} mini className="inset-x-[2%] top-[5%] h-[64%] transition duration-700 group-hover:scale-[1.03] md:inset-x-[18%] md:h-[72%]" />
         </>
       )}
-      <span className="absolute inset-0 bg-gradient-to-t from-chocolate/85 via-chocolate/20 to-transparent" />
-      <span className="absolute inset-x-0 bottom-0 p-4 text-creme md:p-6">
+      {foto && <span className="absolute inset-0 bg-gradient-to-t from-chocolate/85 via-chocolate/20 to-transparent" />}
+      <span className={`absolute inset-x-0 bottom-0 p-4 md:p-6 ${foto ? "text-creme" : "text-chocolate"}`}>
         <span className="block font-titulo text-[30px] font-light leading-none tracking-tight md:text-[44px]">{nome}</span>
-        <span className="mt-2 flex items-center gap-1.5 text-[11px] uppercase tracking-[0.2em] text-creme/85">
+        <span className={`mt-2 flex items-center gap-1.5 text-[11px] uppercase tracking-[0.2em] ${foto ? "text-creme/85" : "text-cobre-escuro"}`}>
           {detalhe} <ArrowRight className="size-3.5" />
         </span>
       </span>
