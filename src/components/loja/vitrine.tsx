@@ -9,9 +9,14 @@ import { formatarMoeda } from "@/lib/formatacao";
 import { descontoPercentual, emPromocao, faixaDePreco, hrefDoProduto, urlFoto, type Produto } from "@/lib/produtos";
 import { cn } from "@/lib/utils";
 
-import { ArcosDasPecas, FundoMontado } from "./capa-montada";
+import { FundoMontado, PecasSoltas } from "./capa-montada";
 
 const TEMPO = 5500;
+
+// Banners montados de moda têm fundo claro: texto e controles em chocolate.
+function claro(d: Destaque | undefined) {
+  return d?.tipo === "montado";
+}
 
 function rotulo(p: Produto) {
   if (emPromocao(p)) return `${descontoPercentual(p)}% off · Promoção`;
@@ -35,6 +40,7 @@ export function Vitrine({ destaques }: { destaques: Destaque[] }) {
   }, [atual, pausada, total, ir]);
 
   if (!total) return null;
+  const claroAtual = claro(destaques[atual]);
 
   return (
     <section
@@ -72,14 +78,13 @@ export function Vitrine({ destaques }: { destaques: Destaque[] }) {
               ) : (
                 <>
                   <FundoMontado manuscrito={d.manuscrito} />
-                  <ArcosDasPecas
+                  <PecasSoltas
                     fotos={d.fotos}
                     className={cn(
-                      "inset-x-[9%] top-[11%] h-[50%] transition-transform ease-out md:inset-x-auto md:left-[50%] md:right-[7%] md:top-[12%] md:h-[78%]",
-                      ativo ? "translate-y-0 duration-[1400ms]" : "translate-y-6 duration-0",
+                      "inset-x-[4%] top-[8%] h-[54%] transition-all ease-out md:inset-x-auto md:left-[46%] md:right-[5%] md:top-[8%] md:h-[84%]",
+                      ativo ? "translate-y-0 opacity-100 duration-[1400ms]" : "translate-y-6 opacity-0 duration-0",
                     )}
                   />
-                  <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-chocolate via-chocolate/70 to-transparent md:hidden" />
                 </>
               )}
             </div>
@@ -121,7 +126,8 @@ export function Vitrine({ destaques }: { destaques: Destaque[] }) {
               key={d.chave}
               aria-hidden={!ativo}
               className={cn(
-                "pointer-events-none absolute inset-x-0 bottom-0 z-30 p-6 pb-7 text-creme transition-all delay-200 duration-700 md:inset-y-0 md:right-auto md:flex md:w-[48%] md:flex-col md:justify-center md:p-14",
+                "pointer-events-none absolute inset-x-0 bottom-0 z-30 p-6 pb-7 transition-all delay-200 duration-700 md:inset-y-0 md:right-auto md:flex md:w-[48%] md:flex-col md:justify-center md:p-14",
+                claro(d) ? "text-chocolate" : "text-creme",
                 ativo ? "translate-y-0 opacity-100" : "invisible translate-y-4 opacity-0",
               )}
             >
@@ -130,19 +136,22 @@ export function Vitrine({ destaques }: { destaques: Destaque[] }) {
                 <Link
                   href={d.tipo === "campanha" ? hrefDoProduto(d.produto) : `/categoria/${d.categoria.slug}`}
                   tabIndex={ativo ? 0 : -1}
-                  className="pointer-events-auto inline-flex h-12 items-center gap-2.5 rounded-[3px] bg-creme px-6 text-[11.5px] uppercase tracking-[0.16em] text-chocolate shadow-lg active:scale-[0.97]"
+                  className={cn(
+                    "pointer-events-auto inline-flex h-12 items-center gap-2.5 rounded-[3px] px-6 text-[11.5px] uppercase tracking-[0.16em] shadow-lg active:scale-[0.97]",
+                    claro(d) ? "bg-chocolate text-creme" : "bg-creme text-chocolate",
+                  )}
                 >
                   {d.tipo === "campanha" ? "Ver produto" : `Ver ${d.quantas} ${d.quantas === 1 ? "peça" : "peças"}`} <ArrowRight className="size-4" />
                 </Link>
                 {total > 1 && (
                   <div className="pointer-events-auto flex items-center gap-1 md:hidden">
-                    <button type="button" onClick={() => ir(atual - 1)} className="grid size-11 place-items-center rounded-full bg-creme/15 backdrop-blur active:bg-creme/30" aria-label="Anterior">
+                    <button type="button" onClick={() => ir(atual - 1)} className={cn("grid size-11 place-items-center rounded-full backdrop-blur", claro(d) ? "bg-chocolate/10 active:bg-chocolate/20" : "bg-creme/15 active:bg-creme/30")} aria-label="Anterior">
                       <ChevronLeft className="size-5" />
                     </button>
-                    <span className="w-10 text-center text-[11px] tabular-nums tracking-widest text-creme/80">
+                    <span className={cn("w-10 text-center text-[11px] tabular-nums tracking-widest", claro(d) ? "text-cacau" : "text-creme/80")}>
                       {atual + 1}/{total}
                     </span>
-                    <button type="button" onClick={() => ir(atual + 1)} className="grid size-11 place-items-center rounded-full bg-creme/15 backdrop-blur active:bg-creme/30" aria-label="Próximo">
+                    <button type="button" onClick={() => ir(atual + 1)} className={cn("grid size-11 place-items-center rounded-full backdrop-blur", claro(d) ? "bg-chocolate/10 active:bg-chocolate/20" : "bg-creme/15 active:bg-creme/30")} aria-label="Próximo">
                       <ChevronRight className="size-5" />
                     </button>
                   </div>
@@ -157,20 +166,20 @@ export function Vitrine({ destaques }: { destaques: Destaque[] }) {
             <div className="absolute inset-x-5 top-4 z-40 flex gap-1.5">
               {destaques.map((d, i) => (
                 <button key={d.chave} type="button" onClick={() => ir(i)} className="h-4 flex-1 py-1.5" aria-label={`Destaque ${i + 1}`}>
-                  <span className="block h-[2px] overflow-hidden bg-creme/30">
+                  <span className={cn("block h-[2px] overflow-hidden transition-colors", claroAtual ? "bg-chocolate/15" : "bg-creme/30")}>
                     <span
                       key={`${i}-${atual}`}
-                      className={cn("block h-full bg-creme", i < atual ? "w-full" : i > atual ? "w-0" : "w-0 animate-[encher_linear_forwards]")}
+                      className={cn("block h-full", claroAtual ? "bg-chocolate" : "bg-creme", i < atual ? "w-full" : i > atual ? "w-0" : "w-0 animate-[encher_linear_forwards]")}
                       style={i === atual ? { animationDuration: `${TEMPO}ms`, animationPlayState: pausada ? "paused" : "running" } : undefined}
                     />
                   </span>
                 </button>
               ))}
             </div>
-            <button type="button" onClick={() => ir(atual - 1)} className="absolute left-4 top-1/2 z-40 hidden size-11 -translate-y-1/2 place-items-center rounded-full bg-creme/15 text-creme backdrop-blur transition hover:bg-creme/30 md:grid" aria-label="Anterior">
+            <button type="button" onClick={() => ir(atual - 1)} className={`absolute left-4 top-1/2 z-40 hidden size-11 -translate-y-1/2 place-items-center rounded-full backdrop-blur transition md:grid ${claroAtual ? "bg-chocolate/10 text-chocolate hover:bg-chocolate/20" : "bg-creme/15 text-creme hover:bg-creme/30"}`} aria-label="Anterior">
               <ChevronLeft className="size-5" />
             </button>
-            <button type="button" onClick={() => ir(atual + 1)} className="absolute right-4 top-1/2 z-40 hidden size-11 -translate-y-1/2 place-items-center rounded-full bg-creme/15 text-creme backdrop-blur transition hover:bg-creme/30 md:grid" aria-label="Próximo">
+            <button type="button" onClick={() => ir(atual + 1)} className={`absolute right-4 top-1/2 z-40 hidden size-11 -translate-y-1/2 place-items-center rounded-full backdrop-blur transition md:grid ${claroAtual ? "bg-chocolate/10 text-chocolate hover:bg-chocolate/20" : "bg-creme/15 text-creme hover:bg-creme/30"}`} aria-label="Próximo">
               <ChevronRight className="size-5" />
             </button>
           </>
@@ -199,9 +208,9 @@ function TextoCampanha({ p }: { p: Produto }) {
 function TextoMontado({ d }: { d: Extract<Destaque, { tipo: "montado" }> }) {
   return (
     <>
-      <p className="text-[10.5px] uppercase tracking-[0.3em] text-rose">Moda · {d.categoria.nome}</p>
-      <h2 className="mt-2.5 font-titulo text-[30px] font-extralight leading-[1.05] tracking-tight md:text-5xl">{d.titulo}</h2>
-      <p className="mt-2.5 max-w-sm text-[14px] leading-relaxed text-creme/80">{d.frase}</p>
+      <p className="text-[10.5px] uppercase tracking-[0.3em] text-cobre">Moda · {d.categoria.nome}</p>
+      <h2 className="mt-2.5 font-titulo text-[30px] font-light leading-[1.05] tracking-tight md:text-5xl">{d.titulo}</h2>
+      <p className="mt-2.5 max-w-sm text-[14px] leading-relaxed text-cacau">{d.frase}</p>
     </>
   );
 }

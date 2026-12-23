@@ -4,7 +4,7 @@ import Link from "next/link";
 import { campanhaDoProduto, fotosParaCapa } from "@/lib/destaques";
 import { estaNaCategoriaOuFilhas, produtoEsgotado, subcategorias, todasAsFotos, urlFoto, type Categoria, type Produto } from "@/lib/produtos";
 
-import { ArcosDasPecas, FundoMontado } from "./capa-montada";
+import { FundoMontado, PecasSoltas } from "./capa-montada";
 import { CarrosselProdutos } from "./carrossel-produtos";
 import { Revelar } from "./revelar";
 
@@ -57,31 +57,23 @@ export function montarMundos(categorias: Categoria[], produtos: Produto[], quant
 
 // Banner grande da categoria (foto de campanha, frase e os tipos), com as peças logo abaixo.
 export function MundoDaCategoria({ mundo, todas }: { mundo: Mundo; todas: Categoria[] }) {
-  const { categoria, produtos, foto, pecas } = mundo;
+  const { categoria, produtos, foto } = mundo;
   const tipos = subcategorias(todas, categoria.id);
   const href = `/categoria/${categoria.slug}`;
   const imagem = urlFoto(foto ?? undefined);
   const banner = BANNERS[categoria.slug];
   if (banner) return <MundoComBanner mundo={mundo} tipos={tipos} banner={banner} />;
+  if (!imagem) return <MundoMontado mundo={mundo} tipos={tipos} />;
   return (
     <Revelar className="mt-12">
       <div className="relative -mx-0 overflow-hidden bg-chocolate md:mx-4 md:rounded-md">
         <Link href={href} className="group block" aria-label={`Ver ${categoria.nome}`}>
           <div className="relative aspect-[4/5] sm:aspect-[16/10] md:aspect-[21/8]">
-            {imagem ? (
+            {imagem && (
               <>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={imagem} alt="" loading="lazy" className="absolute inset-0 size-full object-cover transition duration-[1200ms] group-hover:scale-[1.03] md:left-auto md:w-[62%]" />
                 <div className="absolute inset-0 bg-gradient-to-t from-chocolate via-chocolate/30 to-transparent md:bg-gradient-to-r md:from-chocolate md:via-chocolate/60 md:to-transparent" />
-              </>
-            ) : (
-              <>
-                <FundoMontado manuscrito={categoria.nome.split(" ")[0]} />
-                <ArcosDasPecas
-                  fotos={pecas}
-                  className="inset-x-[9%] top-[8%] h-[44%] transition duration-[1200ms] group-hover:scale-[1.02] sm:inset-x-[22%] md:inset-x-auto md:left-[52%] md:right-[8%] md:top-[10%] md:h-[80%]"
-                />
-                <div className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-chocolate via-chocolate/80 to-transparent md:hidden" />
               </>
             )}
           </div>
@@ -150,6 +142,43 @@ function MundoComBanner({ mundo, tipos, banner }: { mundo: Mundo; tipos: Categor
             </div>
           )}
           <Link href={href} className="mt-5 inline-flex h-11 w-fit items-center gap-2.5 rounded-[3px] bg-creme px-5 text-[11.5px] uppercase tracking-[0.16em] text-chocolate active:scale-[0.97] md:pointer-events-auto">
+            Ver {produtos.length} {produtos.length === 1 ? "produto" : "produtos"} <ArrowRight className="size-4" />
+          </Link>
+        </div>
+      </div>
+      <div className="mt-5 px-4">
+        <CarrosselProdutos produtos={produtos.slice(0, 12)} />
+      </div>
+    </Revelar>
+  );
+}
+
+// Sem foto de campanha (moda): fundo creme com as peças soltas, como página de revista,
+// e o texto embaixo (no computador, do lado).
+function MundoMontado({ mundo, tipos }: { mundo: Mundo; tipos: Categoria[] }) {
+  const { categoria, produtos, pecas } = mundo;
+  const href = `/categoria/${categoria.slug}`;
+  return (
+    <Revelar className="mt-12">
+      <div className="relative overflow-hidden bg-[#f1e9df] text-chocolate md:mx-4 md:flex md:min-h-[440px] md:flex-row-reverse md:rounded-md">
+        <FundoMontado manuscrito={categoria.nome.split(" ")[0]} />
+        <Link href={href} className="group relative block aspect-[5/4] md:aspect-auto md:flex-1" aria-label={`Ver ${categoria.nome}`}>
+          <PecasSoltas fotos={pecas} className="inset-x-[3%] top-[8%] bottom-0 transition duration-[1200ms] group-hover:scale-[1.02] md:inset-x-[4%] md:top-[6%] md:bottom-[4%]" />
+        </Link>
+        <div className="relative px-6 pb-8 pt-2 md:flex md:w-[42%] md:flex-col md:justify-center md:p-12">
+          <p className="text-[10.5px] uppercase tracking-[0.3em] text-cobre">{categoria.departamento === "moda" ? "Moda" : "Beleza"}</p>
+          <h2 className="mt-2 font-titulo text-[38px] font-light leading-none tracking-tight md:text-6xl">{categoria.nome}</h2>
+          <p className="mt-3 max-w-sm text-[14px] leading-relaxed text-cacau">{CHAMADAS[categoria.slug] ?? `Conheça tudo de ${categoria.nome.toLowerCase()} que chegou na loja.`}</p>
+          {tipos.length > 0 && (
+            <div className="-mx-6 mt-4 flex gap-2 overflow-x-auto px-6 [scrollbar-width:none] md:mx-0 md:flex-wrap md:overflow-visible md:px-0">
+              {tipos.map((t) => (
+                <Link key={t.id} href={`/categoria/${t.slug}`} className="shrink-0 rounded-full px-3.5 py-2 text-[11.5px] tracking-wide text-chocolate ring-1 ring-chocolate/25 transition active:bg-chocolate/10 md:hover:bg-chocolate/5">
+                  {t.nome}
+                </Link>
+              ))}
+            </div>
+          )}
+          <Link href={href} className="mt-5 inline-flex h-11 w-fit items-center gap-2.5 rounded-[3px] bg-chocolate px-5 text-[11.5px] uppercase tracking-[0.16em] text-creme active:scale-[0.97]">
             Ver {produtos.length} {produtos.length === 1 ? "produto" : "produtos"} <ArrowRight className="size-4" />
           </Link>
         </div>
