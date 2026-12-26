@@ -1,12 +1,12 @@
 // Compressão das fotos no próprio celular, antes de enviar: o envio fica rápido
 // mesmo no 4G e o catálogo abre leve para as clientes.
 
-async function carregar(arquivo: Blob): Promise<ImageBitmap | HTMLImageElement> {
+async function abrirNoNavegador(arquivo: Blob): Promise<ImageBitmap | HTMLImageElement> {
   if ("createImageBitmap" in window) {
     try {
       return await createImageBitmap(arquivo, { imageOrientation: "from-image" });
     } catch {
-      // alguns formatos (HEIC antigo) caem no caminho abaixo
+      // o que não abrir aqui tenta o caminho abaixo
     }
   }
   const url = URL.createObjectURL(arquivo);
@@ -17,6 +17,21 @@ async function carregar(arquivo: Blob): Promise<ImageBitmap | HTMLImageElement> 
     return img;
   } finally {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+}
+
+// Foto de iPhone (HEIC) escolhida no Android ou no computador: esses navegadores não abrem o formato.
+// O conversor é pesado (uns 3 MB), então só baixa quando precisa.
+async function carregar(arquivo: Blob): Promise<ImageBitmap | HTMLImageElement> {
+  try {
+    return await abrirNoNavegador(arquivo);
+  } catch {
+    try {
+      const { heicTo } = await import("heic-to/next");
+      return await heicTo({ blob: arquivo, type: "bitmap" });
+    } catch {
+      throw new Error("Não deu para abrir esta foto. Tente outra ou mande um print dela.");
+    }
   }
 }
 
