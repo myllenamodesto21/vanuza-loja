@@ -33,6 +33,7 @@ export function FormularioProduto({ produto }: { produto?: Produto }) {
 
   const [fotos, setFotos] = useState<string[]>(produto?.fotos ?? []);
   const [enviando, setEnviando] = useState(0);
+  const [falhas, setFalhas] = useState(0);
   const [nome, setNome] = useState(produto?.nome ?? "");
   const [preco, setPreco] = useState(precoParaCampo(produto?.preco));
   // A primeira marcada é a principal; as outras são extras (o produto aparece em todas).
@@ -93,6 +94,11 @@ export function FormularioProduto({ produto }: { produto?: Produto }) {
       return;
     }
     if (enviando > 0) return avisar("Espere as fotos terminarem de subir.", "erro");
+    if (falhas > 0) {
+      avisar("Uma foto não subiu. Tente de novo ou tire ela antes de salvar.", "erro");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
 
     const opcoesValidas = variacoes.filter((v) => v.nome.trim());
     const dados: DadosProduto = {
@@ -190,7 +196,7 @@ export function FormularioProduto({ produto }: { produto?: Produto }) {
       />
       <div className="space-y-3 px-4">
         <Bloco titulo="Fotos" dica="A primeira é a capa. Com cores ou fragrâncias, ponha a foto de cada uma.">
-          <FotosDoProduto fotos={fotos} aoMudar={setFotos} aoEnviar={(n) => setEnviando((e) => e + n)} />
+          <FotosDoProduto fotos={fotos} aoMudar={setFotos} aoEnviar={(n) => setEnviando((e) => e + n)} aoFalhar={(n) => setFalhas((f) => f + n)} />
         </Bloco>
 
         <Bloco>
