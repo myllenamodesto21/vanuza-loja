@@ -1,6 +1,6 @@
 "use client";
 
-import { Camera, ChevronLeft, ChevronRight, ImagePlus, Loader2, Star, X } from "@/components/icones";
+import { Camera, ChevronLeft, ChevronRight, ImagePlus, Loader2, RotateCcw, Star, X } from "@/components/icones";
 import { useRef, useState, type Dispatch, type SetStateAction } from "react";
 
 import { enviarFoto } from "@/lib/gestao";
@@ -9,10 +9,11 @@ import { cn } from "@/lib/utils";
 
 import { useGestao } from "./provedor";
 
-type Envio = { id: string; previa: string };
+// erro: a foto não subiu e fica na tela, para tentar de novo ou tirar.
+type Envio = { id: string; previa: string; arquivo: File; erro?: boolean };
 const MAX = 60;
 
-export function FotosDoProduto({ fotos, aoMudar, aoEnviar }: { fotos: string[]; aoMudar: Dispatch<SetStateAction<string[]>>; aoEnviar: (n: number) => void }) {
+export function FotosDoProduto({ fotos, aoMudar, aoEnviar, aoFalhar }: { fotos: string[]; aoMudar: Dispatch<SetStateAction<string[]>>; aoEnviar: (n: number) => void; aoFalhar: (n: number) => void }) {
   const { avisar } = useGestao();
   const entrada = useRef<HTMLInputElement>(null);
   const camera = useRef<HTMLInputElement>(null);
@@ -25,19 +26,37 @@ export function FotosDoProduto({ fotos, aoMudar, aoEnviar }: { fotos: string[]; 
     if (arquivos.length < lista.length) avisar(`Cabem até ${MAX} fotos por produto.`, "erro");
     const novos = arquivos.map((f) => ({ id: crypto.randomUUID(), previa: URL.createObjectURL(f), arquivo: f }));
     setEnvios((e) => [...e, ...novos]);
+    await enviar(novos);
+  }
+
+  async function enviar(novos: Envio[]) {
     aoEnviar(novos.length);
     for (const novo of novos) {
       try {
         const caminho = await enviarFoto(novo.arquivo);
         aoMudar((atuais) => [...atuais, caminho]);
+        setEnvios((e) => e.filter((x) => x.id !== novo.id));
+        URL.revokeObjectURL(novo.previa);
       } catch (e) {
         avisar((e as Error).message || "Não deu para enviar uma foto.", "erro");
+        setEnvios((e) => e.map((x) => (x.id === novo.id ? { ...x, erro: true } : x)));
+        aoFalhar(1);
       } finally {
-        setEnvios((e) => e.filter((x) => x.id !== novo.id));
         aoEnviar(-1);
-        URL.revokeObjectURL(novo.previa);
       }
     }
+  }
+
+  function tentarDeNovo(envio: Envio) {
+    setEnvios((e) => e.map((x) => (x.id === envio.id ? { ...x, erro: false } : x)));
+    aoFalhar(-1);
+    enviar([envio]);
+  }
+
+  function desistir(envio: Envio) {
+    setEnvios((e) => e.filter((x) => x.id !== envio.id));
+    aoFalhar(-1);
+    URL.revokeObjectURL(envio.previa);
   }
 
   function mover(i: number, para: number) {
@@ -72,10 +91,18 @@ export function FotosDoProduto({ fotos, aoMudar, aoEnviar }: { fotos: string[]; 
           </div>
         ))}
         {envios.map((e) => (
-          <div key={e.id} className="relative overflow-hidden rounded-2xl">
+          <div key={e.id} className={cn("relative overflow-hidden rounded-2xl bg-areia", e.erro && "ring-2 ring-promo")}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={e.previa} alt="" className="aspect-[4/5] w-full object-cover opacity-50" />
-            <Loader2 className="absolute inset-0 m-auto size-7 animate-spin text-chocolate" />
+            {e.erro ? (
+              <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-creme/80 p-1.5 text-center">
+                <span className="text-xs font-medium text-promo">Não subiu</span>
+                <button type="button" onClick={() => tentarDeNovo(e)} className="flex h-9 items-center gap-1 rounded-full bg-chocolate px-3 text-xs text-creme"><RotateCcw className="size-3.5" /> De novo</button>
+                <button type="button" onClick={() => desistir(e)} className="h-9 px-3 text-xs text-cacau underline underline-offset-2">Tirar</button>
+              </div>
+            ) : (
+              <Loader2 className="absolute inset-0 m-auto size-7 animate-spin text-chocolate" />
+            )}
           </div>
         ))}
         {!cheio && (
