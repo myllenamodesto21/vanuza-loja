@@ -27,6 +27,7 @@ import {
   GearSix,
   House as PhHouse,
   ImageSquare,
+  InstagramLogo,
   List,
   MagnifyingGlass,
   MapPin as PhMapPin,
@@ -75,6 +76,7 @@ export const EyeOff = fino(EyeSlash);
 export const Fingerprint = fino(PhFingerprint);
 export const House = fino(PhHouse);
 export const ImagePlus = fino(ImageSquare);
+export const Instagram = fino(InstagramLogo);
 export const LayoutGrid = fino(SquaresFour);
 export const Loader2 = fino(CircleNotch, "regular");
 export const LogOut = fino(SignOut);

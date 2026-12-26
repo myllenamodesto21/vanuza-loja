@@ -1,6 +1,6 @@
 "use client";
 
-import { BadgePercent, Check, CheckSquare, Copy, Eye, EyeOff, PackageCheck, PackageX, Search, Smartphone, Trash2, X } from "@/components/icones";
+import { BadgePercent, Check, CheckSquare, Copy, Eye, EyeOff, PackageCheck, PackageX, Search, Smartphone, Trash2, X, Instagram } from "@/components/icones";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useMemo, useState } from "react";
@@ -280,10 +280,11 @@ function Lista() {
 
       {selecao && (
         <div className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-md animate-subir rounded-[26px] bg-chocolate p-2 text-creme shadow-2xl" style={{ marginBottom: "env(safe-area-inset-bottom)" }}>
-          <div className="grid grid-cols-3 gap-1 text-[11px]">
+          <div className="grid grid-cols-4 gap-1 text-[11px]">
             {[
               { nome: "Promoção", Icone: BadgePercent, fazer: () => router.push(`/gestao/promocoes?ids=${ids.join(",")}`) },
               { nome: "Status", Icone: Smartphone, fazer: () => router.push(`/gestao/status?ids=${ids.join(",")}`) },
+              { nome: "Instagram", Icone: Instagram, fazer: () => router.push(`/gestao/instagram?ids=${ids.join(",")}`) },
               { nome: "Esgotado", Icone: PackageX, fazer: () => mudar(ids, { esgotado: true }, "Marcados como esgotados.") },
               { nome: "Disponível", Icone: PackageCheck, fazer: () => mudar(ids, { esgotado: false }, "Disponíveis de novo.") },
               { nome: "Esconder", Icone: EyeOff, fazer: () => mudar(ids, { visivel: false }, "Escondidos da loja.") },
