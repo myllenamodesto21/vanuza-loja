@@ -1,6 +1,6 @@
 "use client";
 
-import { BadgePercent, Loader2, Smartphone, X } from "@/components/icones";
+import { BadgePercent, Loader2, Smartphone, X, Instagram } from "@/components/icones";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
@@ -130,11 +130,18 @@ function Promocoes() {
       </button>
 
       {feito && (
-        <Link href={`/gestao/status?ids=${feito.join(",")}`} className="mt-3 flex animate-surgir items-center gap-3 rounded-3xl bg-chocolate p-4 text-creme">
-          <Smartphone className="size-6" />
-          <span className="flex-1">Divulgar a promoção no status</span>
-          <span className="text-rose">›</span>
-        </Link>
+        <div className="mt-3 animate-surgir space-y-2">
+          <Link href={`/gestao/status?ids=${feito.join(",")}`} className="flex items-center gap-3 rounded-3xl bg-chocolate p-4 text-creme">
+            <Smartphone className="size-6" />
+            <span className="flex-1">Divulgar a promoção no status</span>
+            <span className="text-rose">›</span>
+          </Link>
+          <Link href={`/gestao/instagram?ids=${feito.join(",")}`} className="flex items-center gap-3 rounded-3xl bg-chocolate p-4 text-creme">
+            <Instagram className="size-6" />
+            <span className="flex-1">Divulgar a promoção no Instagram</span>
+            <span className="text-rose">›</span>
+          </Link>
+        </div>
       )}
 
       <div className="mb-3 mt-8 flex items-center justify-between">

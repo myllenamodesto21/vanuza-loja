@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, ExternalLink, Loader2, Plus, Smartphone, Trash2 } from "@/components/icones";
+import { Check, ExternalLink, Loader2, Plus, Smartphone, Trash2, Instagram } from "@/components/icones";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -162,6 +162,9 @@ export function FormularioProduto({ produto }: { produto?: Produto }) {
         <div className="mt-8 grid w-full max-w-xs gap-3">
           <Link href={`/gestao/status?ids=${salvo}`} className="flex h-14 items-center justify-center gap-2 rounded-full bg-chocolate text-creme">
             <Smartphone className="size-5" /> Postar no status
+          </Link>
+          <Link href={`/gestao/instagram?ids=${salvo}`} className="flex h-14 items-center justify-center gap-2 rounded-full bg-chocolate text-creme">
+            <Instagram className="size-5" /> Postar no Instagram
           </Link>
           <button type="button" onClick={() => window.location.reload()} className="flex h-14 items-center justify-center gap-2 rounded-full bg-white/80 ring-1 ring-linho">
             <Plus className="size-5" /> Cadastrar outro
@@ -368,6 +371,11 @@ export function FormularioProduto({ produto }: { produto?: Produto }) {
           {produto && (
             <Link href={`/gestao/status?ids=${produto.id}`} className="grid size-14 shrink-0 place-items-center rounded-full bg-white ring-1 ring-linho" aria-label="Postar no status">
               <Smartphone className="size-5" />
+            </Link>
+          )}
+          {produto && (
+            <Link href={`/gestao/instagram?ids=${produto.id}`} className="grid size-14 shrink-0 place-items-center rounded-full bg-white ring-1 ring-linho" aria-label="Postar no Instagram">
+              <Instagram className="size-5" />
             </Link>
           )}
           <button type="button" onClick={salvar} disabled={salvando} className="flex h-14 flex-1 items-center justify-center gap-2 rounded-full bg-chocolate text-lg text-creme shadow-lg transition active:scale-[0.98] disabled:opacity-70">

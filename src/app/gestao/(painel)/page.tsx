@@ -5,6 +5,7 @@ import {
   ChevronRight,
   ExternalLink,
   EyeOff,
+  Instagram,
   LayoutGrid,
   LogOut,
   Package,
@@ -75,6 +76,7 @@ export default function InicioGestao() {
   const atalhos = [
     { nome: "Novo produto", detalhe: "foto, nome e preço", href: "/gestao/produtos/novo", Icone: Plus, destaque: true },
     { nome: "Postar no status", detalhe: "imagem pronta com preço", href: "/gestao/status", Icone: Smartphone },
+    { nome: "Postar no Instagram", detalhe: "imagem e legenda prontas", href: "/gestao/instagram", Icone: Instagram },
     { nome: "Criar promoção", detalhe: "vários de uma vez", href: "/gestao/promocoes", Icone: BadgePercent },
     { nome: "Categorias", detalhe: "menu Beleza e Moda", href: "/gestao/categorias", Icone: LayoutGrid },
   ];
@@ -129,7 +131,7 @@ export default function InicioGestao() {
           <Link
             key={nome}
             href={href}
-            className={`flex flex-col gap-3 rounded-3xl p-4 transition active:scale-[0.97] ${destaque ? "bg-chocolate text-creme" : "bg-areia/80"}`}
+            className={`flex flex-col gap-3 rounded-3xl p-4 transition active:scale-[0.97] ${destaque ? "col-span-2 bg-chocolate text-creme" : "bg-areia/80"}`}
           >
             <span className={`grid size-11 place-items-center rounded-full ${destaque ? "ouro-rose text-chocolate" : "bg-creme text-cobre-escuro"}`}>
               <Icone className="size-5" strokeWidth={1.8} />
